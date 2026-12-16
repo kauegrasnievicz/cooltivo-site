@@ -1,0 +1,51 @@
+url_atual,destino_no_site_novo,observacao
+https://introduce.com.br/,/,Home
+https://introduce.com.br/solucoes/,/solucoes/,Hub de soluções
+https://introduce.com.br/produtos/,/solucoes/,Hub de produtos vira Soluções
+https://introduce.com.br/jornada-seguranca-da-informacao/,/#jornadas,Jornada antiga de segurança
+https://introduce.com.br/solucoes/outsourcing/,/solucoes/soc-24x7/,
+https://introduce.com.br/produtos/sophos-intercept-x/,/solucoes/soc-24x7/,
+https://introduce.com.br/produtos/sophos-firewall/,/solucoes/firewall-gerenciado/,
+https://introduce.com.br/produtos/sophos-wireless/,/solucoes/firewall-gerenciado/,
+https://introduce.com.br/produtos/sophos-endpoint/,/solucoes/endpoint-edr-xdr/,
+https://introduce.com.br/produtos/arcserve-udp/,/solucoes/backup-e-recuperacao/,
+https://introduce.com.br/solucoes/governanca-de-ti/,/solucoes/iso-27001/,
+https://introduce.com.br/solucoes/consultoria-lgpd/,/solucoes/lgpd-e-dpo/,
+https://introduce.com.br/produtos/privally/,/solucoes/lgpd-e-dpo/,
+https://introduce.com.br/solucoes/cio-as-a-service/,/solucoes/vciso/,
+https://introduce.com.br/produtos/universidade-corporativa/,/solucoes/conscientizacao-e-phishing/,
+https://introduce.com.br/produtos/Office-365/,/solucoes/microsoft-365/,
+https://introduce.com.br/produtos/office-365/,/solucoes/microsoft-365/,
+https://introduce.com.br/produtos/microsoft-azure/,/solucoes/microsoft-365/,
+https://introduce.com.br/go365/,/solucoes/microsoft-365/,
+https://introduce.com.br/produtos/google-workspace/,/solucoes/google-workspace/,
+https://introduce.com.br/produtos/google-gcp/,/solucoes/google-cloud/,
+https://introduce.com.br/produtos/cloud-computing/,/solucoes/google-cloud/,
+https://introduce.com.br/produtos/amazon-aws/,/solucoes/google-cloud/,
+https://introduce.com.br/produtos/bitrix24/,/solucoes/,Fora do posicionamento (ou 410)
+https://introduce.com.br/produtos/youfy/,/solucoes/,Fora do posicionamento (ou 410)
+https://introduce.com.br/solucoes/automacao-de-processos/,/solucoes/,Fora do posicionamento (ou 410)
+https://introduce.com.br/solucoes/experiencia-do-consumidor/,/solucoes/,Fora do posicionamento (ou 410)
+https://introduce.com.br/solucoes/transformacao-digital/,/solucoes/,Fora do posicionamento (ou 410)
+https://introduce.com.br/clientes/,/cases/,
+https://introduce.com.br/clientes/introduce-e-lojas-edmil/,/cases/lojas-edmil/,
+https://introduce.com.br/clientes/case-tramontina/,/cases/tramontina-multi/,
+https://introduce.com.br/clientes/case-terraeagua/,/cases/terra-e-agua/,
+https://introduce.com.br/clientes/case-habitasul/,/cases/,Case fora do foco de cyber
+https://introduce.com.br/clientes/case-aurora/,/cases/,Case fora do foco de cyber
+https://introduce.com.br/clientes/express-restaurantes/,/cases/,Case fora do foco de cyber
+https://introduce.com.br/clientes/case-umentor/,/cases/,Case fora do foco de cyber
+https://introduce.com.br/porque-nos/,/quem-somos/,
+https://introduce.com.br/contato/,/contato/,
+https://introduce.com.br/privacy/,/privacidade/,
+https://introduce.com.br/ebook/,/materiais/,
+https://introduce.com.br/remoto/,(manter),Página de suporte remoto usada por clientes: manter a URL ou apontar para o download do TeamViewer
+https://introduce.com.br/ajude-o-rs/,/quem-somos/,Campanha encerrada (ou 410)
+https://conteudo.introduce.com.br/4-encontro-guardioes-digitais-edicao-rs-pagina-inscricao,/eventos/,Evento encerrado: trocar o CTA da LP para a página de eventos
+https://conteudo.introduce.com.br/primeiro-canvas-de-seguranca-da-informacao-do-mercado,/blog/canvas-de-seguranca-da-informacao/,Manter a LP atual até o formulário novo estar ligado ao RD Station
+https://conteudo.introduce.com.br/ebook-step-by-step-jornada-de-seguranca-da-informacao,/blog/ebook-step-by-step-seguranca-da-informacao/,Manter a LP atual até o formulário novo estar ligado ao RD Station
+https://blog.introduce.com.br/,/blog/,Subdomínio do blog: mapear post a post antes da virada
+https://blog.introduce.com.br/introduce-e-a-responsavel-pela-gestao-de-ti-continuidade-e-seguranca-da-unyterra/,/cases/unyterra/,
+https://blog.introduce.com.br/case-de-universidade-corporativa-roni-chaves/,/cases/,Case fora do foco de cyber
+https://blog.introduce.com.br/category/noticias/,/blog/,
+https://blog.introduce.com.br/{spam}-1/ e -2/,410,"URLs de spam injetadas: responder 410, nunca redirecionar"
