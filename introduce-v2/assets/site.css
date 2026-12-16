@@ -570,7 +570,7 @@ header nav .nav-fp{color:var(--green)}
 .qh-r p{font-size:18px;color:rgba(255,255,255,.84)}
 .qh-r .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .qh figure{margin-top:clamp(48px,6vw,80px);position:relative}
-.qh figure img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 38%}
+.qh figure img,.qh figure video{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 38%;display:block;background:#111}
 .qh figcaption{padding:14px 0 28px;color:rgba(255,255,255,.5)}
 .mf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .mf blockquote{grid-column:1/6;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.2;letter-spacing:-.03em;font-weight:300}
@@ -678,7 +678,7 @@ header nav .nav-fp{color:var(--green)}
   .qh-top,.mf,.gp-intro,.tm,.fp-g{grid-template-columns:1fr}
   .qh-top>*,.mf>*,.gp-intro>*,.tm>*,.fp-g>*{grid-column:1/-1!important}
   .qh-r{margin-top:20px}
-  .qh figure img{aspect-ratio:4/3}
+  .qh figure img,.qh figure video{aspect-ratio:4/3}
   .mf .txt{margin-top:24px}
   .nums{grid-template-columns:1fr 1fr;margin-top:56px}
   .nums li,.nums li:not(:nth-child(4n+1)){padding:22px 14px 22px 0;border-right:0}
