@@ -9,10 +9,14 @@ def fnav(p):
             f'<div><small>Cooltivo</small><a href="{p}cases/">Cases</a><a href="{p}conversa.html">Agendar diagnóstico</a><a href="{p}diagnostico-de-marca.html">Diagnóstico de marca</a><a href="{p}tese.html">Nossa tese</a><a href="{p}comunidade/">Comunidade</a><a href="{p}talentos/">Talentos</a></div>'
             f'</div></div><!-- /fnav -->')
 
-FAB = ('<!-- fab --><a class="wa-fab" id="waFab" href="https://wa.me/5554991000102?text=Ol%C3%A1%2C%20Cooltivo!" target="_blank" rel="noopener" aria-label="Falar com a Cooltivo no WhatsApp">'
-       f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{PATH}"/></svg><span>Falar no WhatsApp</span></a>'
-       '<script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;'
-       'new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->')
+WA = 'https://wa.me/5554991000102?text=' + 'Ol%C3%A1%2C%20Kau%C3%AA!%20Vim%20pelo%20site%20da%20Cooltivo.'
+def FAB(p=''):
+    return ('<!-- fab --><a class="wa-fab" id="waFab" href="' + WA + '" target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp">'
+            '<span class="fab-av"><img src="' + p + 'img/kaue-avatar.jpg" alt="" width="48" height="48"><i class="fab-on" aria-hidden="true"></i></span>'
+            '<span class="fab-tx"><b>Conversar com Kauê Grasnievicz</b><small><i class="fab-dot" aria-hidden="true"></i>Diretor da Cooltivo · online</small></span>'
+            '<svg class="fab-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + PATH + '"/></svg></a>'
+            '<script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;'
+            'new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->')
 
 CSS = '''/* fab+fnav */
 footer .fnav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;align-items:start;gap:18px 88px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(249,243,227,.18)}
@@ -20,11 +24,21 @@ footer .fnav>div{display:flex;flex-wrap:wrap;align-items:center;align-content:fl
 footer .fnav small{width:100%;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
 footer .fnav a{font-size:15px;font-weight:600;text-decoration:none;opacity:.88}
 footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.wa-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 16px;border-radius:999px;background:#366c4c;color:#fff;font:700 15px/1 var(--font);text-decoration:none;box-shadow:0 12px 30px rgba(23,38,29,.28);transition:opacity .3s,transform .3s,background .25s}
-.wa-fab svg{width:24px;height:24px;flex:none}
-.wa-fab:hover{background:#1d3a2a;transform:translateY(-2px)}
-.wa-fab.hide{opacity:0;transform:scale(.85);pointer-events:none}
-@media (max-width:760px){.wa-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;padding:0;justify-content:center}.wa-fab span{display:none}.wa-fab svg{width:28px;height:28px}footer .fnav{grid-template-columns:1fr;gap:22px}}
+.wa-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border-radius:999px;background:#fff;color:#1d3a2a;text-decoration:none;box-shadow:0 14px 34px rgba(23,38,29,.22),0 0 0 1px rgba(29,58,42,.08);transition:opacity .3s,transform .3s,box-shadow .25s}
+.wa-fab:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(23,38,29,.28),0 0 0 1px rgba(54,108,76,.25)}
+.wa-fab:focus-visible{outline:3px solid #366c4c;outline-offset:3px}
+.fab-av{position:relative;flex:none;width:48px;height:48px}
+.fab-av img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
+.fab-on{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px #fff}
+.fab-tx{display:flex;flex-direction:column;gap:3px;line-height:1.15}
+.fab-tx b{font:700 15px/1.15 var(--font);color:#1d3a2a}
+.fab-tx small{display:flex;align-items:center;gap:6px;font:500 13px/1.2 var(--font);color:#5b6b61}
+.fab-dot{width:7px;height:7px;border-radius:50%;background:#25d366;animation:fabp 2.4s ease-in-out infinite}
+@keyframes fabp{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 5px rgba(37,211,102,0)}}
+.fab-wa{width:22px;height:22px;flex:none;color:#25d366;margin-left:2px}
+.wa-fab.hide{opacity:0;transform:scale(.9);pointer-events:none}
+@media (max-width:760px){.wa-fab{right:12px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px 16px 8px 8px;gap:12px}.fab-av,.fab-av img{width:44px;height:44px}.fab-tx b{font-size:14px}.fab-tx small{font-size:12px}.fab-wa{margin-left:auto}footer .fnav{grid-template-columns:1fr;gap:22px}}
+@media (prefers-reduced-motion:reduce){.fab-dot{animation:none}}
 @media print{.wa-fab{display:none}}
 /* /fab+fnav */'''
 
@@ -34,7 +48,7 @@ def apply(html, p, css_inline=True):
     html = re.sub(r'<!-- fab -->.*?<!-- /fab -->', '', html, flags=re.S)
     html = re.sub(r'<a class="wa-fab" id="waFab".*?</a>\n?', '', html, flags=re.S)
     html = html.replace('<footer>\n    <div class="wrap">', '<footer>\n    ' + fnav(p) + '\n    <div class="wrap">', 1)
-    html = html.replace('</body>', FAB + '\n</body>', 1)
+    html = html.replace('</body>', FAB(p) + '\n</body>', 1)
     if css_inline:
         html = re.sub(r'/\* fab\+fnav \*/.*?/\* /fab\+fnav \*/\n?', '', html, flags=re.S)
         html = html.replace('</style>', CSS + '\n</style>', 1)

@@ -522,11 +522,21 @@ footer .fnav>div{display:flex;flex-wrap:wrap;align-items:center;align-content:fl
 footer .fnav small{width:100%;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
 footer .fnav a{font-size:15px;font-weight:600;text-decoration:none;opacity:.88}
 footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.wa-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 16px;border-radius:999px;background:#366c4c;color:#fff;font:700 15px/1 var(--font);text-decoration:none;box-shadow:0 12px 30px rgba(23,38,29,.28);transition:opacity .3s,transform .3s,background .25s}
-.wa-fab svg{width:24px;height:24px;flex:none}
-.wa-fab:hover{background:#1d3a2a;transform:translateY(-2px)}
-.wa-fab.hide{opacity:0;transform:scale(.85);pointer-events:none}
-@media (max-width:760px){.wa-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;padding:0;justify-content:center}.wa-fab span{display:none}.wa-fab svg{width:28px;height:28px}footer .fnav{grid-template-columns:1fr;gap:22px}}
+.wa-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border-radius:999px;background:#fff;color:#1d3a2a;text-decoration:none;box-shadow:0 14px 34px rgba(23,38,29,.22),0 0 0 1px rgba(29,58,42,.08);transition:opacity .3s,transform .3s,box-shadow .25s}
+.wa-fab:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(23,38,29,.28),0 0 0 1px rgba(54,108,76,.25)}
+.wa-fab:focus-visible{outline:3px solid #366c4c;outline-offset:3px}
+.fab-av{position:relative;flex:none;width:48px;height:48px}
+.fab-av img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
+.fab-on{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px #fff}
+.fab-tx{display:flex;flex-direction:column;gap:3px;line-height:1.15}
+.fab-tx b{font:700 15px/1.15 var(--font);color:#1d3a2a}
+.fab-tx small{display:flex;align-items:center;gap:6px;font:500 13px/1.2 var(--font);color:#5b6b61}
+.fab-dot{width:7px;height:7px;border-radius:50%;background:#25d366;animation:fabp 2.4s ease-in-out infinite}
+@keyframes fabp{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 5px rgba(37,211,102,0)}}
+.fab-wa{width:22px;height:22px;flex:none;color:#25d366;margin-left:2px}
+.wa-fab.hide{opacity:0;transform:scale(.9);pointer-events:none}
+@media (max-width:760px){.wa-fab{right:12px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px 16px 8px 8px;gap:12px}.fab-av,.fab-av img{width:44px;height:44px}.fab-tx b{font-size:14px}.fab-tx small{font-size:12px}.fab-wa{margin-left:auto}footer .fnav{grid-template-columns:1fr;gap:22px}}
+@media (prefers-reduced-motion:reduce){.fab-dot{animation:none}}
 @media print{.wa-fab{display:none}}
 /* /fab+fnav */
 </style>
@@ -575,17 +585,16 @@ footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4
       <li><a href="#conteudos">Conteúdos</a></li>
       <li><a href="comunidade/">Comunidade</a></li>
     </ul>
-    <a class="btn btn-orange" href="#contato"><span>Diagnóstico<span class="nl"> de marca</span></span> <svg><use href="#arr"/></svg></a>
   </div>
 </nav>
 
 <!-- CAPA -->
 <header class="capa" id="topo">
-  <img class="poster" src="video/capa-2-poster.jpg" alt="Cooltivo Estúdio, branding e estratégia de marca na Serra Gaúcha">
+  <img class="poster" src="video/capa-2-poster.jpg" alt="Cooltivo Estúdio, marca e marketing">
   <video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="video/capa-2-poster.jpg" aria-hidden="true"><source src="video/capa-2.mp4" type="video/mp4"></video>
   <div class="inner">
     <div class="wrap">
-      <div class="eyebrow capa-eb"><span>Estúdio de marca e marketing</span><span class="eb-sep">·</span><span>Serra Gaúcha</span></div>
+      <div class="eyebrow capa-eb"><span>Marca e Marketing</span></div>
       <h1>Cultivamos marcas que resistem <span class="hl">ao tempo.</span></h1>
       <p class="lead">Para seu negócio valer mais, vender mais e durar mais.</p>
       <div class="ctas">
@@ -720,7 +729,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4
       <div class="slides" id="slides"><img src="img/historia/h6.jpg" alt="Workshop de posicionamento da Cooltivo com o Mapa das alternativas" class=on><img src="img/historia/h1.jpg" alt="Time Cooltivo e parceiros em gravação"><img src="img/historia/h2.jpg" alt="Kauê Grasnievicz apresentando desk research em workshop"><img src="img/historia/h3.jpg" alt="Produção audiovisual em vinhedo"><img src="img/historia/h4.jpg" alt="Kauê Grasnievicz em imersão na Soprano"><img src="img/historia/h5.jpg" alt="Time Cooltivo trabalhando no jardim"></div>
     </figure>
     <div>
-      <div class="eyebrow"><svg class="sym"><use href="#sym"/></svg>Nossa história · Estúdio de branding da Serra Gaúcha</div>
+      <div class="eyebrow"><svg class="sym"><use href="#sym"/></svg>Nossa história</div>
       <h2 class="belief">Marca que resiste ao tempo <span class="hl">se mantém fiel à sua essência.</span></h2>
       <p class="lead">Escolher uma posição e sustentá-la, mesmo quando ela ainda parece estranha. É isso que mantém a marca viva quando as tendências passam.</p>
       <p class="lead lead-2">A gente pensa o agora com os olhos no longo prazo, ao lado de quem sabe que a marca é o ativo mais duradouro do negócio.</p>
@@ -764,7 +773,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4
 <section class="network" id="rede">
   <div class="wrap grid">
     <div>
-      <div class="eyebrow"><svg class="sym"><use href="#sym"/></svg>Rede criativa da Serra Gaúcha</div>
+      <div class="eyebrow"><svg class="sym"><use href="#sym"/></svg>Rede criativa</div>
       <h2>Nada grande é feito <span class="hl">sozinho.</span></h2>
       <p class="lead">Contamos com uma rede de parceiros de confiança e excelência em todas as áreas do marketing. Para cada projeto, montamos um time sob medida para o seu modelo de negócio.</p>
       <div class="pills">
@@ -887,7 +896,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4
     <div class="contact">
       <a href="mailto:kaue@cooltivo.com.br"><small>E-mail</small><span>kaue@cooltivo.com.br</span></a>
       <a href="https://wa.me/5554991000102" target="_blank" rel="noopener"><small>WhatsApp</small><span>(54) 9.9100-0102</span></a>
-      <div><small>Onde estamos</small><span>Made in Serra Gaúcha (RS)</span></div>
+      <div><small>Onde estamos</small><span>Made in Rio Grande do Sul</span></div>
     </div>
   </div>
   <footer>
@@ -1062,12 +1071,13 @@ fill('row1',L);
 
 <script src="assets/motion.js" defer></script><!-- /motion -->
 
-<!-- fab --><a class="wa-fab" id="waFab" href="https://wa.me/5554991000102?text=Ol%C3%A1%2C%20Cooltivo!" target="_blank" rel="noopener" aria-label="Falar com a Cooltivo no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Falar no WhatsApp</span></a><script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->
+
 <script>/* Capa: garante o vídeo em loop no celular (autoplay mudo), tentando de novo no primeiro toque ou rolagem */
 (function(){var v=document.querySelector('.capa video');if(!v)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;
 var go=function(){var p=v.play();if(p&&p.catch)p.then(function(){v.classList.remove('off')}).catch(function(){v.classList.add('off')})};
 go();v.addEventListener('loadeddata',go,{once:true});
 ['touchstart','scroll','click','keydown'].forEach(function(ev){addEventListener(ev,function h(){if(v.paused)go();removeEventListener(ev,h)},{passive:true})});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)go()});})();</script>
+<!-- fab --><a class="wa-fab" id="waFab" href="https://wa.me/5554991000102?text=Ol%C3%A1%2C%20Kau%C3%AA!%20Vim%20pelo%20site%20da%20Cooltivo." target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp"><span class="fab-av"><img src="img/kaue-avatar.jpg" alt="" width="48" height="48"><i class="fab-on" aria-hidden="true"></i></span><span class="fab-tx"><b>Conversar com Kauê Grasnievicz</b><small><i class="fab-dot" aria-hidden="true"></i>Diretor da Cooltivo · online</small></span><svg class="fab-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a><script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->
 </body>
 </html>
