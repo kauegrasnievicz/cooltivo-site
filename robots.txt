@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /lp/
+Disallow: /_tools/
 
-Sitemap: https://www.introduce.com.br/sitemap.xml
+Sitemap: https://cooltivo.com.br/sitemap.xml
