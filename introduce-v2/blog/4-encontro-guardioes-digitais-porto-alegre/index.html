@@ -172,7 +172,7 @@ function utm(){var p=new URLSearchParams(location.search),o={},st={};try{st=JSON
   if(st._t&&Date.now()-st._t<2592e6)return st;return {}}
 utm();
 function q(){var u=utm();return UK.filter(function(k){return u[k]}).map(function(k){return k+'='+u[k]}).join(' · ')}
-var RD={"endpoint": "", "api_key": "", "loader": ""};
+var RD={"endpoint": "", "api_key": "696e7986d3fd210142689acce7ca4bbf", "loader": "", "material_email": false};
 if(RD.loader){var sc=document.createElement('script');sc.async=true;sc.src=RD.loader;document.head.appendChild(sc)}
 function slug(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/×/g,'x').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function kind(c){return /^Materiais - Download/.test(c)?'material':/^CSIRT/.test(c)?'csirt':'especialista'}
@@ -181,11 +181,12 @@ function rd(conv,v,f,sel){if(!RD.endpoint&&!RD.api_key)return false;
   var u=utm(),k=kind(conv),fr=conv.split(' - ')[0],pg=location.pathname.replace(/^\/introduce-v2/,'')||'/',sec=pg.split('/')[1]||'home',ph=v.whatsapp.replace(/\D/g,'');if(ph.indexOf('55')!==0)ph='55'+ph;
   var lead={conversion_identifier:'site-'+slug(conv),conversao:conv,tipo:k,frente:fr,name:v.nome,email:v.email,mobile_phone:'+'+ph,company_name:v.empresa,job_title:v.cargo,
     interesse:sel||'',pagina:pg,url:location.href,referrer:document.referrer||'',optin:!!(f.querySelector('[name=optin]')||{}).checked,
-    tags:['site-v2','tipo-'+k,'frente-'+slug(fr),'secao-'+slug(sec)],
+    tags:['site-v2','tipo-'+k,'frente-'+slug(fr),'secao-'+slug(sec)].concat(k==='csirt'?['urgente']:[]),
     traffic_source:u.utm_source||'',traffic_medium:u.utm_medium||'',traffic_campaign:u.utm_campaign||'',traffic_value:u.utm_term||'',utm_content:u.utm_content||'',gclid:u.gclid||'',fbclid:u.fbclid||'',client_tracking_id:tid()};
   try{if(RD.endpoint){fetch(RD.endpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(lead)})}
   else{var pl={conversion_identifier:lead.conversion_identifier,email:lead.email,name:lead.name,mobile_phone:lead.mobile_phone,company_name:lead.company_name,job_title:lead.job_title,tags:lead.tags,available_for_mailing:lead.optin};
     ['traffic_source','traffic_medium','traffic_campaign','traffic_value','client_tracking_id'].forEach(function(x){if(lead[x])pl[x]=lead[x]});
+    pl.cf_conversao_site=conv;pl.cf_tipo_conversao=k;pl.cf_frente=fr;pl.cf_pagina_conversao=pg;['interesse','utm_content','gclid','fbclid'].forEach(function(x){if(lead[x])pl[x==='interesse'?'cf_interesse':'cf_'+x]=lead[x]});
     if(lead.optin)pl.legal_bases=[{category:'communications',type:'consent',status:'granted'}];
     fetch('https://api.rd.services/platform/conversions?api_key='+encodeURIComponent(RD.api_key),{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({event_type:'CONVERSION',event_family:'CDP',payload:pl})})}}catch(_){}
   return true}
@@ -202,7 +203,7 @@ document.querySelectorAll('.cv-form').forEach(function(f){f.addEventListener('su
   var sent=rd(conv,v,f,s&&!s.closest('[hidden]')?s.options[s.selectedIndex].text:'');
   dataLayer.push({event:'conversao',conversao:conv,tipo_conversao:k,pagina:location.pathname,rd:sent});
   var ok=document.createElement('div');ok.className='cv-ok';ok.setAttribute('role','status');
-  if(k==='material'&&sent){var fl=f.dataset.file;ok.innerHTML='<strong>Pronto! Enviamos o material para '+v.email.replace(/[<>&"]/g,'')+'.</strong><p>Se não chegar em alguns minutos, confira a caixa de spam ou promoções.'+(fl?' Se preferir, <a href="'+fl+'" target="_blank" rel="noopener" download>baixe agora</a>.':'')+'</p>'}
+  if(k==='material'&&sent&&RD.material_email){var fl=f.dataset.file;ok.innerHTML='<strong>Pronto! Enviamos o material para '+v.email.replace(/[<>&"]/g,'')+'.</strong><p>Se não chegar em alguns minutos, confira a caixa de spam ou promoções.'+(fl?' Se preferir, <a href="'+fl+'" target="_blank" rel="noopener" download>baixe agora</a>.':'')+'</p>'}
   else{var w=window.open(url,'_blank');if(!w)location.href=url;ok.innerHTML='<strong>Abrimos o WhatsApp com a sua solicitação.</strong><p>Envie a mensagem para falar com um especialista. Se a janela não abriu, <a href="'+url+'" target="_blank" rel="noopener">clique aqui</a>.</p>'}
   f.hidden=true;f.parentNode.insertBefore(ok,f.nextSibling)})});
 })();</script>
