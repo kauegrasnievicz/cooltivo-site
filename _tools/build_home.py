@@ -84,7 +84,7 @@ HTML = f'''<!doctype html>
 <main>
 <section class="open" id="topo"><div class="stage" id="stage"><svg class="par l" viewBox="205 295 170 488" aria-hidden="true"><path fill="currentColor" d="M298 781C245 727 219 667 210 594 207 573 206 531 208 509 214 426 244 352 290 306L300 297H372C334 346 316 377 300 419 291 442 284 472 280 499 278 516 278 562 280 578 289 654 316 715 368 781Z"/></svg><div class="film"><video class="fill" id="capa" muted loop playsinline autoplay poster="video/capa-2-poster.jpg" src="video/capa-2.mp4" data-auto></video></div><svg class="par r" viewBox="705 295 170 488" aria-hidden="true"><path fill="currentColor" d="M782 781C835 727 861 667 870 594 873 573 874 531 872 509 866 426 836 352 790 306L780 297H708C746 346 764 377 780 419 789 442 796 472 800 499 802 516 802 562 800 578 791 654 764 715 712 781Z"/></svg><div class="tit"><h1>Cultivamos marcas que resistem ao tempo.</h1></div><div class="q"><p>Para seu negócio <span>valer mais,</span> <span>vender mais</span> <span>e durar mais.</span></p></div><div class="sub"><p class="dep">Marketing &amp; Marca.</p><a class="btn" href="#contato">Fazer diagnóstico de marca {ARR}</a></div></div></section>
 
-<section class="cli" id="clientes"><h2>Empresas que já trabalharam com a gente</h2><ul>{clientes}</ul></section>
+<section class="cli" id="clientes"><h2>+ de 100 cases já passaram pela Cooltivo</h2><ul>{clientes}</ul></section>
 
 <section class="trs" id="trs" aria-label="Marca que vale mais, vende melhor e dura mais"><div class="pin"><div class="l"><h2 id="th">{tri_h}</h2><div class="cx" id="cx">{tri_c}</div></div><div class="r" id="tr">{tri_v}</div></div></section>
 
