@@ -145,3 +145,4 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;align-content:star
 .red .lead b{font-weight:700;color:var(--g)}.red .lead+.lead{margin-top:12px}
 .stage .q p{max-width:20ch}.stage .q span{white-space:nowrap}
 .logo small{font:600 .46em/1 Inter,Helvetica,Arial,sans-serif;letter-spacing:.01em;align-self:flex-start;margin:.35em 0 0 -7px;opacity:.85}
+.his .ph{object-position:55% 50%}
