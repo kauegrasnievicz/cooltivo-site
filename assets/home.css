@@ -139,3 +139,8 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;align-content:star
 .wa-fab.hide,.wa-fab.pre{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none}
 @media (max-width:760px){.wa-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:4px}.fab-av,.fab-av img{width:52px;height:52px}.fab-on{width:13px;height:13px}.fab-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media print{.wa-fab{display:none}}
+
+/* capa: a linha do rodapé só entra depois da transição */
+.stage .sub .dep{opacity:calc((var(--p) - .62)*4);max-width:none}
+.red .lead b{font-weight:700;color:var(--g)}.red .lead+.lead{margin-top:12px}
+.stage .q p{max-width:20ch}.stage .q span{white-space:nowrap}
