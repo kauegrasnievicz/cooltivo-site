@@ -1,7 +1,7 @@
 """Injeta o sistema de movimento (assets/motion.css e motion.js) nas páginas. Idempotente. Rodar por último."""
 import os, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ['index.html', 'tese.html', 'conversa.html', 'diagnostico-de-marca.html'] + \
+FILES = ['tese.html', 'conversa.html', 'diagnostico-de-marca.html'] + \
     sorted(glob.glob(os.path.join(ROOT, 'cases', '*.html')) + glob.glob(os.path.join(ROOT, 'servicos', '*.html')) +
            glob.glob(os.path.join(ROOT, 'comunidade', '*.html')) + glob.glob(os.path.join(ROOT, 'talentos', '*.html')))
 for f in FILES:

@@ -6,15 +6,15 @@ PATH = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0
 def fnav(p):
     return (f'<!-- fnav --><div class="wrap fwrap"><div class="fnav">'
             f'<div><small>Serviços</small><a href="{p}servicos/posicionamento-de-marca.html">Posicionamento de marca</a><a href="{p}servicos/gestao-de-marca.html">Gestão de marca</a><a href="{p}servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div>'
-            f'<div><small>Cooltivo</small><a href="{p}cases/">Cases</a><a href="{p}conversa.html">Agendar diagnóstico</a><a href="{p}diagnostico-de-marca.html">Diagnóstico de marca</a><a href="{p}tese.html">Nossa tese</a><a href="{p}comunidade/">Comunidade</a><a href="{p}talentos/">Talentos</a></div>'
+            f'<div><small>Cooltivo</small><a href="{p}cases/">Cases</a><a href="{p}conversa.html">Agendar diagnóstico</a><a href="{p}diagnostico-de-marca.html">Diagnóstico de marca</a><a href="{p}tese.html">Nossa tese</a><a href="{p}comunidade/">Ecossistema</a><a href="{p}talentos/">Talentos</a></div>'
             f'</div></div><!-- /fnav -->')
 
 WA = 'https://wa.me/5554991000102?text=' + 'Ol%C3%A1%2C%20Kau%C3%AA!%20Vim%20pelo%20site%20da%20Cooltivo.'
 def FAB(p=''):
     return ('<!-- fab --><a class="wa-fab" id="waFab" href="' + WA + '" target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp">'
             '<span class="fab-av"><img src="' + p + 'img/kaue-avatar.jpg" alt="" width="48" height="48"><i class="fab-on" aria-hidden="true"></i></span>'
-            '<span class="fab-tx"><em>Conversar com</em><b>Kauê Grasnievicz</b><small><i class="fab-dot" aria-hidden="true"></i>Diretor da Cooltivo · online</small></span>'
-            '<svg class="fab-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + PATH + '"/></svg></a>'
+            '<span class="fab-tx"><b>Conversar com Kauê</b><small>online</small></span>'
+            '</a>'
             '<script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;'
             'new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->')
 
@@ -24,22 +24,16 @@ footer .fnav>div{display:flex;flex-wrap:wrap;align-items:center;align-content:fl
 footer .fnav small{width:100%;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
 footer .fnav a{font-size:15px;font-weight:600;text-decoration:none;opacity:.88}
 footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.wa-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#fff;color:#1d3a2a;text-decoration:none;box-shadow:0 14px 34px rgba(23,38,29,.22),0 0 0 1px rgba(29,58,42,.08);transition:opacity .3s,transform .3s,box-shadow .25s}
-.wa-fab:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(23,38,29,.28),0 0 0 1px rgba(54,108,76,.25)}
+.wa-fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:11px;padding:6px 20px 6px 6px;border-radius:99px;background:#fff;color:#1d3a2a;text-decoration:none;box-shadow:0 6px 22px rgba(23,38,29,.2);transition:opacity .3s,transform .3s}
+.wa-fab:hover{transform:translateY(-2px)}
 .wa-fab:focus-visible{outline:3px solid #366c4c;outline-offset:3px}
-.fab-av{position:relative;flex:none;width:52px;height:52px}
-.fab-av img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block}
-.fab-on{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px #fff}
-.fab-tx{display:flex;flex-direction:column;gap:2px;line-height:1.15}
-.fab-tx em{font:500 12px/1.2 var(--font);font-style:normal;color:#5b6b61}
-.fab-tx b{font:700 15px/1.15 var(--font);color:#1d3a2a}
-.fab-tx small{display:flex;align-items:center;gap:6px;margin-top:2px;font:500 12px/1.2 var(--font);color:#5b6b61}
-.fab-dot{width:7px;height:7px;border-radius:50%;background:#25d366;animation:fabp 2.4s ease-in-out infinite}
-@keyframes fabp{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 5px rgba(37,211,102,0)}}
-.fab-wa{width:22px;height:22px;flex:none;color:#25d366;align-self:flex-start;margin-left:4px}
-.wa-fab.hide{opacity:0;transform:scale(.9);pointer-events:none}
-@media (max-width:760px){.wa-fab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 12px 10px 10px;gap:10px;border-radius:20px}.fab-av,.fab-av img{width:44px;height:44px}.fab-tx b{font-size:14px}.fab-tx em,.fab-tx small{font-size:11.5px}.fab-wa{width:20px;height:20px}footer .fnav{grid-template-columns:1fr;gap:22px}}
-@media (prefers-reduced-motion:reduce){.fab-dot{animation:none}}
+.fab-av{position:relative;flex:none;width:44px;height:44px}
+.fab-av img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block}
+.fab-on{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px #fff}
+.fab-tx b{display:block;font:600 15px/1.2 Inter,"Inter Local",Helvetica,Arial,sans-serif}
+.fab-tx small{display:block;font:500 13px/1.25 Inter,"Inter Local",Helvetica,Arial,sans-serif;color:#1f7a45}
+.wa-fab.hide,.wa-fab.pre{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none}
+@media (max-width:760px){.wa-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:4px}.fab-av,.fab-av img{width:52px;height:52px}.fab-on{width:13px;height:13px}.fab-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer .fnav{grid-template-columns:1fr;gap:22px}}
 @media print{.wa-fab{display:none}}
 /* /fab+fnav */'''
 
@@ -56,7 +50,7 @@ def apply(html, p, css_inline=True):
     return html
 
 if __name__ == '__main__':
-    for f in ['index.html', 'tese.html']:
+    for f in ['tese.html']:  # a home usa build_home.py
         fp = os.path.join(ROOT, f); h = open(fp, encoding='utf-8').read()
         if f == 'index.html':
             # remove regras antigas do fab (mobile) e o script antigo

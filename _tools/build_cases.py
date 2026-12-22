@@ -202,13 +202,13 @@ HEAD = '''<!doctype html>
 <nav id="nav">
   <div class="wrap">
     <a class="brand" href="../index.html" aria-label="Cooltivo Estúdio, página inicial"><svg class="sym"><use href="#sym"/></svg><b>cooltivo</b><span>estúdio</span></a>
+    <button class="mb" type="button" aria-expanded="false" onclick="var n=this.closest('nav'),o=n.classList.toggle('o');this.textContent=o?'Fechar':'Menu';this.setAttribute('aria-expanded',o)">Menu</button>
     <ul>
-      <li><a href="./" aria-current="page">Cases</a></li>
-      <li><a href="../index.html#historia">Nossa história</a></li>
-      <li><a href="../index.html#jeito">Método</a></li>
       <li><a href="../index.html#entregas">Serviços</a></li>
-      <li><a href="../index.html#conteudos">Conteúdos</a></li>
-      <li><a href="../comunidade/">Comunidade</a></li>
+      <li><a href="./" aria-current="page">Cases</a></li>
+      <li><a href="../comunidade/">Ecossistema</a></li>
+      <li><a href="../index.html#historia">Nossa história</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
     </ul>
   </div>
 </nav>
@@ -230,7 +230,7 @@ FOOT = '''
     <div class="contact">
       <a href="mailto:kaue@cooltivo.com.br"><small>E-mail</small><span>kaue@cooltivo.com.br</span></a>
       <a href="https://wa.me/5554991000102" target="_blank" rel="noopener"><small>WhatsApp</small><span>(54) 9.9100-0102</span></a>
-      <div><small>Onde estamos</small><span>Made in Serra Gaúcha (RS)</span></div>
+      <div><small>Onde estamos</small><span>Made in Rio Grande do Sul</span></div>
     </div>
   </div>
   <footer>

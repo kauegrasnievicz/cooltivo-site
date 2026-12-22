@@ -1,0 +1,54 @@
+/* Home da Cooltivo: capa, tríade, serviços, cases e formulário */
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* Vídeos: tocam só quando estão na tela */
+const seen=new WeakSet();
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!calm.matches)v.play().catch(()=>{});else v.pause()}),{threshold:.15});
+const watch=()=>$$('video[data-auto]').forEach(v=>{if(!seen.has(v)){seen.add(v);v.muted=true;io.observe(v)}});
+watch();
+/* Celular: se o vídeo da capa não começar sozinho, tenta de novo no primeiro toque ou rolagem */
+{const v=$('#capa'),go=()=>{if(v.paused&&!calm.matches&&scrollY<innerHeight)v.play().catch(()=>{})};['touchstart','scroll','click'].forEach(t=>addEventListener(t,go,{once:true,passive:true}))}
+/* Capa e tríade acompanham a rolagem */
+const nav=$('#nav'),st=$('#stage'),op=$('#topo'),tr=$('#trs'),fab=$('#waFab');let cur=0,busy=false;
+const cl=x=>Math.max(0,Math.min(1,x));
+const set=i=>{if(i===cur)return;cur=i;['#th button','#cx>div','#tr video'].forEach(q=>$$(q).forEach((x,k)=>x.classList.toggle('on',k===i)))};
+const tick=()=>{busy=false;const y=scrollY,h=op.offsetHeight-innerHeight;nav.classList.toggle('s',y>h+innerHeight*.1);fab.classList.toggle('pre',y<h+innerHeight*.5);st.style.setProperty('--p',cl(y/h*1.15).toFixed(3));set(Math.min(2,Math.floor(cl((y-tr.offsetTop)/(tr.offsetHeight-innerHeight))*3)))};
+const ask=()=>{if(!busy){busy=true;requestAnimationFrame(tick)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);tick();
+$$('#th button').forEach((b,i)=>b.onclick=()=>scrollTo({top:tr.offsetTop+(tr.offsetHeight-innerHeight)*(i+.5)/3}));
+/* Menu no celular */
+const mb=$('#mb'),menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Fechar':'Menu'};
+mb.onclick=()=>menu(!nav.classList.contains('o'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('o')){menu(false);mb.focus()}});
+/* Serviços */
+$$('#pn article').forEach(a=>['mouseenter','click','focusin'].forEach(t=>a.addEventListener(t,()=>$$('#pn article').forEach(x=>x.classList.toggle('on',x===a)))));
+/* Cases: no computador o detalhe aparece ao lado; no celular, abre embaixo do nome */
+const wide=matchMedia('(min-width:901px)'),li=$$('#idx li'),view=$('#view');
+const open=l=>{li.forEach(x=>{const o=x===l;x.classList.toggle('on',o);$('button',x).setAttribute('aria-expanded',o)});view.innerHTML=wide.matches?$('.view',l).innerHTML:'';watch()};
+li.forEach(l=>{const b=$('button',l),on=()=>wide.matches&&!l.classList.contains('on')&&open(l);b.onclick=()=>open(l);b.onmouseenter=on;b.onfocus=on});
+wide.addEventListener('change',()=>open($('#idx .on')));open(li[0]);
+$$('#fil button').forEach((b,i)=>b.onclick=()=>{$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.forEach(l=>l.hidden=i>0&&!l.dataset.f.split('|').includes(b.textContent));open(li.find(l=>!l.hidden))});
+/* Método */
+$('#play').onclick=e=>{const v=$('#met');v.controls=true;v.play().catch(()=>{});e.currentTarget.hidden=true;v.focus()};
+/* Formulário: envia por e-mail (FormSubmit). Se falhar, oferece o WhatsApp com as respostas prontas */
+const f=$('#leadForm'),ids=['f-nome','f-empresa','f-cargo','f-email','f-fat','f-int'],val=i=>$('#'+i).value.trim();
+const okay=i=>{const v=val(i);return !!v&&(i!=='f-email'||/^\S+@\S+\.\S+$/.test(v))};
+const mark=i=>{const g=okay(i),x=$('#'+i);x.classList.toggle('bad',!g);x.setAttribute('aria-invalid',!g);$('#'+i+'-e').hidden=g;return g};
+ids.forEach(i=>$('#'+i).addEventListener('change',()=>mark(i)));
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const bad=ids.filter(i=>!mark(i));if(bad.length){$('#'+bad[0]).focus();return}
+  const L=[['Nome','f-nome'],['Empresa','f-empresa'],['Cargo','f-cargo'],['E-mail','f-email'],['Faturamento anual','f-fat'],['Procura','f-int'],['Momento do negócio','f-msg']].map(([k,i])=>[k,val(i)]).filter(x=>x[1]);
+  const wa='https://wa.me/5554991000102?text='+encodeURIComponent('Olá, Cooltivo! Vim pelo site.\n\n'+L.map(x=>'*'+x[0]+':* '+x[1]).join('\n'));
+  const b=$('.fsend',f),t=$('span',b),er=$('#fErr');b.disabled=true;t.textContent='Enviando';er.hidden=true;
+  let sent=false;
+  if(window.PREVIA)sent=true;else try{const c=new AbortController(),to=setTimeout(()=>c.abort(),15000);
+    const r=await fetch('https://formsubmit.co/ajax/kaue@cooltivo.com.br',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:c.signal,body:JSON.stringify({_subject:'Diagnóstico de marca · site · '+val('f-empresa'),_template:'box',_captcha:'false',_replyto:val('f-email'),...Object.fromEntries(L),Origem:'Formulário da home (cooltivo.com.br)'})});
+    clearTimeout(to);const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true'}catch(_){}
+  const link=(txt,c)=>{const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';a.textContent=txt;if(c)a.className=c;return a};
+  if(sent){const d=document.createElement('div');d.className='fdone';d.tabIndex=-1;d.setAttribute('role','status');const h=document.createElement('h3'),p=document.createElement('p');
+    h.textContent='Recebemos, '+val('f-nome').split(' ')[0]+'.';p.textContent='Em até 1 dia útil a gente entra em contato para marcar a sua conversa de diagnóstico.'+(window.PREVIA?' (Esta é uma prévia: nada foi enviado.)':'');
+    d.append(h,p,link('Adiantar pelo WhatsApp','btn'));f.replaceChildren(d);d.focus({preventScroll:true});d.scrollIntoView({block:'center'})}
+  else{b.disabled=false;t.textContent='Pedir diagnóstico de marca';er.replaceChildren('Não conseguimos enviar agora. Suas respostas continuam aqui: tente de novo ou ',link('mande pelo WhatsApp'),'.');er.hidden=false}
+});
+}

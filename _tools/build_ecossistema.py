@@ -250,7 +250,7 @@ def page():
     out = head + body + bc.FOOT
     out = out.replace('href="cases.css"', 'href="../cases/cases.css"')
     out = out.replace('<li><a href="./" aria-current="page">Cases</a></li>', '<li><a href="../cases/">Cases</a></li>')
-    out = out.replace('<li><a href="../comunidade/">Comunidade</a></li>', '<li><a href="../comunidade/" aria-current="page">Comunidade</a></li>')
+    out = out.replace('<li><a href="../comunidade/">Ecossistema</a></li>', '<li><a href="../comunidade/" aria-current="page">Ecossistema</a></li>')
     out = out.replace('href="./"', 'href="../cases/"')
     return footer_fab.apply(out, '../', False)
 
