@@ -24,7 +24,7 @@ VAGAS = [
         'Domínio de estratégia e de design de marca, com projetos que mostrem os dois.',
         'Portfólio com o raciocínio por trás de cada escolha.',
         'Segurança para conversar com donos e diretores de empresa.',
-        'Valores parecidos com os nossos: coragem, clareza e criatividade.']),
+        'Valores parecidos com os nossos, vividos no dia a dia.']),
 ]
 
 VALORES = [('Coragem', 'Para defender uma ideia, dizer o que precisa ser dito e fazer diferente quando o comum não serve.'),
