@@ -10,7 +10,7 @@ OUT = os.path.join(ROOT, 'servicos')
 os.makedirs(OUT, exist_ok=True)
 
 SERRA = ('Vocês atendem empresas fora da Serra Gaúcha?',
-         'Sim. A gente atende empresas de todo o Rio Grande do Sul e de outros estados. Mas a Serra Gaúcha é a nossa casa. Foi aqui que a gente aprendeu o jogo das marcas que resistem ao tempo.')
+         'Sim. A gente atende empresas de todo o Rio Grande do Sul e de outros estados. A Serra Gaúcha é a nossa casa.')
 START = ('Por onde começar?',
          'Por uma reunião de diagnóstico de 45 minutos, para entender o momento da sua marca e os movimentos necessários.')
 
@@ -26,7 +26,7 @@ S = [
           'Uma nova geração vai assumir o negócio e precisa de uma direção clara.',
           'A empresa entrou em um mercado novo e o nome antigo já não conta tudo o que ela faz.'],
   c3=['A gente conversa com os sócios, com o time e com clientes, e estuda os concorrentes e o mercado. É aqui que aparece o que a empresa tem de único.',
-      'A gente reúne a liderança em um workshop de co-criação para decidir junto quem a empresa é, o que defende e como quer ser lembrada.',
+      'A gente reúne a liderança em um workshop de cocriação para decidir junto quem a empresa é, o que defende e como quer ser lembrada.',
       'A gente organiza tudo na plataforma de marca, um guia para o marketing, para o comercial e para quem chega na empresa.'],
   recebe=[('Posicionamento único', 'O lugar que a sua empresa ocupa na cabeça do cliente e que nenhum concorrente consegue ocupar. A resposta para a pergunta: por que escolher a sua empresa?'),
           ('Mensagem clara', 'A forma de dizer isso que qualquer pessoa entende de primeira: o cliente, o vendedor, o pessoal da produção e a próxima geração da família.'),
@@ -50,16 +50,16 @@ S = [
       'A gente define junto com vocês os temas, a linha de conteúdo e o papel de cada canal.',
       'A gente produz, publica e acompanha todo mês, com fotos e vídeos reais da empresa e do seu pessoal.'],
   recebe=[('Planejamento e direção criativa', 'O plano do que a marca vai dizer, em quais canais e com qual frequência, com a direção criativa que mantém tudo coerente com o posicionamento.'),
-          ('Produção de conteúdo', 'Roteiro, gravação, fotos, vídeos e textos com direção criativa da Cooltivo e dos parceiros da nossa comunidade.'),
+          ('Produção de conteúdo', 'Roteiro, gravação, fotos, vídeos e textos com direção criativa da Cooltivo e dos parceiros do nosso ecossistema.'),
           ('Estratégia e gestão de canais', 'Publicação, acompanhamento dos números e ajustes mês a mês para o conteúdo trazer resultado.')],
   cases=['soprano', 'dsf-advogados', 'garbo'],
   faq=[('Quanto tempo dura o contrato?', 'Os contratos de gestão de marca são de 6 a 12 meses. É o tempo para a marca ganhar constância e para os resultados aparecerem.'),
-       ('Vocês produzem as fotos e os vídeos?', 'Sim. A gente conduz as produções com direção criativa própria e com parceiros da nossa comunidade, como a Vitral Filmes.'),
+       ('Vocês produzem as fotos e os vídeos?', 'Sim. A gente conduz as produções com direção criativa própria e com parceiros do nosso ecossistema, como a Vitral Filmes.'),
        ('Em quais canais vocês atuam?', 'Nos que fazem sentido para o seu cliente, como Instagram, LinkedIn, YouTube e site. Isso é definido no planejamento.'),
        SERRA, START]),
  dict(slug='consultoria-de-marketing', name='Consultoria de marketing', tipo='Pontual ou recorrente', dur='Formato flexível',
   seo_t='Consultoria de marketing com Kauê Grasnievicz · Cooltivo · Serra Gaúcha',
-  seo_d='Consultoria de marketing com Kauê Grasnievicz: visão de brand advisor conectada ao marketing. Planejamento, diagnóstico de marca, posicionamento e funis para empresas do RS.',
+  seo_d='Consultoria de marketing com Kauê Grasnievicz: visão de brand advisor conectada ao marketing. Planejamento, diagnóstico de marca, posicionamento e plano de ações para empresas do RS.',
   h1='Visão de marca e de marketing na mesma mesa.',
   intro='A consultoria de marketing da Cooltivo é conduzida pessoalmente por Kauê Grasnievicz. O diferencial está na conexão de duas visões: a de brand advisor, que cuida do que a marca é e de como ela gera valor, e a de quem vive o marketing no dia a dia, com metas, canais e funis. Marca sem marketing não vende. Marketing sem marca vira só ação. Aqui, as duas trabalham juntas.',
   hero_video='capa',
@@ -80,14 +80,17 @@ S = [
   recebe=[('Planejamento de marketing', 'O plano de marketing da empresa, com prioridades, metas e investimento, construído a partir dos objetivos do negócio.'),
           ('Diagnóstico e reestruturação de marca', 'Uma leitura honesta de como a marca está hoje, do que precisa mudar e do que precisa ser preservado, com o caminho para reestruturar.'),
           ('Posicionamento', 'O lugar que a empresa quer ocupar na cabeça do cliente, verdadeiro para você, diferente no mercado e relevante para quem compra.'),
-          ('Cronograma de ações e funis', 'As ações do ano organizadas no tempo, com os funis que levam o cliente do primeiro contato até a venda, e encontros recorrentes com Kauê para ajustar a rota.')],
+          ('Cronograma de ações', 'As ações do ano organizadas no tempo, do primeiro contato com o cliente até a venda, e encontros recorrentes com Kauê para ajustar a rota.')],
   cases=['introduce', 'vino-verace'],
   faq=[('Quem conduz a consultoria?', 'Kauê Grasnievicz, cofundador e diretor de estratégia da Cooltivo, conduz pessoalmente cada consultoria, com o apoio do time do estúdio quando o plano pede execução.'),
-       ('O que diferencia essa consultoria?', 'A conexão entre duas visões que costumam andar separadas: a de brand advisor, que pensa a marca como ativo e fonte de valor, e a de marketing, que transforma essa visão em plano, canais, funis e resultado.'),
+       ('O que diferencia essa consultoria?', 'A conexão entre duas visões que costumam andar separadas: a de brand advisor, que pensa a marca como ativo e fonte de valor, e a de marketing, que transforma essa visão em plano, canais e resultado.'),
        ('A consultoria é pontual ou recorrente?', 'Os dois. A gente monta o formato com você: uma imersão pontual ou um acompanhamento contínuo.'),
        ('Para que tamanho de empresa faz sentido?', 'Para empresas médias e grandes que querem tratar o marketing como parte da estratégia do negócio.'),
        SERRA, START]),
 ]
+import textos
+for _s in S:
+    _s.update(textos.SERV.get(_s['slug'], {}))
 BY = {c['slug']: c for c in bc.CASES}
 
 

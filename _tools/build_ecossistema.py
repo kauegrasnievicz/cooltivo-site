@@ -35,7 +35,7 @@ P = [
       desc='Médias e grandes produções com foco em eficiência operacional, além de estúdio próprio de podcast.',
       cases=['introduce', 'vino-verace'], site=''),
  dict(nome='Impulse Company', cat=3, papel='Marketing de performance B2B',
-      desc='Funis de aquisição para vendas complexas, com geração de demanda do tráfego ao fechamento.',
+      desc='Anúncios e geração de demanda para vendas complexas, do primeiro clique ao fechamento.',
       cases=['introduce', 'dsf-advogados', 'vino-verace'], site='https://impulsecompany.com.br/'),
  dict(nome='Dinâmica', cat=3, papel='Assessoria de imprensa e conteúdo',
       desc='De Caxias do Sul desde 1984: há 40 anos mostra ao mundo a potência e o diferencial das empresas.',
@@ -120,7 +120,7 @@ PASSOS = [('Context', 'A Cooltivo entende o negócio, o momento da marca e o que
 
 GANHOS = [('Um time sob medida', 'Cada projeto reúne só os especialistas de que ele precisa, no tamanho certo para o seu negócio.'),
           ('Uma estratégia no centro', 'Todas as frentes partem da mesma plataforma de marca, então tudo conta a mesma história.'),
-          ('Um ponto de contato', 'A Cooltivo conduz e orquestra a comunidade. Você fala com a gente e a gente coordena o resto.')]
+          ('Um ponto de contato', 'A Cooltivo conduz e orquestra o ecossistema. Você fala com a gente e a gente coordena o resto.')]
 
 
 def initials(n):

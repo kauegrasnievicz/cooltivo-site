@@ -182,6 +182,10 @@ CASES = [
   collab='Impulse Company e Balsa Produtora', video='vino-verace', ig='https://www.instagram.com/p/DN1TI1sZil0/'),
 ]
 
+import textos
+for _c in CASES:
+    _c.update(textos.CASES.get(_c['slug'], {}))
+
 e = html.escape
 tese = open(os.path.join(ROOT, 'tese.html'), encoding='utf-8').read()
 DEFS = re.search(r'<svg width="0" height="0".*?</svg>', tese, re.S).group(0)
