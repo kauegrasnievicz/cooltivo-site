@@ -241,7 +241,7 @@ FOOT = '''
     <div class="wrap">
       <a class="brand" href="../index.html"><svg class="sym"><use href="#sym"/></svg><b>cooltivo</b><span>estúdio</span></a>
       <div class="sig"><svg class="sym"><use href="#sym"/></svg>NOTHING GREAT<br>IS MADE ALONE</div>
-      <div class="links"><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a><span>© 2026 Cooltivo</span></div>
+      <div class="links"><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a><span>© 2027 Cooltivo</span></div>
     </div>
   </footer>
 </section>

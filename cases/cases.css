@@ -572,6 +572,7 @@ nav ul{gap:32px;font-weight:500;font-size:16px}
 @media (max-width:900px){.mb{display:block}nav ul,nav.solid ul{display:none}nav.o,nav.o.solid{background:#1d3a2a;color:#fff8e7}nav.o ul{display:block;position:absolute;left:0;right:0;top:100%;background:#1d3a2a;padding:6px 20px 26px}nav.o ul a,nav.solid.o ul a{display:block;padding:11px 0;font:700 30px/1.2 var(--font-display);letter-spacing:-.03em;color:#fff8e7}}
 /* /acabamento 2027 */
 
+
 /* fab+fnav */
 footer .fnav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;align-items:start;gap:18px 88px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(249,243,227,.18)}
 footer .fnav>div{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:8px 22px}
