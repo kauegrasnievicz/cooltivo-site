@@ -10,28 +10,20 @@ e = html.escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'talentos')
 os.makedirs(OUT, exist_ok=True)
-POSTED = '2026-11-05'
+POSTED = '2026-12-22'
 
 VAGAS = [
- dict(id='designer', name='Designer de marca', fmt='PJ',
-  lead='A gente procura alguém apaixonado por criar marcas únicas, autênticas e corajosas, feitas para resistir ao tempo. Alguém que, antes de abrir o software, quer entender o negócio, os clientes e os concorrentes, porque sabe que uma identidade forte nasce de uma estratégia clara.',
-  faz=['Mergulhar no negócio dos clientes junto com o time, nos diagnósticos e workshops.',
-       'Transformar a estratégia e a plataforma de marca em identidade visual coerente.',
-       'Criar sistemas de marca completos: logo, tipografia, cores, grafismos e aplicações.',
-       'Cuidar para que a marca apareça inteira em todos os lugares onde ela vive.'],
-  quem=['Portfólio com marcas autorais e o raciocínio por trás de cada escolha.',
-        'Repertório de design, arte e cultura.',
-        'Gosto por apresentar ideias e defender o porquê delas.',
-        'Valores parecidos com os nossos: coragem, clareza e criatividade.']),
- dict(id='social', name='Social media', fmt='PJ',
-  lead='A gente procura alguém que entenda que rede social é conversa com gente. Você vai cuidar da presença digital das marcas que a Cooltivo atende, do planejamento ao relatório, com o mesmo cuidado em cada etapa.',
-  faz=['Criar o planejamento de conteúdo de cada marca.',
-       'Montar e manter o calendário editorial.',
-       'Operar os canais: publicar, responder e acompanhar a comunidade.',
-       'Gerar relatórios de performance e propor ajustes a partir dos números.'],
-  quem=['Escrita clara e criativa, no jeito de falar de cada marca.',
-        'Organização para cuidar de várias marcas ao mesmo tempo.',
-        'Curiosidade pelos números e pelo que eles contam.',
+ dict(id='estrategista', name='Estrategista de marca', fmt='PJ, pleno ou sênior',
+  lead='A gente procura alguém que pensa a marca e também desenha a marca. Que entende o negócio, encontra o lugar que a empresa pode ocupar na cabeça do cliente e transforma essa decisão em identidade visual.',
+  faz=['Conduzir diagnósticos e workshops de posicionamento com a liderança dos clientes, junto com o Kauê.',
+       'Pesquisar mercado, concorrentes e clientes para encontrar o que só aquela empresa pode dizer.',
+       'Construir a plataforma de marca: posicionamento, mensagem e jeito de falar.',
+       'Transformar a estratégia em identidade visual: logo, tipografia, cores, grafismos e aplicações.',
+       'Apresentar e defender o trabalho com os clientes.'],
+  quem=['De preferência, mais de 10 anos de experiência com marcas.',
+        'Domínio de estratégia e de design de marca, com projetos que mostrem os dois.',
+        'Portfólio com o raciocínio por trás de cada escolha.',
+        'Segurança para conversar com donos e diretores de empresa.',
         'Valores parecidos com os nossos: coragem, clareza e criatividade.']),
 ]
 
@@ -132,12 +124,12 @@ def page():
 </script>
 '''
     path = '/talentos/'
-    t = 'Talentos · Vagas abertas na Cooltivo · Designer de marca e Social media'
-    d = 'Vagas abertas na Cooltivo, estúdio de branding da Serra Gaúcha: designer de marca e social media, formato PJ. Gente acima da média, com valores e um querer.'
+    t = 'Talentos · Vaga aberta na Cooltivo · Estrategista de marca'
+    d = 'Vaga aberta na Cooltivo, firma de marca e marketing da Serra Gaúcha: estrategista de marca pleno ou sênior, que também seja designer de branding. Formato PJ.'
     jobs = [{'@context': 'https://schema.org', '@type': 'JobPosting', 'title': v['name'], 'description': '<p>' + e(v['lead']) + '</p><p>O que você vai fazer:</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in v['faz']) + '</ul>',
              'datePosted': POSTED, 'employmentType': 'CONTRACTOR', 'hiringOrganization': {'@type': 'Organization', 'name': 'Cooltivo Estúdio', 'sameAs': seo.BASE + '/', 'logo': seo.BASE + '/img/favicon.svg'},
              'jobLocation': {'@type': 'Place', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Gramado', 'addressRegion': 'RS', 'addressCountry': 'BR'}},
-             'directApply': True, 'url': seo.BASE + path + '#vaga-' + v['id']} for v in VAGAS]
+             'directApply': True, 'url': seo.BASE + path + '#' + v['id']} for v in VAGAS]
     sch = jobs + [seo.crumbs([('Cooltivo', '/'), ('Talentos', path)])]
     head = bc.HEAD.format(title=e(t), desc=e(d), seo=seo.head(path, t, d, 'talentos.jpg', 'website', sch))
     out = head + body + bc.FOOT
