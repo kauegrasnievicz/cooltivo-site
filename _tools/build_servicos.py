@@ -12,7 +12,7 @@ os.makedirs(OUT, exist_ok=True)
 SERRA = ('Vocês atendem empresas fora da Serra Gaúcha?',
          'Sim. A gente atende empresas de todo o Rio Grande do Sul e de outros estados. A Serra Gaúcha é a nossa casa.')
 START = ('Por onde começar?',
-         'Por uma reunião de diagnóstico de 45 minutos, para entender o momento da sua marca e os movimentos necessários.')
+         'Por uma reunião de diagnóstico de 30 minutos, para entender o momento da sua marca e os movimentos necessários.')
 
 S = [
  dict(slug='posicionamento-de-marca', name='Posicionamento de marca', tipo='Projeto pontual', dur='6 a 8 semanas',
@@ -163,7 +163,7 @@ def page(s):
       <div class="ch-brand"><span class="seg">{e(s['name'])} · {e(s['tipo'])}</span></div>
       <h1>{e(s['h1'])}</h1>
       <p class="sum">{e(s['intro'])}</p>
-      <div class="btns sv-btns"><a class="btn btn-soft" href="../conversa.html">Agendar diagnóstico de 45 min <svg><use href="#arr"/></svg></a><a class="btn btn-line-inv" href="{wa}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+      <div class="btns sv-btns"><a class="btn btn-soft" href="../conversa.html">Agendar diagnóstico de 30 min <svg><use href="#arr"/></svg></a><a class="btn btn-line-inv" href="{wa}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
       <div class="nums"><div><b>{e(s['dur'])}</b><span>{e(s['tipo'])}</span></div><div><b>{e(n2[0])}</b><span>{e(n2[1])}</span></div></div>
     </div>{hv}
   </div>

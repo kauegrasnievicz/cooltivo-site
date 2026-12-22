@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_talentos as bt, build_home as bh, footer_fab
 ROOT = bh.ROOT; e = html.escape; ARR = bh.ARR; SYM = bh.SYM
 R = lambda *p: os.path.join(ROOT, *p)
-V = 9
+V = 10
 DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{bh.defs["sym"]}{bh.defs["arr"]}</defs></svg>'
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}
 clip = lambda c: CLIP.get(c['video'], c['video'])
@@ -20,7 +20,7 @@ def nav(cur):
 home = open(R('index.html'), encoding='utf-8').read()
 FT = re.search(r'<footer class="ft">.*?</footer>', home, re.S).group(0)
 FT = FT.replace('href="#topo"', 'href="../"'); FT = re.sub(r'href="(servicos|cases|tese|comunidade|talentos)', r'href="../\1', FT)
-def cta(t='Vamos cultivar sua marca?', x='Conte em que momento a empresa está. A gente responde em até 1 dia útil para marcar uma conversa de diagnóstico, de 45 minutos.'):
+def cta(t='Vamos cultivar uma marca forte juntos?', x='Conte em que momento a empresa está e agende uma conversa de 30 minutos com o nosso diretor. Ele analisa o cenário atual com você e apresenta um primeiro diagnóstico da sua marca.'):
     return f'<section class="fim cta"><div class="w"><h2>{t}</h2><div><p class="lead">{x}</p><a class="btn" href="../#contato">Fazer diagnóstico de marca {ARR}</a></div></div></section>'
 
 def save(path, cur, body, cls=''):

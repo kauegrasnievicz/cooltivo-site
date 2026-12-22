@@ -153,7 +153,7 @@ const Q=[
  {id:'invest_futuro',s:'mkt',t:'choice',title:'Quanto você pretende investir na construção da marca nos próximos 12 meses?',opts:['Até R$ 30 mil','De R$ 30 a 80 mil','De R$ 80 a 150 mil','Acima de R$ 150 mil','Ainda não defini'],req:1},
  {id:'quando',s:'mkt',t:'choice',title:'Quando você quer começar?',opts:['Agora, é prioridade','Nos próximos 3 meses','Em 3 a 6 meses','Ainda estou explorando'],req:1},
 
- {t:'section',s:'fim',title:'Quase lá, <span>{nome}.</span>',help:'Para onde enviamos o diagnóstico e marcamos a reunião de 45 minutos?'},
+ {t:'section',s:'fim',title:'Quase lá, <span>{nome}.</span>',help:'Para onde enviamos o diagnóstico e marcamos a reunião de 30 minutos?'},
  {id:'whats',s:'fim',t:'tel',title:'Qual é o seu WhatsApp?',ph:'(54) 9 0000-0000',req:1},
  {id:'email',s:'fim',t:'email',title:'E o seu e-mail?',ph:'nome@empresa.com.br',req:1},
  {t:'done'}
@@ -182,7 +182,7 @@ function render(dir){
   const head=!q.title?'':`<div class="num">${n}<svg><use href="#arr"/></svg><span style="opacity:.6">de ${answerable.length}</span></div><h2>${fill(q.title)}</h2>${q.help?`<p class="help">${fill(q.help)}</p>`:''}`;
   if(q.t==='intro'){
     h=`<div class="q"><div class="num">Diagnóstico de marca · cerca de 10 minutos</div><h1>Vamos entender a sua marca: <span>passado, presente e futuro.</span></h1>
-      <p class="help">Este diagnóstico prepara a nossa reunião de 45 minutos. Com ele, chegamos entendendo o momento da sua marca e os movimentos necessários para ela crescer.</p>
+      <p class="help">Este diagnóstico prepara a nossa reunião de 30 minutos. Com ele, chegamos entendendo o momento da sua marca e os movimentos necessários para ela crescer.</p>
       <div class="parts"><div><b>Passado</b><span>Origem e valores</span></div><div><b>Presente</b><span>Dores e desafios</span></div><div><b>Futuro</b><span>Visão e objetivos</span></div><div><b>Marketing hoje</b><span>Ponto de partida</span></div></div>
       <div class="act"><button class="btn" type="button" data-next>${Object.keys(A).length?'Continuar de onde parei':'Começar'} <svg><use href="#arr"/></svg></button><span class="hint">ou aperte <kbd>Enter ↵</kbd></span></div></div>`;
   }else if(q.t==='section'){
@@ -205,7 +205,7 @@ function render(dir){
   }else if(q.t==='done'){
     const r=report();
     h=`<div class="q done"><div class="num">Diagnóstico concluído</div><h1>Obrigado, <span>${esc(A.nome||'')}</span>!</h1>
-      <p class="help">Agora é só enviar o diagnóstico para a Cooltivo. Com ele em mãos, marcamos a reunião de 45 minutos para entender o momento da ${esc(A.empresa||'sua marca')} e os movimentos necessários.</p>
+      <p class="help">Agora é só enviar o diagnóstico para a Cooltivo. Com ele em mãos, marcamos a reunião de 30 minutos para entender o momento da ${esc(A.empresa||'sua marca')} e os movimentos necessários.</p>
       <div class="send"><a class="btn btn-soft" id="sendW" href="https://wa.me/5554991000102?text=${encodeURIComponent(r)}" target="_blank" rel="noopener">Enviar pelo WhatsApp <svg><use href="#arr"/></svg></a>
       <a class="btn btn-line-inv" href="mailto:kaue@cooltivo.com.br?subject=${encodeURIComponent('Diagnóstico de marca · '+(A.empresa||''))}&body=${encodeURIComponent(r)}">Enviar por e-mail</a>
       <button class="btn btn-line-inv" type="button" id="copy">Copiar respostas</button></div>
@@ -297,7 +297,7 @@ function report(){
   const r=reading();
   const L2=(t,id)=>`*${t}:* ${val(id)}`;
   return [
-`Olá, Cooltivo! Respondi o diagnóstico de marca e quero agendar a reunião de 45 minutos.`,
+`Olá, Cooltivo! Respondi o diagnóstico de marca e quero agendar a reunião de 30 minutos.`,
 ``,
 `*DIAGNÓSTICO DE MARCA · ${(A.empresa||'').toUpperCase()}*`,
 ``,

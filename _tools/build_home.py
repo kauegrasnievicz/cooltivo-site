@@ -76,7 +76,7 @@ HTML = f'''<!doctype html>
 <meta name="description" content="">
 <link rel="icon" href="img/favicon.svg">
 <link rel="preload" as="image" href="video/capa-2-poster.jpg">
-<link rel="stylesheet" href="assets/home.css?v=7">
+<link rel="stylesheet" href="assets/home.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{defs['sym']}{defs['arr']}</defs></svg>
@@ -99,8 +99,8 @@ HTML = f'''<!doctype html>
 
 <section class="met" id="metodo" aria-label="Nosso método"><video id="met" class="fill" playsinline preload="none" poster="video/metodo-3cs.jpg" src="video/metodo-3cs.mp4"></video><button id="play" type="button" aria-label="Assistir ao vídeo do método, 38 segundos"></button></section>
 
-<section class="end cta" id="contato"><div class="w"><div class="fg"><div class="ch"><h2>Vamos cultivar sua marca?</h2><p class="lead">Conte em que momento a empresa está. A gente responde em até 1 dia útil para marcar uma conversa de diagnóstico, de 45 minutos.</p><ul><li><span>WhatsApp</span><a href="https://wa.me/5554991000102" target="_blank" rel="noopener">(54) 9.9100-0102</a></li><li><span>E-mail</span><a href="mailto:kaue@cooltivo.com.br">kaue@cooltivo.com.br</a></li></ul></div>
-<form id="leadForm" novalidate>{form}<div class="full"><button class="btn fsend" type="submit"><span>Pedir diagnóstico de marca</span> {ARR}</button><p class="fnote">Suas respostas vão direto para a equipe da Cooltivo.</p><p class="ferr" id="fErr" role="alert" hidden></p></div></form></div></div></section>
+<section class="end cta" id="contato"><div class="w"><div class="fg"><div class="ch"><h2>Vamos cultivar uma marca forte juntos?</h2><p class="lead">Conte em que momento a empresa está e agende uma conversa de 30 minutos com o nosso diretor. Ele analisa o cenário atual com você e apresenta um primeiro diagnóstico da sua marca.</p><ul><li><span>WhatsApp</span><a href="https://wa.me/5554991000102" target="_blank" rel="noopener">(54) 9.9100-0102</a></li><li><span>E-mail</span><a href="mailto:kaue@cooltivo.com.br">kaue@cooltivo.com.br</a></li></ul></div>
+<form id="leadForm" novalidate>{form}<div class="full"><button class="btn fsend" type="submit"><span>Pedir diagnóstico de marca</span> {ARR}</button><p class="fnote">Suas respostas vão direto para a equipe da Cooltivo. A gente responde em até 1 dia útil.</p><p class="ferr" id="fErr" role="alert" hidden></p></div></form></div></div></section>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>Made in Rio Grande do Sul</span><span>© 2027 Cooltivo</span></div></div></footer>
 {footer_fab.FAB('')}
