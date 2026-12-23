@@ -59,12 +59,12 @@ cases = j(f'''<li data-f="{'|'.join(c[6])}"{" class=on" if i == 0 else ""}><butt
 gente = j(f'<li><img class="fill" src="img/eco/{a}.jpg" alt="" loading="lazy"><span><b>{n}</b>{p}</span></li>' for n, p, a in PESSOAS)
 def campo(i, n, lab, attrs, erro, tipo='text'):
     return f'<label class="f"><span>{lab}</span><input id="{i}" name="{n}" type="{tipo}" required {attrs} aria-describedby="{i}-e"><small id="{i}-e" class="er" hidden>{erro}</small></label>'
-def sel(i, n, lab, ops, erro):
-    return f'<label class="f"><span>{lab}</span><select id="{i}" name="{n}" required aria-describedby="{i}-e"><option value="" disabled selected>Selecione</option>{j(f"<option>{o}</option>" for o in ops)}</select><small id="{i}-e" class="er" hidden>{erro}</small></label>'
+def sel(i, n, lab, ops, erro, req=True):
+    return f'<label class="f"><span>{lab}</span><select id="{i}" name="{n}"{" required" if req else ""} aria-describedby="{i}-e"><option value=""{" disabled" if req else ""} selected>Selecione</option>{j(f"<option>{o}</option>" for o in ops)}</select><small id="{i}-e" class="er" hidden>{erro}</small></label>'
 form = (campo('f-nome','nome','Seu nome','autocomplete="name"','Escreva seu nome.') + campo('f-empresa','empresa','Empresa','autocomplete="organization"','Escreva o nome da empresa.')
   + campo('f-cargo','cargo','Cargo','autocomplete="organization-title"','Escreva seu cargo.') + campo('f-email','email','E-mail','autocomplete="email" inputmode="email"','Confira o e-mail. Exemplo: voce@empresa.com.br','email')
-  + sel('f-fat','faturamento','Faturamento anual da empresa',['Até R$ 1 milhão','De R$ 1 a 5 milhões','De R$ 5 a 20 milhões','De R$ 20 a 100 milhões','Acima de R$ 100 milhões'],'Escolha uma faixa de faturamento.')
-  + sel('f-int','interesse','O que você procura?',['Posicionamento de marca','Gestão de marca','Consultoria de marketing','Ainda não sei, quero conversar'],'Escolha uma opção.')
+  + sel('f-fat','faturamento','Faturamento anual (opcional)',['Até R$ 1 milhão','De R$ 1 a 5 milhões','De R$ 5 a 20 milhões','De R$ 20 a 100 milhões','Acima de R$ 100 milhões'],'Escolha uma faixa de faturamento.', False)
+  + sel('f-int','interesse','O que está na sua mesa hoje?',['O cliente só fala em preço','O mercado ainda nos vê como éramos','A próxima geração vai assumir a empresa','Vamos entrar em um mercado novo','Temos mais de uma marca para organizar','Outro assunto, prefiro conversar'],'Escolha uma opção.')
   + '<label class="f full"><span>Em que momento a empresa está? (opcional)</span><textarea id="f-msg" name="mensagem" rows="3"></textarea></label>')
 
 HTML = f'''<!doctype html>
@@ -104,7 +104,7 @@ HTML = f'''<!doctype html>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>Made in Rio Grande do Sul</span><span>© 2027 Cooltivo</span></div></div></footer>
 {footer_fab.FAB('')}
-<script src="assets/home.js?v=6" defer></script>
+<script src="assets/home.js?v=7" defer></script>
 </body>
 </html>
 '''

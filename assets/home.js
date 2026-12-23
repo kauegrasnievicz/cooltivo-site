@@ -32,13 +32,15 @@ $$('#fil button').forEach((b,i)=>b.onclick=()=>{$$('#fil button').forEach(x=>x.s
 /* Método */
 $('#play').onclick=e=>{const v=$('#met');v.controls=true;v.play().catch(()=>{});e.currentTarget.hidden=true;v.focus()};
 /* Formulário: envia por e-mail (FormSubmit). Se falhar, oferece o WhatsApp com as respostas prontas */
-const f=$('#leadForm'),ids=['f-nome','f-empresa','f-cargo','f-email','f-fat','f-int'],val=i=>$('#'+i).value.trim();
+const f=$('#leadForm'),ids=['f-nome','f-empresa','f-cargo','f-email','f-int'],val=i=>$('#'+i).value.trim();
 const okay=i=>{const v=val(i);return !!v&&(i!=='f-email'||/^\S+@\S+\.\S+$/.test(v))};
 const mark=i=>{const g=okay(i),x=$('#'+i);x.classList.toggle('bad',!g);x.setAttribute('aria-invalid',!g);$('#'+i+'-e').hidden=g;return g};
 ids.forEach(i=>$('#'+i).addEventListener('change',()=>mark(i)));
+/* Limpa o erro enquanto a pessoa digita: se sumisse só ao sair do campo, o botão mudaria de lugar no meio do clique */
+ids.forEach(i=>$('#'+i).addEventListener('input',()=>{if($('#'+i).classList.contains('bad')&&okay(i))mark(i)}));
 f.addEventListener('submit',async e=>{e.preventDefault();
   const bad=ids.filter(i=>!mark(i));if(bad.length){$('#'+bad[0]).focus();return}
-  const L=[['Nome','f-nome'],['Empresa','f-empresa'],['Cargo','f-cargo'],['E-mail','f-email'],['Faturamento anual','f-fat'],['Procura','f-int'],['Momento do negócio','f-msg']].map(([k,i])=>[k,val(i)]).filter(x=>x[1]);
+  const L=[['Nome','f-nome'],['Empresa','f-empresa'],['Cargo','f-cargo'],['E-mail','f-email'],['Faturamento anual','f-fat'],['O que está na mesa','f-int'],['Momento do negócio','f-msg']].map(([k,i])=>[k,val(i)]).filter(x=>x[1]);
   const wa='https://wa.me/5554991000102?text='+encodeURIComponent('Olá, Cooltivo! Vim pelo site.\n\n'+L.map(x=>'*'+x[0]+':* '+x[1]).join('\n'));
   const b=$('.fsend',f),t=$('span',b),er=$('#fErr');b.disabled=true;t.textContent='Enviando';er.hidden=true;
   let sent=false;
