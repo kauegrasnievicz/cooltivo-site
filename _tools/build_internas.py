@@ -6,7 +6,7 @@ import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_t
 ROOT = bh.ROOT; e = html.escape; ARR = bh.ARR; SYM = bh.SYM
 R = lambda *p: os.path.join(ROOT, *p)
 V = 15
-MV = 6  # assets/movimento.css e .js, comuns com a home
+MV = 7  # assets/movimento.css e .js, comuns com a home
 MVH = '<script>document.documentElement.classList.add("mv");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")},3000)</script>'
 DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{bh.defs["sym"]}{bh.defs["arr"]}</defs></svg>'
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}

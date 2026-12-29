@@ -8,7 +8,8 @@ rd = lambda f: open(R(f), encoding='utf-8').read()
 home = rd('index.html')
 NAV = re.search(r'<header class="nav".*?</header>', home, re.S).group(0).replace('href="#topo"', 'href="./"').replace('<a href="#', '<a href="./#')
 FT = re.search(r'<footer class="ft">.*?</footer>', home, re.S).group(0).replace('href="#topo"', 'href="./"')
-FAB = re.search(r'<!-- fab -->.*?<!-- /fab -->', home, re.S).group(0)
+import footer_fab
+FAB = footer_fab.FAB('')
 CLI = re.search(r'<section class="cli".*?<ul>(.*?)</ul>', home, re.S).group(1)
 CSS = re.findall(r'<link rel="stylesheet" href="assets/(?:home|movimento|paleta)\.css[^>]*>', home); assert len(CSS) == 3
 JS = re.search(r'<script src="assets/movimento\.js[^>]*></script>', home).group(0)

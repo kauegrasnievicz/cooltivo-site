@@ -3,6 +3,9 @@ Rodar antes de seo_static.py, que aplica título, descrição e dados estruturad
 import os, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import footer_fab
+# barra fixa da home: um CTA e o WhatsApp do Kauê (nas internas segue o botão de footer_fab)
+BARRA = ('<div class="barra" id="barra"><a class="bw" href="' + footer_fab.WA + '" target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp"><img src="img/kaue-avatar.jpg" alt="" width="46" height="46"><i class="fab-on" aria-hidden="true"></i></a>'
+ '<a class="bc" href="#contato"><span><b>Quero meu diagnóstico</b><small>30 min com o nosso diretor</small></span><i aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 SYM = '<svg class="sym" aria-hidden="true"><use href="#sym"/></svg>'
@@ -87,14 +90,14 @@ HTML = f'''<!doctype html>
 <link rel="preload" as="image" href="video/capa-2-poster.jpg">
 <link rel="stylesheet" href="assets/home.css?v=15">
 <link rel="stylesheet" href="assets/movimento.css?v=2">
-<link rel="stylesheet" href="assets/paleta.css?v=6">
+<link rel="stylesheet" href="assets/paleta.css?v=7">
 <script>document.documentElement.classList.add("mv");setTimeout(function(){{var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")}},3000)</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{defs['sym']}{defs['arr']}</defs></svg>
 <header class="nav" id="nav"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><button id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button><ul id="menu"><li><a href="#entregas">Serviços</a></li><li><a href="#cases">Cases</a></li><li><a href="#rede">Ecossistema</a></li><li><a href="#historia">Nossa história</a></li><li><a href="#contato">Contato</a></li></ul></header>
 <main>
-<section class="open" id="topo"><div class="stage" id="stage"><svg class="par l" viewBox="205 295 170 488" aria-hidden="true"><path fill="currentColor" d="M298 781C245 727 219 667 210 594 207 573 206 531 208 509 214 426 244 352 290 306L300 297H372C334 346 316 377 300 419 291 442 284 472 280 499 278 516 278 562 280 578 289 654 316 715 368 781Z"/></svg><div class="film"><video class="fill" id="capa" muted loop playsinline autoplay poster="video/capa-2-poster.jpg" src="video/capa-2.mp4" data-auto></video></div><svg class="par r" viewBox="705 295 170 488" aria-hidden="true"><path fill="currentColor" d="M782 781C835 727 861 667 870 594 873 573 874 531 872 509 866 426 836 352 790 306L780 297H708C746 346 764 377 780 419 789 442 796 472 800 499 802 516 802 562 800 578 791 654 764 715 712 781Z"/></svg><div class="tit"><h1>Cultivamos marcas que resistem ao tempo.</h1></div><div class="q"><p>Para seu negócio <span>valer mais,</span> <span>vender melhor</span> <span>e durar mais.</span></p></div><div class="sub"><p class="dep">Marketing &amp; Marca.</p><a class="btn" href="#contato">Fazer diagnóstico de marca {ARR}</a></div></div></section>
+<section class="open" id="topo"><div class="stage" id="stage"><svg class="par l" viewBox="205 295 170 488" aria-hidden="true"><path fill="currentColor" d="M298 781C245 727 219 667 210 594 207 573 206 531 208 509 214 426 244 352 290 306L300 297H372C334 346 316 377 300 419 291 442 284 472 280 499 278 516 278 562 280 578 289 654 316 715 368 781Z"/></svg><div class="film"><video class="fill" id="capa" muted loop playsinline autoplay poster="video/capa-2-poster.jpg" src="video/capa-2.mp4" data-auto></video></div><svg class="par r" viewBox="705 295 170 488" aria-hidden="true"><path fill="currentColor" d="M782 781C835 727 861 667 870 594 873 573 874 531 872 509 866 426 836 352 790 306L780 297H708C746 346 764 377 780 419 789 442 796 472 800 499 802 516 802 562 800 578 791 654 764 715 712 781Z"/></svg><div class="tit"><h1>Cultivamos marcas que resistem ao tempo.</h1></div><div class="q"><p>Para seu negócio <span>valer mais,</span> <span>vender melhor</span> <span>e durar mais.</span></p></div><div class="sub"><p class="dep">Marketing &amp; Marca.</p></div></div></section>
 
 <section class="cli" id="clientes"><h2>+ de 100 cases já passaram pela Cooltivo</h2><ul>{clientes}</ul></section>
 
@@ -114,8 +117,8 @@ HTML = f'''<!doctype html>
 <form id="leadForm" novalidate>{form}<div class="full"><button class="btn fsend" type="submit"><span>Pedir diagnóstico de marca</span> {ARR}</button><p class="fnote">Suas respostas vão direto para a equipe da Cooltivo. A gente responde em até 1 dia útil.</p><p class="ferr" id="fErr" role="alert" hidden></p></div></form></div></div></section>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>© 2027 Cooltivo</span></div></div></footer>
-{footer_fab.FAB('')}
-<script src="assets/home.js?v=13" defer></script>
+{BARRA}
+<script src="assets/home.js?v=14" defer></script>
 <script src="assets/movimento.js?v=5" defer></script>
 </body>
 </html>

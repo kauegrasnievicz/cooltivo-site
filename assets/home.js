@@ -10,13 +10,15 @@ watch();
 /* Celular: se o vídeo da capa não começar sozinho, tenta de novo no primeiro toque ou rolagem */
 {const v=$('#capa'),go=()=>{if(v.paused&&!calm.matches&&scrollY<innerHeight)v.play().catch(()=>{})};['touchstart','scroll','click'].forEach(t=>addEventListener(t,go,{once:true,passive:true}))}
 /* Capa e tríade acompanham a rolagem */
-const nav=$('#nav'),st=$('#stage'),op=$('#topo'),tr=$('#trs'),fab=$('#waFab');let cur=0,busy=false;
+const nav=$('#nav'),st=$('#stage'),op=$('#topo'),tr=$('#trs'),barra=$('#barra');let cur=0,busy=false;
 const cl=x=>Math.max(0,Math.min(1,x));
 const set=i=>{if(i===cur)return;const prev=cur;cur=i;$$('#tr video').forEach((x,k)=>x.classList.toggle('old',k===prev));['#th button','#cx>div','#tr video'].forEach(q=>$$(q).forEach((x,k)=>x.classList.toggle('on',k===i)))};
-const tick=()=>{busy=false;const y=scrollY,h=op.offsetHeight-innerHeight;nav.classList.toggle('s',y>h+innerHeight*.1);fab.classList.toggle('pre',y<h+innerHeight*.5);st.style.setProperty('--p',cl(y/h*1.15).toFixed(3));set(Math.min(2,Math.floor(cl((y-tr.offsetTop)/(tr.offsetHeight-innerHeight))*3)))};
+const tick=()=>{busy=false;const y=scrollY,h=op.offsetHeight-innerHeight;nav.classList.toggle('s',y>h+innerHeight*.1);st.style.setProperty('--p',cl(y/h*1.15).toFixed(3));set(Math.min(2,Math.floor(cl((y-tr.offsetTop)/(tr.offsetHeight-innerHeight))*3)))};
 const ask=()=>{if(!busy){busy=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);tick();
 $$('#th button').forEach((b,i)=>b.onclick=()=>scrollTo({top:tr.offsetTop+(tr.offsetHeight-innerHeight)*(i+.5)/3}));
+/* A barra fixa sai de cena quando o formulário aparece */
+new IntersectionObserver(([e])=>barra.classList.toggle('sai',e.isIntersecting||e.boundingClientRect.top<0),{threshold:.12}).observe($('#contato'));
 /* Menu no celular */
 const mb=$('#mb'),menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
 mb.onclick=()=>menu(!nav.classList.contains('o'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
