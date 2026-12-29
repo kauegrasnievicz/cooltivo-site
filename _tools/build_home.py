@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import footer_fab
 # barra fixa da home: um CTA e o WhatsApp do Kauê (nas internas segue o botão de footer_fab)
 BARRA = ('<div class="barra" id="barra"><a class="bw" href="' + footer_fab.WA + '" target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp"><img src="img/kaue-avatar.jpg" alt="" width="46" height="46"><i class="fab-on" aria-hidden="true"></i></a>'
- '<a class="bc" href="#contato"><span><b>Quero meu diagnóstico</b><small>30 min com o nosso diretor</small></span><i aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>')
+ '<a class="bc" href="#contato"><span><b>Quero meu diagnóstico</b><small>Uma conversa de 30 minutos</small></span><i aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 SYM = '<svg class="sym" aria-hidden="true"><use href="#sym"/></svg>'
