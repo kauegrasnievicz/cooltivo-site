@@ -2,11 +2,11 @@
 Os geradores antigos continuam cuidando dos dados e do <head> (SEO); este troca o corpo e o CSS. Rodar depois deles."""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_talentos as bt, build_home as bh, footer_fab
+import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_talentos as bt, build_home as bh
 ROOT = bh.ROOT; e = html.escape; ARR = bh.ARR; SYM = bh.SYM
 R = lambda *p: os.path.join(ROOT, *p)
-V = 15
-MV = 8  # assets/movimento.css e .js, comuns com a home
+V = 16
+MV = 9  # assets/movimento.css e .js, comuns com a home
 MVH = '<script>document.documentElement.classList.add("mv");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")},3000)</script>'
 DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{bh.defs["sym"]}{bh.defs["arr"]}</defs></svg>'
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}
@@ -16,12 +16,12 @@ FIL = {c[0]: c[6] for c in bh.CASES}; FIL['zen-design-expo-revestir'] = [bh.P, b
 
 def vid(v): return f'<video class="fill" muted loop playsinline preload="none" poster="../video/home/{v}.jpg" src="../video/home/{v}.mp4" data-auto></video>'
 def nav(cur):
-    L = [('../#entregas', 'Serviços', 's'), ('../cases/', 'Cases', 'c'), ('../comunidade/', 'Ecossistema', 'e'), ('../#historia', 'Nossa história', ''), ('../#contato', 'Contato', '')]
+    L = [('../#entregas', 'Serviços', 's'), ('../metodo.html', 'Método e entrega', 'm'), ('../cases/', 'Cases', 'c'), ('../comunidade/', 'Ecossistema', 'e'), ('../#historia', 'Nossa história', ''), ('../#contato', 'Contato', '')]
     li = ''.join(f'<li><a href="{h}"{" aria-current=page" if k and k == cur else ""}>{t}</a></li>' for h, t, k in L)
     return f'<header class="nav" id="nav"><a class="logo" href="../" aria-label="Cooltivo, página inicial">{SYM}cooltivo<small>estúdio</small></a><button id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button><ul id="menu">{li}</ul></header>'
 home = open(R('index.html'), encoding='utf-8').read()
 FT = re.search(r'<footer class="ft">.*?</footer>', home, re.S).group(0)
-FT = FT.replace('href="#topo"', 'href="../"'); FT = re.sub(r'href="(servicos|cases|tese|comunidade|talentos)', r'href="../\1', FT)
+FT = FT.replace('href="#topo"', 'href="../"'); FT = re.sub(r'href="(servicos|metodo|cases|tese|comunidade|talentos)', r'href="../\1', FT)
 def cta(t='Vamos cultivar uma marca forte juntos?', x='Conte o que está na sua mesa e converse 30 minutos com o nosso diretor.'):
     return f'<section class="fim cta"><div class="w"><h2>{t}</h2><div><p class="lead">{x}</p><a class="btn" href="../#contato">Fazer diagnóstico de marca {ARR}</a></div></div></section>'
 
@@ -31,7 +31,7 @@ def save(path, cur, body, cls=''):
     h = re.sub(r'<link rel="stylesheet"[^>]*>(<!-- motion -->)?\n?', '', h)
     h = h.replace(MVH + '\n', '')
     h += f'<link rel="stylesheet" href="../assets/home.css?v={V}">\n<link rel="stylesheet" href="../assets/interna.css?v={V}">\n<link rel="stylesheet" href="../assets/movimento.css?v={MV}">\n<link rel="stylesheet" href="../assets/paleta.css?v={MV}">\n{MVH}\n</head>\n'
-    open(f, 'w', encoding='utf-8').write(h + f'<body class="{cls}">\n{DEFS}\n{nav(cur)}\n<main>\n{body}\n</main>\n{FT}\n{footer_fab.FAB("../")}\n<script src="../assets/interna.js?v={V}" defer></script>\n<script src="../assets/movimento.js?v={MV}" defer></script>\n</body>\n</html>\n')
+    open(f, 'w', encoding='utf-8').write(h + f'<body class="{cls}">\n{DEFS}\n{nav(cur)}\n<main>\n{body}\n</main>\n{FT}\n<script src="../assets/interna.js?v={V}" defer></script>\n<script src="../assets/movimento.js?v={MV}" defer></script>\n</body>\n</html>\n')
     print('ok', path)
 
 SEG = {c[0]: c[2] for c in bh.CASES}

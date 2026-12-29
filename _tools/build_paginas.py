@@ -8,19 +8,18 @@ rd = lambda f: open(R(f), encoding='utf-8').read()
 home = rd('index.html')
 NAV = re.search(r'<header class="nav".*?</header>', home, re.S).group(0).replace('href="#topo"', 'href="./"').replace('<a href="#', '<a href="./#')
 FT = re.search(r'<footer class="ft">.*?</footer>', home, re.S).group(0).replace('href="#topo"', 'href="./"')
-import footer_fab
-FAB = footer_fab.FAB('')
 CLI = re.search(r'<section class="cli".*?<ul>(.*?)</ul>', home, re.S).group(1)
 CSS = re.findall(r'<link rel="stylesheet" href="assets/(?:home|movimento|paleta)\.css[^>]*>', home); assert len(CSS) == 3
 JS = re.search(r'<script src="assets/movimento\.js[^>]*></script>', home).group(0)
 MV = re.search(r'<script>document\.documentElement\.classList\.add\("mv"\).*?</script>', home).group(0)
-V = 15
+V = 16
 ARR = '<svg aria-hidden="true"><use href="#arr"/></svg>'
 tese = rd('tese.html')
 DEFS = re.search(r'<svg width="0" height="0".*?</svg>', re.sub(r'</symbol>\s*', '</symbol>', tese), re.S)
 DEFS = tese[tese.index('<svg width="0" height="0"'):tese.index('</defs>') + 7] + '\n</svg>'
 
 def pagina(f, corpo, extra='', cls='', js=''):
+    nav = NAV.replace(f'href="{f}"', f'href="{f}" aria-current="page"')
     css = CSS[0] + f'\n<link rel="stylesheet" href="assets/interna.css?v={V}">\n' + CSS[1] + '\n' + CSS[2] + extra
     h = f"""<!doctype html>
 <html lang="pt-BR">
@@ -35,12 +34,11 @@ def pagina(f, corpo, extra='', cls='', js=''):
 </head>
 <body class="{cls}">
 {DEFS}
-{NAV}
+{nav}
 <main>
 {corpo}
 </main>
 {FT}
-{FAB}
 <script src="assets/interna.js?v={V}" defer></script>
 {JS}
 {js}
@@ -100,3 +98,20 @@ pagina('conversa.html', f"""<section class="hc wd" id="topo"><div class="t"><h1>
   });
 })();
 </script>""")
+
+# ---------- método e entrega ----------
+import build_servicos as bs
+ENT = [  # resultado, o que a gente entrega, explicação, pergunta, vídeo, case
+ ('Vale mais', 'Posicionamento único', 'O lugar que a sua empresa ocupa na cabeça do cliente e que nenhum concorrente consegue ocupar.', 'Por que escolher a sua empresa?', 'neomot', 'neomot', 'Neomot'),
+ ('Vende melhor', 'Mensagem clara', 'A forma de dizer isso que qualquer pessoa entende de primeira: o cliente, o vendedor, o pessoal da produção e a próxima geração da família.', 'Como a sua empresa conta isso?', 'introduce', 'introduce', 'Introduce'),
+ ('Dura mais', 'Ecossistema forte', 'Todos os lugares onde a marca aparece contando a mesma história: site, Instagram, LinkedIn, catálogo, apresentação de vendas, feira e fachada.', 'Onde o cliente encontra essa mensagem?', 'dsf', 'dsf-advogados', 'DSF Advogados')]
+ent = ''.join(f'<article class="et"><div class="fr"><video class="fill" muted loop playsinline preload="none" poster="video/home/{v}.jpg" src="video/home/{v}.mp4" aria-hidden="true" data-auto></video></div><div class="tx"><h3>{r}</h3><div class="ex"><h4>{o}</h4><p>{t}</p><p class="qt">{q}</p><a class="go" href="cases/{s}.html">Ver o case {n}</a></div></div></article>' for r, o, t, q, v, s, n in ENT)
+c3 = ''.join(f'<li><h3>{n}</h3><h4>{s}</h4><p>{t}</p></li>' for n, s, t in zip(['Context', 'Concept', 'Craft'], ['Entender antes de criar', 'Decidir junto', 'Executar com excelência'], bs.S[0]['c3'][:2] + ['Levamos a decisão para tudo o que o cliente vê e acompanhamos até a entrega.']))
+ou = ''.join(f'<a href="servicos/{s["slug"]}.html"><b>{s["name"]}</b><span>{s["tipo"]}, {s["dur"].lower()}</span></a>' for s in bs.S)
+pagina('metodo.html', f"""<section class="hs" id="topo"><div class="w"><h1>Método e entrega.</h1><p class="lead">Entender antes de criar, decidir junto e executar com excelência, para a sua marca valer mais, vender melhor e durar mais.</p></div></section>
+<section class="cs ent" id="entrega"><div class="w"><h2>O que a gente entrega</h2>{ent}</div></section>
+<section class="cm mtd" id="metodo"><div class="w"><h2>Como a gente trabalha</h2><ol>{c3}</ol></div></section>
+<section class="met" aria-label="Vídeo do nosso método"><video id="met" class="fill" playsinline preload="none" poster="video/metodo-3cs.jpg" src="video/metodo-3cs.mp4"></video><button id="play" type="button" aria-label="Assistir ao vídeo do método, 38 segundos"></button></section>
+<nav class="ou q4" aria-label="Serviços">{ou}</nav>
+<section class="fim cta" id="contato"><div class="w"><h2>Vamos cultivar uma marca forte juntos?</h2><div><p class="lead">Conte o momento do seu negócio. A gente começa entendendo o contexto.</p><a class="btn" href="./#contato">Falar com a Cooltivo {ARR}</a></div></div></section>""",
+ '\n<link rel="stylesheet" href="assets/metodo.css?v=1">', 'metodo', """<script>document.getElementById('play').onclick=e=>{const v=document.getElementById('met');v.controls=true;v.play().catch(()=>{});e.currentTarget.hidden=true;v.focus()}</script>""")

@@ -10,7 +10,7 @@ const menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb
 mb.onclick=()=>menu(!nav.classList.contains('o'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('o')){menu(false);mb.focus()}});
 /* Vídeo do case completo, com som */
-const s=$('.som');if(s)s.onclick=()=>{const v=$('video',s.parentElement);io.unobserve(v);v.src=s.dataset.src;v.muted=false;v.loop=false;v.controls=true;s.parentElement.classList.add('on');s.hidden=true;$('#waFab').classList.add('pre');v.play().catch(()=>{});v.focus()};
+const s=$('.som');if(s)s.onclick=()=>{const v=$('video',s.parentElement);io.unobserve(v);v.src=s.dataset.src;v.muted=false;v.loop=false;v.controls=true;s.parentElement.classList.add('on');s.hidden=true;v.play().catch(()=>{});v.focus()};
 /* Filtros (cases e parceiros) */
 const g=$('#grade');$$('#fil button').forEach((b,i)=>b.onclick=()=>{$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.classList.toggle('f',i>0);$$(':scope>li',g).forEach(l=>l.hidden=i>0&&!l.dataset.f.split('|').includes(b.textContent))});
 }

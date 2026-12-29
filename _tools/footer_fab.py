@@ -1,4 +1,4 @@
-"""Rodapé com navegação e botão flutuante do WhatsApp (index, tese e FOOT dos cases/serviços). Idempotente."""
+"""Rodapé com navegação (index, tese e FOOT dos cases/serviços). Idempotente."""
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z'
@@ -9,32 +9,13 @@ def fnav(p):
             f'<div><small>Cooltivo</small><a href="{p}cases/">Cases</a><a href="{p}conversa.html">Agendar diagnóstico</a><a href="{p}diagnostico-de-marca.html">Diagnóstico de marca</a><a href="{p}tese.html">Nossa tese</a><a href="{p}comunidade/">Ecossistema</a><a href="{p}talentos/">Talentos</a></div>'
             f'</div></div><!-- /fnav -->')
 
-WA = 'https://wa.me/5554991000102?text=' + 'Ol%C3%A1%2C%20Kau%C3%AA!%20Vim%20pelo%20site%20da%20Cooltivo.'
-def FAB(p=''):
-    return ('<!-- fab --><a class="wa-fab" id="waFab" href="' + WA + '" target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp">'
-            '<span class="fab-av"><img src="' + p + 'img/kaue-avatar.jpg" alt="" width="48" height="48"><i class="fab-on" aria-hidden="true"></i></span>'
-            '<span class="fab-tx"><b>Conversar com Kauê</b><small>online</small></span>'
-            '</a>'
-            '<script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;'
-            'new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->')
-
 CSS = '''/* fab+fnav */
 footer .fnav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;align-items:start;gap:18px 88px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(249,243,227,.18)}
 footer .fnav>div{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:8px 22px}
 footer .fnav small{width:100%;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
 footer .fnav a{font-size:15px;font-weight:600;text-decoration:none;opacity:.88}
 footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.wa-fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:11px;padding:6px 20px 6px 6px;border-radius:99px;background:#fff;color:#1d3a2a;text-decoration:none;box-shadow:0 6px 22px rgba(23,38,29,.2);transition:opacity .3s,transform .3s}
-.wa-fab:hover{transform:translateY(-2px)}
-.wa-fab:focus-visible{outline:3px solid #366c4c;outline-offset:3px}
-.fab-av{position:relative;flex:none;width:44px;height:44px}
-.fab-av img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block}
-.fab-on{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px #fff}
-.fab-tx b{display:block;font:600 15px/1.2 Inter,"Inter Local",Helvetica,Arial,sans-serif}
-.fab-tx small{display:block;font:500 13px/1.25 Inter,"Inter Local",Helvetica,Arial,sans-serif;color:#1f7a45}
-.wa-fab.hide,.wa-fab.pre{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none}
-@media (max-width:760px){.wa-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:4px}.fab-av,.fab-av img{width:52px;height:52px}.fab-on{width:13px;height:13px}.fab-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer .fnav{grid-template-columns:1fr;gap:22px}}
-@media print{.wa-fab{display:none}}
+@media (max-width:760px){footer .fnav{grid-template-columns:1fr;gap:22px}}
 /* /fab+fnav */'''
 
 def apply(html, p, css_inline=True):
@@ -43,7 +24,6 @@ def apply(html, p, css_inline=True):
     html = re.sub(r'<!-- fab -->.*?<!-- /fab -->', '', html, flags=re.S)
     html = re.sub(r'<a class="wa-fab" id="waFab".*?</a>\n?', '', html, flags=re.S)
     html = html.replace('<footer>\n    <div class="wrap">', '<footer>\n    ' + fnav(p) + '\n    <div class="wrap">', 1)
-    html = html.replace('</body>', FAB(p) + '\n</body>', 1)
     if css_inline:
         html = re.sub(r'/\* fab\+fnav \*/.*?/\* /fab\+fnav \*/\n?', '', html, flags=re.S)
         html = html.replace('</style>', CSS + '\n</style>', 1)
