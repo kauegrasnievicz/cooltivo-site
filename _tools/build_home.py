@@ -10,17 +10,17 @@ ARR = '<svg aria-hidden="true"><use href="#arr"/></svg>'
 
 LOGOS = [('sicredi','Sicredi'),('soprano','Soprano'),('santa-clara','Santa Clara'),('introduce','Introduce'),('zen','Zen Design'),('dsf','DSF Advogados'),('cinex','Cinex'),('souto-correa','Souto Correa Advogados'),('neomot','Neomot'),('obispa','Obispa'),('planeta-agua','Planeta Água'),('mrp','MRP Construtora'),('comabe','Comabe'),('ampf','AMPF'),('garbo','Garbo Enologia Criativa'),('vallontano','Vallontano'),('tramarin','Tramarin'),('tubastico','Tubástico')]
 
-# resultado, situação do empresário, o que a gente constrói, explicação, vídeo
+# resultado, o que a gente constrói, explicação, vídeo
 TRIADE = [
- ('Vale mais', 'A empresa cresceu, mas parece com todas as outras e acaba disputando por preço.', 'Posicionamento único', 'A gente define o lugar que só a sua empresa pode ocupar na cabeça do cliente. Quem é escolhido pelo que representa tem mais força para defender o preço.', 'neomot'),
- ('Vende melhor', 'Tenho a melhor entrega, mas não consigo explicar isso ao mercado.', 'Mensagem clara', 'O que você faz, para quem e por que importa, em palavras que o cliente entende de primeira e que o vendedor consegue repetir.', 'introduce'),
- ('Dura mais', 'O marketing faz muita coisa, mas cada canal fala de um jeito e nada fica na memória.', 'Ecossistema forte', 'Site, redes, feira, catálogo e equipe de vendas contando a mesma história, ano após ano. É assim que a marca fica na memória.', 'vallontano')]
+ ('Vale mais', 'Posicionamento único', 'O lugar que só a sua empresa pode ocupar na cabeça do cliente.', 'neomot'),
+ ('Vende melhor', 'Mensagem clara', 'O que você faz e por que importa, em palavras que o vendedor consegue repetir.', 'introduce'),
+ ('Dura mais', 'Ecossistema forte', 'Site, redes, feira e vendas contando a mesma história, ano após ano.', 'vallontano')]
 
 SERVICOS = [
- ('Posicionamento', 'posicionamento-de-marca', 'Plataforma de marca em 6 a 8 semanas', 'Para a empresa que precisa decidir quem é, o que defende e por que deve ser escolhida. Começa na plataforma de marca e pode seguir até a marca nova chegar ao mercado.', ['Diagnóstico e workshop','Plataforma de marca','Identidade visual','Brandbook','Site','Materiais','Lançamento'], 'h6'),
- ('Gestão de marca', 'gestao-de-marca', 'Contratos de 6 a 12 meses', 'Para a empresa que já sabe quem é e precisa mostrar isso todos os dias. A gente cuida da direção criativa, do conteúdo e dos canais, mês a mês.', ['Planejamento e direção criativa','Produção de conteúdo','Gestão de canais'], 'h1'),
- ('Direção criativa', 'direcao-criativa', 'Por projeto ou mensal', 'Para a empresa que tem uma campanha, um lançamento ou uma feira pela frente e precisa de uma ideia forte, bem executada. A gente cria o conceito e dirige a produção até o fim.', ['Conceito criativo','Direção de arte','Direção de foto e vídeo'], 'h3'),
- ('Consultoria de marketing', 'consultoria-de-marketing', 'Formato flexível', 'Para a liderança que quer experiência ao lado na hora de decidir. Kauê Grasnievicz conduz de perto, com visão de marca e de negócio.', ['Planejamento estratégico','Encontros semanais','Imersões com a liderança'], 'h2')]
+ ('Posicionamento de marca', 'posicionamento-de-marca', 'Para decidir quem a empresa é e por que deve ser escolhida.', 'h6'),
+ ('Gestão de marca', 'gestao-de-marca', 'Para mostrar isso todos os dias, com direção, conteúdo e canais.', 'h1'),
+ ('Direção criativa', 'direcao-criativa', 'Para campanhas, lançamentos e feiras que pedem uma ideia forte.', 'h3'),
+ ('Consultoria de marketing', 'consultoria-de-marketing', 'Para a liderança que quer experiência ao lado na hora de decidir.', 'h2')]
 
 P, G, C, D = 'Posicionamento', 'Gestão de marca', 'Consultoria', 'Direção criativa'
 CASES = [
@@ -57,23 +57,22 @@ defs = {k: re.search(r'<symbol id="%s".*?</symbol>' % k, old, re.S).group(0) for
 
 clientes = j(f'<li><img src="logos/faixa/{a}.png" alt="{e(n)}" loading="lazy"></li>' for a, n in LOGOS)
 tri_h = j(f'<button type="button"{" class=on" if i == 0 else ""}>{t[0]}</button>' for i, t in enumerate(TRIADE))
-tri_c = j(f'<div{" class=on" if i == 0 else ""}><p>{t[1]}</p><div><h3>{t[2]}</h3><p>{t[3]}</p></div></div>' for i, t in enumerate(TRIADE))
-tri_v = j(vid(t[4], 'fill on' if i == 0 else 'fill') for i, t in enumerate(TRIADE))
-serv = j(f'''<article{" class=on" if i == 0 else ""}><img class="fill" src="img/historia/{s[5]}.jpg" alt="" loading="lazy"><div class="c"><h3><button type="button">{s[0]}</button></h3><div class="in"><p>{s[3]}</p><p class="tm">{s[2]}</p><ul>{j(f"<li>{x}</li>" for x in s[4])}</ul><a class="go" href="servicos/{s[1]}.html">Conhecer o serviço</a></div></div></article>
+tri_c = j(f'<div{" class=on" if i == 0 else ""}><h3>{t[1]}</h3><p>{t[2]}</p></div>' for i, t in enumerate(TRIADE))
+tri_v = j(vid(t[3], 'fill on' if i == 0 else 'fill') for i, t in enumerate(TRIADE))
+serv = j(f'''<article{" class=on" if i == 0 else ""}><img class="fill" src="img/historia/{s[3]}.jpg" alt="" loading="lazy"><div class="c"><h3><button type="button">{s[0]}</button></h3><div class="in"><p>{s[2]}</p><a class="go" href="servicos/{s[1]}.html">Conhecer o serviço</a></div></div></article>
 ''' for i, s in enumerate(SERVICOS))
-filt = j(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{f}</button>' for i, f in enumerate(['Todos', P, G, C, D]))
-cases = j(f'''<li data-f="{'|'.join(c[6])}"{" class=on" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(c[1])}<small>{c[2]}</small></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
-''' for i, c in enumerate(CASES))
+HOME_CASES = [c for n in ('introduce', 'soprano', 'dsf-advogados', 'vino-verace', 'garbo', 'zen-design-milao') for c in CASES if c[0] == n]
+cases = j(f'''<li{" class=on" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(c[1])}<small>{c[2]}</small></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4][:1])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
+''' for i, c in enumerate(HOME_CASES))
 gente = j(f'<li><img class="fill" src="img/eco/{a}.jpg" alt="" loading="lazy"><span><b>{n}</b>{p}</span></li>' for n, p, a in PESSOAS)
 def campo(i, n, lab, attrs, erro, tipo='text'):
     return f'<label class="f"><span>{lab}</span><input id="{i}" name="{n}" type="{tipo}" required {attrs} aria-describedby="{i}-e"><small id="{i}-e" class="er" hidden>{erro}</small></label>'
 def sel(i, n, lab, ops, erro, req=True):
     return f'<label class="f"><span>{lab}</span><select id="{i}" name="{n}"{" required" if req else ""} aria-describedby="{i}-e"><option value=""{" disabled" if req else ""} selected>Selecione</option>{j(f"<option>{o}</option>" for o in ops)}</select><small id="{i}-e" class="er" hidden>{erro}</small></label>'
 form = (campo('f-nome','nome','Seu nome','autocomplete="name"','Escreva seu nome.') + campo('f-empresa','empresa','Empresa','autocomplete="organization"','Escreva o nome da empresa.')
-  + campo('f-cargo','cargo','Cargo','autocomplete="organization-title"','Escreva seu cargo.') + campo('f-email','email','E-mail','autocomplete="email" inputmode="email"','Confira o e-mail. Exemplo: voce@empresa.com.br','email')
+  + campo('f-email','email','E-mail','autocomplete="email" inputmode="email"','Confira o e-mail. Exemplo: voce@empresa.com.br','email')
   + sel('f-fat','faturamento','Faturamento anual (opcional)',['Até R$ 1 milhão','De R$ 1 a 5 milhões','De R$ 5 a 20 milhões','De R$ 20 a 100 milhões','Acima de R$ 100 milhões'],'Escolha uma faixa de faturamento.', False)
-  + sel('f-int','interesse','O que está na sua mesa hoje?',['O cliente só fala em preço','O mercado ainda nos vê como éramos','A próxima geração vai assumir a empresa','Vamos entrar em um mercado novo','Temos mais de uma marca para organizar','Outro assunto, prefiro conversar'],'Escolha uma opção.')
-  + '<label class="f full"><span>Em que momento a empresa está? (opcional)</span><textarea id="f-msg" name="mensagem" rows="3"></textarea></label>')
+  + sel('f-int','interesse','O que está na sua mesa hoje?',['O cliente só fala em preço','O mercado ainda nos vê como éramos','A próxima geração vai assumir a empresa','Vamos entrar em um mercado novo','Temos mais de uma marca para organizar','Outro assunto, prefiro conversar'],'Escolha uma opção.').replace('class="f"', 'class="f full"'))
 
 HTML = f'''<!doctype html>
 <html lang="pt-BR">
@@ -84,7 +83,7 @@ HTML = f'''<!doctype html>
 <meta name="description" content="">
 <link rel="icon" href="img/favicon.svg">
 <link rel="preload" as="image" href="video/capa-2-poster.jpg">
-<link rel="stylesheet" href="assets/home.css?v=12">
+<link rel="stylesheet" href="assets/home.css?v=13">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{defs['sym']}{defs['arr']}</defs></svg>
@@ -96,23 +95,22 @@ HTML = f'''<!doctype html>
 
 <section class="trs" id="trs" aria-label="Marca que vale mais, vende melhor e dura mais"><div class="pin"><div class="l"><h2 id="th">{tri_h}</h2><div class="cx" id="cx">{tri_c}</div></div><div class="r" id="tr">{tri_v}</div></div></section>
 
-<section class="srv" id="entregas"><div class="w"><h2>Como podemos trabalhar juntos.</h2><p class="lead"><b>Marca e marketing na mesma mesa.</b><br>Projetos com começo e fim para tomar decisões importantes. Contratos contínuos para sustentar o que foi decidido.</p><div class="pn" id="pn">{serv}</div></div></section>
+<section class="srv" id="entregas"><div class="w"><h2>Como podemos trabalhar juntos.</h2><p class="lead"><b>Marca e marketing na mesma mesa,</b> para empresas do Rio Grande do Sul.</p><div class="pn" id="pn">{serv}</div></div></section>
 
-<section class="work" id="cases"><div class="w"><div class="top"><h2>O que mudou em cada empresa.</h2><div class="fil" id="fil" role="group" aria-label="Filtrar por serviço">{filt}</div></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver todos os cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
+<section class="work" id="cases"><div class="w"><div class="top"><h2>O que mudou em cada empresa.</h2></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver todos os cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
 
-<section class="red" id="rede"><div class="w"><h2>Nada grande é feito sozinho.</h2><p class="lead"><b>Ecossistema de soluções integradas para negócios.<br>Montamos o time ideal para o projeto.</b></p><p class="lead">São 20 parceiros de confiança em negócios, criação, tecnologia e mídia. A Cooltivo entende o que o projeto precisa resolver, escolhe quem deve estar na mesa e responde pela entrega.</p><ul class="fc">{gente}<li class="al"><a href="comunidade/"><strong>20</strong>Conheça os parceiros</a></li></ul><p class="ot">Também com a gente: Alba Arte, Vitral Filmes, Balsa Produtora, Fabu Design, Triacca, Impulse Company e Dinâmica.</p></div></section>
+<section class="red" id="rede"><div class="w"><h2>Nada grande é feito sozinho.</h2><p class="lead">Montamos o time ideal para cada projeto, entre 20 parceiros de confiança.</p><ul class="fc">{gente}<li class="al"><a href="comunidade/"><strong>20</strong>Conheça os parceiros</a></li></ul></div></section>
 
-<section class="his" id="historia"><div class="w g"><div class="ph car" id="car" role="group" aria-label="Fotos do dia a dia da Cooltivo"><img class="fill on" src="img/time.jpg" alt="Time da Cooltivo trabalhando no jardim" style="object-position:55% 50%" loading="lazy"><img class="fill" src="img/historia/car-camera.jpg" alt="Kauê e parceiros conferem a gravação na câmera" style="object-position:50% 0" loading="lazy"><img class="fill" src="img/historia/car-mesa.jpg" alt="Post-its sobre o mapa de alternativas em um workshop" style="object-position:50% 50%" loading="lazy"><img class="fill" src="img/historia/car-fala.jpg" alt="Kauê apresenta a pesquisa para clientes" style="object-position:50% 0" loading="lazy"><div class="pt"><button type="button" aria-label="Ver foto 1 de 4" aria-current=true><i></i></button><button type="button" aria-label="Ver foto 2 de 4"><i></i></button><button type="button" aria-label="Ver foto 3 de 4"><i></i></button><button type="button" aria-label="Ver foto 4 de 4"><i></i></button></div></div><div class="tx"><p class="tm">Nosso propósito</p><h2 class="pr">Cultivar e guardar marcas que resistem ao tempo, para que deem fruto às pessoas, aos negócios e à sociedade.</h2><p>Tudo começa por saber quem a empresa é. Daí saem um posicionamento único, uma mensagem clara e um ecossistema forte. Escolher uma posição e sustentá-la, mesmo quando ela ainda parece estranha, é o que mantém a marca viva quando as tendências passam.</p><p>Por isso unimos dois olhares que quase sempre trabalham separados: o de marca, que define quem o negócio é e por que ele importa, e o de marketing, que transforma isso em venda, margem e crescimento.</p><div class="nu"><p><b>+100</b>projetos</p><p><b>20</b>parceiros no ecossistema</p></div></div></div>
-<div class="w au"><blockquote>“A comunicação é uma das ferramentas mais poderosas para transformar pessoas, sociedade e negócios.”</blockquote><div><h3>Kauê Grasnievicz</h3><p>Cofundador e diretor da Cooltivo. Estrategista com mais de 10 anos de marketing, especialista em marca e comunicação. Foi gerente de marketing de uma grande rede hoteleira e líder de digital de uma agência que atendia grandes marcas gaúchas.</p><a class="go" href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">Ver no LinkedIn</a></div></div></section>
+<section class="his" id="historia"><div class="w g"><div class="ph car" id="car" role="group" aria-label="Fotos do dia a dia da Cooltivo"><img class="fill on" src="img/time.jpg" alt="Time da Cooltivo trabalhando no jardim" style="object-position:55% 50%" loading="lazy"><img class="fill" src="img/historia/car-camera.jpg" alt="Kauê e parceiros conferem a gravação na câmera" style="object-position:50% 0" loading="lazy"><img class="fill" src="img/historia/car-mesa.jpg" alt="Post-its sobre o mapa de alternativas em um workshop" style="object-position:50% 50%" loading="lazy"><img class="fill" src="img/historia/car-fala.jpg" alt="Kauê apresenta a pesquisa para clientes" style="object-position:50% 0" loading="lazy"><div class="pt"><button type="button" aria-label="Ver foto 1 de 4" aria-current=true><i></i></button><button type="button" aria-label="Ver foto 2 de 4"><i></i></button><button type="button" aria-label="Ver foto 3 de 4"><i></i></button><button type="button" aria-label="Ver foto 4 de 4"><i></i></button></div></div><div class="tx"><p class="tm">Nosso propósito</p><h2 class="pr">Cultivar e guardar marcas que resistem ao tempo, para que deem fruto às pessoas, aos negócios e à sociedade.</h2><p>Unimos dois olhares que quase sempre trabalham separados: o de marca, que define quem o negócio é, e o de marketing, que transforma isso em venda e margem.</p><div class="bio"><h3>Kauê Grasnievicz</h3><p>Cofundador e diretor da Cooltivo. Mais de 10 anos de marketing, especialista em marca e comunicação.</p><a class="go" href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">Ver no LinkedIn</a></div></div></div></section>
 
 <section class="met" id="metodo" aria-label="Nosso método"><video id="met" class="fill" playsinline preload="none" poster="video/metodo-3cs.jpg" src="video/metodo-3cs.mp4"></video><button id="play" type="button" aria-label="Assistir ao vídeo do método, 38 segundos"></button></section>
 
-<section class="end cta" id="contato"><div class="w"><div class="fg"><div class="ch"><h2>Vamos cultivar uma marca forte juntos?</h2><p class="lead">Conte em que momento a empresa está e agende uma conversa de 30 minutos com o nosso diretor. Ele analisa o cenário atual com você e apresenta um primeiro diagnóstico da sua marca.</p><ul><li><span>WhatsApp</span><a href="https://wa.me/5554991000102" target="_blank" rel="noopener">(54) 9.9100-0102</a></li><li><span>E-mail</span><a href="mailto:kaue@cooltivo.com.br">kaue@cooltivo.com.br</a></li></ul></div>
+<section class="end cta" id="contato"><div class="w"><div class="fg"><div class="ch"><h2>Vamos cultivar uma marca forte juntos?</h2><p class="lead">Conte o que está na sua mesa e converse 30 minutos com o nosso diretor.</p><ul><li><span>WhatsApp</span><a href="https://wa.me/5554991000102" target="_blank" rel="noopener">(54) 9.9100-0102</a></li><li><span>E-mail</span><a href="mailto:kaue@cooltivo.com.br">kaue@cooltivo.com.br</a></li></ul></div>
 <form id="leadForm" novalidate>{form}<div class="full"><button class="btn fsend" type="submit"><span>Pedir diagnóstico de marca</span> {ARR}</button><p class="fnote">Suas respostas vão direto para a equipe da Cooltivo. A gente responde em até 1 dia útil.</p><p class="ferr" id="fErr" role="alert" hidden></p></div></form></div></div></section>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>Made in Rio Grande do Sul</span><span>© 2027 Cooltivo</span></div></div></footer>
 {footer_fab.FAB('')}
-<script src="assets/home.js?v=8" defer></script>
+<script src="assets/home.js?v=9" defer></script>
 </body>
 </html>
 '''

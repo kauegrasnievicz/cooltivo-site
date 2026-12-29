@@ -28,7 +28,6 @@ const wide=matchMedia('(min-width:901px)'),li=$$('#idx li'),view=$('#view');
 const open=l=>{li.forEach(x=>{const o=x===l;x.classList.toggle('on',o);$('button',x).setAttribute('aria-expanded',o)});view.innerHTML=wide.matches?$('.view',l).innerHTML:'';watch()};
 li.forEach(l=>{const b=$('button',l),on=()=>wide.matches&&!l.classList.contains('on')&&open(l);b.onclick=()=>open(l);b.onmouseenter=on;b.onfocus=on});
 wide.addEventListener('change',()=>open($('#idx .on')));open(li[0]);
-$$('#fil button').forEach((b,i)=>b.onclick=()=>{$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.forEach(l=>l.hidden=i>0&&!l.dataset.f.split('|').includes(b.textContent));open(li.find(l=>!l.hidden))});
 /* Método */
 $('#play').onclick=e=>{const v=$('#met');v.controls=true;v.play().catch(()=>{});e.currentTarget.hidden=true;v.focus()};
 /* Nossa história: troca a cada 2 s, só quando está na tela. Para com o mouse em cima, ao escolher uma foto ou com movimento reduzido */
@@ -39,7 +38,7 @@ c.addEventListener('mouseenter',()=>hov=true);c.addEventListener('mouseleave',()
 bt.forEach((b,i)=>b.onclick=()=>{stop=true;go(i)});
 setInterval(()=>{const n=(k+1)%im.length;if(vis&&!hov&&!stop&&!document.hidden&&im[n].complete&&im[n].naturalWidth)go(n)},2000)}
 /* Formulário: envia por e-mail (FormSubmit). Se falhar, oferece o WhatsApp com as respostas prontas */
-const f=$('#leadForm'),ids=['f-nome','f-empresa','f-cargo','f-email','f-int'],val=i=>$('#'+i).value.trim();
+const f=$('#leadForm'),ids=['f-nome','f-empresa','f-email','f-int'],val=i=>$('#'+i).value.trim();
 const okay=i=>{const v=val(i);return !!v&&(i!=='f-email'||/^\S+@\S+\.\S+$/.test(v))};
 const mark=i=>{const g=okay(i),x=$('#'+i);x.classList.toggle('bad',!g);x.setAttribute('aria-invalid',!g);$('#'+i+'-e').hidden=g;return g};
 ids.forEach(i=>$('#'+i).addEventListener('change',()=>mark(i)));
@@ -47,7 +46,7 @@ ids.forEach(i=>$('#'+i).addEventListener('change',()=>mark(i)));
 ids.forEach(i=>$('#'+i).addEventListener('input',()=>{if($('#'+i).classList.contains('bad')&&okay(i))mark(i)}));
 f.addEventListener('submit',async e=>{e.preventDefault();
   const bad=ids.filter(i=>!mark(i));if(bad.length){$('#'+bad[0]).focus();return}
-  const L=[['Nome','f-nome'],['Empresa','f-empresa'],['Cargo','f-cargo'],['E-mail','f-email'],['Faturamento anual','f-fat'],['O que está na mesa','f-int'],['Momento do negócio','f-msg']].map(([k,i])=>[k,val(i)]).filter(x=>x[1]);
+  const L=[['Nome','f-nome'],['Empresa','f-empresa'],['E-mail','f-email'],['Faturamento anual','f-fat'],['O que está na mesa','f-int']].map(([k,i])=>[k,val(i)]).filter(x=>x[1]);
   const wa='https://wa.me/5554991000102?text='+encodeURIComponent('Olá, Cooltivo! Vim pelo site.\n\n'+L.map(x=>'*'+x[0]+':* '+x[1]).join('\n'));
   const b=$('.fsend',f),t=$('span',b),er=$('#fErr');b.disabled=true;t.textContent='Enviando';er.hidden=true;
   let sent=false;

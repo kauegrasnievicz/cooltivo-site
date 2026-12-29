@@ -163,3 +163,9 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;align-content:star
 /* Nossa história: fotos trocam sozinhas a cada 2 s */
 .car{position:relative;overflow:hidden;background:var(--pine)}.car img{position:absolute;inset:0;opacity:0;transition:opacity .6s}.car img.on{opacity:1}
 .car .pt{position:absolute;z-index:2;left:14px;right:14px;bottom:4px;display:flex;gap:8px}.car .pt button{flex:1;height:44px;display:grid;align-items:center}.car .pt i{height:3px;background:rgba(255,248,231,.45);transition:background .3s}.car .pt [aria-current=true] i{background:var(--cream)}
+
+/* Home enxuta: uma ideia e uma frase por seção */
+.trs .cx>div{grid-template-columns:1fr;gap:6px;align-content:start;max-width:30ch;font-size:22px}
+.trs .cx>div>p{color:var(--cream)}.trs .cx>div>p:first-of-type{color:var(--cream)}
+@media(max-width:900px){.trs .cx>div{font-size:18px}}
+.his .bio{border-top:1px solid var(--g);padding-top:22px;font-size:17px}.his .bio h3{font-size:26px;color:var(--pine);margin-bottom:6px}.his .bio p{max-width:52ch;margin-bottom:4px}
