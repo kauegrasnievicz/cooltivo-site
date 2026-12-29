@@ -102,7 +102,7 @@ HTML = f'''<!doctype html>
 
 <section class="pal" id="entregas">{pal_bg}<div class="hd"><h2>Como podemos trabalhar juntos.</h2><p><b>Marca e marketing na mesma mesa,</b> para marcas que resistem ao tempo.</p></div><div class="tx">{pal_sl}</div><div class="tabs" role="group" aria-label="Escolher serviço">{pal_tb}</div></section>
 
-<section class="work" id="cases"><div class="w"><div class="top"><h2>O que mudou em cada empresa.</h2></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver todos os cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
+<section class="work" id="cases"><div class="w"><div class="top"><h2>Marcas que resistem ao tempo.</h2></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver todos os cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
 
 <section class="red" id="rede"><div class="w"><h2>Nada grande é feito sozinho.</h2><p class="lead">Montamos o time ideal para cada projeto, entre 20 parceiros de confiança.</p><ul class="fc">{gente}<li class="al"><a href="comunidade/"><strong>20</strong>Conheça os parceiros</a></li></ul></div></section>
 

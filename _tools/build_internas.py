@@ -62,7 +62,7 @@ for i, c in enumerate(bc.CASES):
 
 fil = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{f}</button>' for i, f in enumerate(['Todos', bh.P, bh.G, bh.C, bh.D]))
 grade = ''.join(f'<li data-f="{"|".join(FIL[c["slug"]])}"><a href="{c["slug"]}.html"><span class="fr">{vid(clip(c))}</span><small>{e(nm(c))}</small><b>{e(c["title"])}</b><i><strong>{e(c["nums"][0][0])}</strong> {e(c["nums"][0][1])}</i></a></li>' for c in bc.CASES)
-save('cases/index.html', 'c', f'''<section class="hs" id="topo"><div class="w"><h1>O que mudou em cada empresa.</h1><p class="lead">Indústria, tecnologia, vinho, advocacia, alimentos. Em cada case, o que travava, o que a gente fez e o que mudou.</p><div class="fil" id="fil" role="group" aria-label="Filtrar por serviço">{fil}</div></div></section>
+save('cases/index.html', 'c', f'''<section class="hs" id="topo"><div class="w"><h1>Marcas que resistem ao tempo.</h1><p class="lead">Indústria, tecnologia, vinho, advocacia, alimentos. Em cada case, o que travava, o que a gente fez e o que mudou.</p><div class="fil" id="fil" role="group" aria-label="Filtrar por serviço">{fil}</div></div></section>
 <section class="grd"><ul class="w" id="grade">{grade}</ul></section>{cta()}''')
 
 # ---------- serviços ----------
