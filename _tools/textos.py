@@ -77,9 +77,38 @@ CASES = {
 }
 SERV = {
  'posicionamento-de-marca': dict(
-  intro='Toda empresa que dura tem um motivo para ser escolhida. Quem trabalha nela costuma saber qual é, mas ele não aparece no site, no catálogo nem na fala do vendedor. A gente encontra esse motivo, diz em uma frase e ajuda a empresa inteira a contar a mesma história.'),
+  intro='Toda empresa que dura tem um motivo para ser escolhida. A gente encontra esse motivo e faz a empresa inteira contar a mesma história.',
+  quando=['O cliente compara só preço, porque não enxerga a diferença.','Cada vendedor explica a empresa de um jeito.','Uma nova geração vai assumir o negócio.'],
+  c3=['Conversamos com sócios, time e clientes e estudamos o mercado.','A liderança decide, em um workshop, como a empresa quer ser lembrada.','Tudo vira a plataforma de marca, o guia do marketing e do comercial.'],
+  recebe=[('Posicionamento único','O lugar que só a sua empresa ocupa na cabeça do cliente.'),
+          ('Mensagem clara','Uma forma de dizer isso que o cliente e o vendedor entendem.'),
+          ('Ecossistema estratégico','Site, redes, feira e vendas contando a mesma história.'),
+          ('Identidade visual e brandbook','Logo, cores e regras de uso da marca.'),
+          ('Site e materiais','As peças que a empresa usa para vender.'),
+          ('Lançamento','O plano para apresentar a marca ao time e ao mercado.')],
+  cases=['neomot','soprano']),
  'gestao-de-marca': dict(
-  intro='Uma boa decisão de marca se perde quando o conteúdo sai só no tempo que sobra e cada canal fala de um jeito. A gente cuida da direção criativa, do conteúdo e dos canais, mês a mês, para a marca mostrar o tamanho que o negócio tem.'),
+  intro='A gente cuida da direção criativa, do conteúdo e dos canais, mês a mês, para a marca mostrar o tamanho do negócio.',
+  quando=['A empresa posta quando sobra tempo.','Cada canal fala de um jeito diferente.','O time interno não dá conta de planejar, produzir e acompanhar.'],
+  c3=['Entendemos a marca, o cliente e o que já funciona.','Definimos juntos os temas e o papel de cada canal.','Produzimos, publicamos e acompanhamos todo mês.'],
+  recebe=[('Planejamento e direção criativa','O que a marca vai dizer, onde e com qual frequência.'),
+          ('Produção de conteúdo','Roteiro, fotos, vídeos e textos reais da empresa.'),
+          ('Estratégia e gestão de canais','Publicação, números e ajustes todo mês.')],
+  cases=['soprano','garbo']),
+ 'direcao-criativa': dict(
+  intro='A gente cria o conceito e dirige arte, foto e vídeo até a peça final.',
+  quando=['A empresa vai lançar um produto, uma coleção ou uma campanha.','Tem feira ou evento importante chegando.','Existe quem execute, mas falta quem conduza a ideia.'],
+  c3=['Entendemos a marca, o objetivo e o público da peça.','Apresentamos o conceito e definimos o caminho com vocês.','Dirigimos a produção até a entrega.'],
+  recebe=[('Conceito criativo','A ideia central, ligada ao posicionamento da marca.'),
+          ('Direção de arte','Referências, cores, cenário e enquadramento.'),
+          ('Direção de foto e vídeo','Roteiro e acompanhamento da produção.')],
+  cases=['zen-design-milao','patie']),
  'consultoria-de-marketing': dict(
-  intro='Kauê Grasnievicz senta ao lado da liderança e conduz pessoalmente cada consultoria. Ele conecta a visão de brand advisor, que cuida do valor da marca, com a de quem vive o marketing no dia a dia, com metas, canais e vendas.'),
+  intro='Kauê Grasnievicz conduz pessoalmente, ligando o valor da marca às metas e às vendas.',
+  quando=['A empresa não tem um líder de marketing.','O time de marketing executa, mas falta direção.','A empresa vive um momento de crescimento, sucessão ou mudança de mercado.'],
+  c3=['Kauê faz uma imersão no negócio, nos números e no time.','Kauê monta o plano de marketing junto com a liderança.','Kauê acompanha toda semana para o plano sair do papel.'],
+  recebe=[('Planejamento de marketing','Prioridades, metas e investimento.'),
+          ('Diagnóstico e reestruturação de marca','O que mudar, o que preservar e como fazer.'),
+          ('Posicionamento','O lugar que a empresa quer ocupar na cabeça do cliente.'),
+          ('Cronograma de ações','O ano organizado no tempo, com encontros para ajustar a rota.')]),
 }

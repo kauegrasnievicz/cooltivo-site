@@ -114,6 +114,7 @@ S = [
 import textos
 for _s in S:
     _s.update(textos.SERV.get(_s['slug'], {}))
+    _s['faq'] = [f for f in _s['faq'] if f is not START]  # repete o convite do fim da página
 BY = {c['slug']: c for c in bc.CASES}
 
 

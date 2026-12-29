@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_talentos as bt, build_home as bh, footer_fab
 ROOT = bh.ROOT; e = html.escape; ARR = bh.ARR; SYM = bh.SYM
 R = lambda *p: os.path.join(ROOT, *p)
-V = 11
+V = 12
 DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{bh.defs["sym"]}{bh.defs["arr"]}</defs></svg>'
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}
 clip = lambda c: CLIP.get(c['video'], c['video'])
@@ -20,7 +20,7 @@ def nav(cur):
 home = open(R('index.html'), encoding='utf-8').read()
 FT = re.search(r'<footer class="ft">.*?</footer>', home, re.S).group(0)
 FT = FT.replace('href="#topo"', 'href="../"'); FT = re.sub(r'href="(servicos|cases|tese|comunidade|talentos)', r'href="../\1', FT)
-def cta(t='Vamos cultivar uma marca forte juntos?', x='Conte em que momento a empresa está e agende uma conversa de 30 minutos com o nosso diretor. Ele analisa o cenário atual com você e apresenta um primeiro diagnóstico da sua marca.'):
+def cta(t='Vamos cultivar uma marca forte juntos?', x='Conte o que está na sua mesa e converse 30 minutos com o nosso diretor.'):
     return f'<section class="fim cta"><div class="w"><h2>{t}</h2><div><p class="lead">{x}</p><a class="btn" href="../#contato">Fazer diagnóstico de marca {ARR}</a></div></div></section>'
 
 def save(path, cur, body, cls=''):
@@ -32,6 +32,8 @@ def save(path, cur, body, cls=''):
     print('ok', path)
 
 SEG = {c[0]: c[2] for c in bh.CASES}
+# cases em que o parágrafo repetia a lista de entregas
+SO_LISTA = {'soprano', 'patie', 'neomot', 'zen-design-expo-revestir', 'dsf-advogados', 'garbo', 'vallontano', 'vino-verace'}
 def linha(c):
     a, b = c['nums'][0]; sg = SEG[c['slug']]
     return f'<a class="ln" href="../cases/{c["slug"]}.html"><span class="fr">{vid(clip(c))}</span><span class="tx"><small>{e(nm(c))}, {e(sg[0].lower() + sg[1:])}</small><b>{e(c["title"])}</b><i><strong>{e(a)}</strong> {e(b)}</i></span></a>'
@@ -48,9 +50,9 @@ for i, c in enumerate(bc.CASES):
     aw = f'<div><dt>Reconhecimento</dt><dd>{e(c["award"])}</dd></div>' if c.get('award') else ''
     ab = bc.ABOUT.get(c['slug'], '')
     ig = f'<a class="go" href="{c["ig"]}" target="_blank" rel="noopener">Ver no Instagram</a>' if c.get('ig') else ''
-    save(f'cases/{c["slug"]}.html', 'c', f'''<section class="hc {"wd" if w else ""}" id="topo"><div class="t"><p class="mig"><a href="./">Cases</a><span>{e(nm(c))}</span></p><h1>{e(c["title"])}</h1><p class="lead">{e(c["summary"])}</p></div><div class="md">{vid(clip(c))}{som}</div></section>
+    save(f'cases/{c["slug"]}.html', 'c', f'''<section class="hc {"wd" if w else ""}" id="topo"><div class="t"><p class="mig"><a href="./">Cases</a><span>{e(nm(c))}</span></p><h1>{e(c["title"])}</h1></div><div class="md">{vid(clip(c))}{som}</div></section>
 <section class="num"><div class="w">{"".join(f"<p><b>{e(a)}</b>{e(b)}</p>" for a, b in c["nums"])}</div></section>
-<section class="his2"><div class="w"><aside><h2>{e(nm(c))}</h2><p>{e(ab)}</p><dl><div><dt>Trabalho</dt><dd>{e(", ".join(c["chips"]))}</dd></div>{col}{aw}</dl>{ig}</aside><div class="cap"><section><h2>O que travava</h2><p>{e(c["desafio"])}</p></section><section><h2>O que a gente fez</h2><p>{e(c["estrategia"])}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in c["fizemos"])}</ul></section><section><h2>O que mudou</h2><p>{e(c["resultado"])}</p></section></div></div></section>
+<section class="his2"><div class="w"><aside><h2>{e(nm(c))}</h2><p>{e(ab)}</p><dl><div><dt>Trabalho</dt><dd>{e(", ".join(c["chips"]))}</dd></div>{col}{aw}</dl>{ig}</aside><div class="cap"><section><h2>O que travava</h2><p>{e(c["desafio"])}</p></section><section><h2>O que a gente fez</h2>{"" if c["slug"] in SO_LISTA else "<p>" + e(c["estrategia"]) + "</p>"}<ul>{"".join(f"<li>{e(x)}</li>" for x in c["fizemos"])}</ul></section><section><h2>O que mudou</h2><p>{e(c["resultado"])}</p></section></div></div></section>
 {g}
 <a class="prox" href="{n["slug"]}.html"><span class="md">{vid(clip(n))}</span><span class="t"><small>Próximo case: {e(nm(n))}</small><b>{e(n["title"])}</b></span></a>
 {cta()}''')
@@ -84,11 +86,11 @@ def parc(p):
     m = f'<span class="im {t}"{f" style={chr(34)}background:{bg.split(chr(59))[0]}{chr(34)}" if bg else ""}><img src="../img/eco/{f}" alt="" loading="lazy"></span>'
     cs = ', '.join(f'<a href="../cases/{x}.html">{e(bs.BY[x]["name"].replace(" Enologia Criativa", ""))}</a>' for x in p['cases'])
     st = f'<a class="go" href="{p["site"]}" target="_blank" rel="noopener">Conhecer {e(p["nome"])}</a>' if p.get('site') else ''
-    return f'<li data-f="{be.CATS[p["cat"]][0]}">{m}<h3>{e(p["nome"])}</h3><p class="pp">{e(p["papel"].replace(" · ", ", "))}</p><p>{e(p["desc"])}</p>{f"<p class={chr(34)}cc2{chr(34)}>Com a gente em {cs}</p>" if cs else ""}{st}</li>'
+    return f'<li data-f="{be.CATS[p["cat"]][0]}">{m}<h3>{e(p["nome"])}</h3><p class="pp">{e(p["papel"].replace(" · ", ", "))}</p>{f"<p class={chr(34)}cc2{chr(34)}>Com a gente em {cs}</p>" if cs else ""}{st}</li>'
 cats = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{f}</button>' for i, f in enumerate(['Todos'] + [c[0] for c in be.CATS]))
 save('comunidade/index.html', 'e', f'''<section class="hc sv" id="topo"><div class="t"><p class="mig"><span>Ecossistema</span></p><h1>Nada grande é feito sozinho.</h1><div><p class="lead">Ecossistema de soluções integradas para negócios. São 20 parceiros de confiança, reunidos ao longo de 10 anos. A gente entende o que o projeto precisa resolver e monta o time ideal.</p><a class="btn" href="#parceiros">Conhecer os parceiros {ARR}</a></div></div><div class="md"><img class="fill" src="../img/historia/h3.jpg" alt="Gravação em um vinhedo da Serra Gaúcha"></div></section>
 <section class="pc" id="parceiros"><div class="w"><h2>Quem senta à mesa com a gente</h2><div class="fil cl" id="fil" role="group" aria-label="Filtrar por especialidade">{cats}</div><ul id="grade">{"".join(parc(p) for p in be.P)}</ul></div></section>
-<section class="rc"><div class="w"><h2>O que muda para a sua empresa</h2><dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in be.GANHOS)}</dl></div></section>
+<section class="rc"><div class="w"><h2>O que muda para a sua empresa</h2><p class="lead">Um time sob medida, uma estratégia só e um ponto de contato.</p></div></section>
 <section class="cv"><div class="w"><h2>Quer fazer parte?</h2><div><p class="lead">Se você é referência no que faz e acredita em coragem, clareza e criatividade, vamos conversar.</p><a class="btn" href="https://wa.me/5554991000102?text=Ol%C3%A1%2C%20Cooltivo%21%20Quero%20conversar%20sobre%20fazer%20parte%20do%20ecossistema." target="_blank" rel="noopener">Quero fazer parte {ARR}</a></div></div></section>
 {cta()}''')
 
@@ -102,8 +104,7 @@ def fld(i, lab, er, tag='input', attr=''):
     x = f'<textarea id="{i}" rows="3" required></textarea>' if tag == 'ta' else f'<input id="{i}" {attr}>'
     return f'<label class="f{" full" if tag == "ta" else ""}"><span>{lab}</span>{x}' + (f'<small class="er" id="{i}-e" hidden>{er}</small>' if er else '') + '</label>'
 save('talentos/index.html', '', f'''<section class="hc wd tl" id="topo"><div class="t"><p class="mig"><span>Talentos</span></p><h1>Gente acima da média, com valores, visão de mundo e um querer.</h1><div><p class="lead">A Cooltivo cresce com quem gosta de pessoas, de comunicação e de criar. Se você quer fazer marcas que resistem ao tempo, a gente quer te conhecer.</p><a class="btn" href="#vagas">Ver a vaga aberta {ARR}</a></div></div><div class="md"><img class="fill" src="../img/time.jpg" alt="Time da Cooltivo trabalhando no jardim"></div></section>
-<section class="cm val" id="valores"><div class="w"><h2>Nossos valores</h2><ol>{bh.valores}</ol></div></section>
-<section class="cm" id="jeito"><div class="w"><h2>Nosso jeito de fazer</h2><ol><li><h3>Clareza</h3><p>Para pensar antes de criar e explicar o porquê de cada escolha de um jeito que todo mundo entende.</p></li><li><h3>Coragem</h3><p>Para defender uma ideia, dizer o que precisa ser dito e fazer diferente quando o comum não serve.</p></li><li><h3>Criatividade</h3><p>Para encontrar o jeito de dizer que fica na memória das pessoas.</p></li></ol></div></section>
+<section class="cm val" id="valores"><div class="w"><h2>Nossos valores</h2><ol>{bh.valores}</ol><p class="lead">Nosso jeito de fazer: clareza, coragem e criatividade.</p></div></section>
 <section class="gal v" aria-label="Dia a dia da Cooltivo"><div><img src="../img/historia/h1.jpg" alt="" loading="lazy"><img src="../img/historia/h6.jpg" alt="" loading="lazy"><img src="../img/historia/h3.jpg" alt="" loading="lazy"></div></section>
 <section class="vg" id="vagas"><div class="w"><h2>Vaga aberta</h2>{"".join(vaga(v) for v in bt.VAGAS)}</div></section>
 <section class="end" id="candidatura"><div class="w"><div class="fg"><div class="ch"><h2>Vamos conversar?</h2><p class="lead">Conte quem você é e mostre o seu trabalho. Se esta vaga não for para você, escolha banco de talentos.</p></div><form id="tlForm" novalidate><label class="f full"><span>Vaga</span><select id="t-vaga" required><option value="" disabled selected>Selecione</option>{"".join(f"<option>{e(v['name'])}</option>" for v in bt.VAGAS)}<option>Banco de talentos</option></select><small class="er" id="t-vaga-e" hidden>Escolha uma opção.</small></label>{fld("t-nome", "Seu nome", "Escreva seu nome.", attr='required autocomplete="name"')}{fld("t-cidade", "Cidade (opcional)", "", attr='autocomplete="address-level2"')}<label class="f full"><span>Link do portfólio, Behance, Instagram ou LinkedIn</span><input id="t-link" required inputmode="url"><small class="er" id="t-link-e" hidden>Cole um link para a gente ver o seu trabalho.</small></label>{fld("t-por", "Por que você quer trabalhar na Cooltivo?", "Conte em uma ou duas frases.", 'ta')}<div class="full"><button class="btn fsend" type="submit">Enviar pelo WhatsApp {ARR}</button><p class="fnote">O WhatsApp abre com a sua mensagem pronta. É só tocar em enviar.</p></div></form></div></div></section>

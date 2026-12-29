@@ -52,3 +52,4 @@
 
 /* Quatro serviços e quatro valores */
 @media(min-width:901px){.ou{grid-template-columns:repeat(3,1fr)}.ou b{font-size:clamp(25px,2.5vw,42px)}.val ol{grid-template-columns:repeat(4,1fr)}}
+.val .lead{max-width:none;margin-top:clamp(28px,3vw,48px);font-weight:700}
