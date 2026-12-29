@@ -70,3 +70,15 @@ main>.pal{scroll-margin-top:-104px}
 .nav.o #mb i:nth-child(1){transform:translateY(6px) rotate(45deg)}.nav.o #mb i:nth-child(2){opacity:0}.nav.o #mb i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .nav .logo{font-size:19px}.nav .logo .sym{height:18px;width:25px}.nav .logo small{font-size:9px}
 @media(max-width:900px){.nav .logo{font-size:18px}.nav .logo .sym{height:17px;width:23px}}
+/* Serviços: no celular o título fica fora do vídeo; no palco, um serviço por vez, com quatro barras no topo e troca por toque ou arrastando o dedo */
+@media(min-width:701px){.pal{min-height:700px}}
+@media(max-width:700px){
+.pal{display:grid;grid-template-rows:auto clamp(440px,70svh,560px);height:auto;min-height:0;touch-action:pan-y}
+.pal .hd{position:relative;inset:auto;grid-area:1/1;padding:76px var(--gut) 40px}.pal .hd h2{font-size:clamp(38px,10vw,56px)}.pal .hd p{font-size:18px;margin-top:16px}
+.pal .bg{position:relative;inset:auto;grid-area:2/1}
+.pal::after{position:relative;inset:auto;grid-area:2/1;background:linear-gradient(rgba(14,17,15,.45),rgba(14,17,15,0) 24%,rgba(14,17,15,.2) 46%,rgba(14,17,15,.9))}
+.pal .tx{position:relative;inset:auto;grid-area:2/1;align-self:end;padding:0 var(--gut) 34px}.pal .sl h3{font-size:clamp(38px,10.5vw,60px)}.pal .sl p{font-size:18px}
+.pal .tabs{position:relative;inset:auto;grid-area:2/1;align-self:start;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 var(--gut)}
+.pal .tabs button{min-height:48px;padding:0;font-size:0}.pal .tabs button::before,.pal .tabs button::after{top:20px}
+main>.pal{scroll-margin-top:-80px}
+}

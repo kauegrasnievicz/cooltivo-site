@@ -87,7 +87,7 @@ HTML = f'''<!doctype html>
 <link rel="preload" as="image" href="video/capa-2-poster.jpg">
 <link rel="stylesheet" href="assets/home.css?v=15">
 <link rel="stylesheet" href="assets/movimento.css?v=2">
-<link rel="stylesheet" href="assets/paleta.css?v=5">
+<link rel="stylesheet" href="assets/paleta.css?v=6">
 <script>document.documentElement.classList.add("mv");setTimeout(function(){{var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")}},3000)</script>
 </head>
 <body>
@@ -115,7 +115,7 @@ HTML = f'''<!doctype html>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>© 2027 Cooltivo</span></div></div></footer>
 {footer_fab.FAB('')}
-<script src="assets/home.js?v=12" defer></script>
+<script src="assets/home.js?v=13" defer></script>
 <script src="assets/movimento.js?v=5" defer></script>
 </body>
 </html>
