@@ -18,7 +18,7 @@ const ask=()=>{if(!busy){busy=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);tick();
 $$('#th button').forEach((b,i)=>b.onclick=()=>scrollTo({top:tr.offsetTop+(tr.offsetHeight-innerHeight)*(i+.5)/3}));
 /* Menu no celular */
-const mb=$('#mb'),menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Fechar':'Menu'};
+const mb=$('#mb'),menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
 mb.onclick=()=>menu(!nav.classList.contains('o'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('o')){menu(false);mb.focus()}});
 /* Serviços em palco: troca a cada 4,5 s enquanto está na tela. Para com o mouse ou o foco no texto, ao escolher um serviço ou com movimento reduzido */

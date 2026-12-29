@@ -6,7 +6,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 $$('video[data-auto]').forEach(v=>{v.muted=true;io.observe(v)});
 const nav=$('#nav'),top=$('#topo'),mb=$('#mb');
 const tick=()=>nav.classList.toggle('s',scrollY>top.offsetHeight-90);addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
-const menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Fechar':'Menu'};
+const menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
 mb.onclick=()=>menu(!nav.classList.contains('o'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('o')){menu(false);mb.focus()}});
 /* Vídeo do case completo, com som */

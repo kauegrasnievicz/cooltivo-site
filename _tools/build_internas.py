@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_talentos as bt, build_home as bh, footer_fab
 ROOT = bh.ROOT; e = html.escape; ARR = bh.ARR; SYM = bh.SYM
 R = lambda *p: os.path.join(ROOT, *p)
-V = 13
-MV = 4  # assets/movimento.css e .js, comuns com a home
+V = 15
+MV = 5  # assets/movimento.css e .js, comuns com a home
 MVH = '<script>document.documentElement.classList.add("mv");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")},3000)</script>'
 DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{bh.defs["sym"]}{bh.defs["arr"]}</defs></svg>'
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}
@@ -18,7 +18,7 @@ def vid(v): return f'<video class="fill" muted loop playsinline preload="none" p
 def nav(cur):
     L = [('../#entregas', 'Serviços', 's'), ('../cases/', 'Cases', 'c'), ('../comunidade/', 'Ecossistema', 'e'), ('../#historia', 'Nossa história', ''), ('../#contato', 'Contato', '')]
     li = ''.join(f'<li><a href="{h}"{" aria-current=page" if k and k == cur else ""}>{t}</a></li>' for h, t, k in L)
-    return f'<header class="nav" id="nav"><a class="logo" href="../" aria-label="Cooltivo, página inicial">{SYM}cooltivo<small>estúdio</small></a><button id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu">{li}</ul></header>'
+    return f'<header class="nav" id="nav"><a class="logo" href="../" aria-label="Cooltivo, página inicial">{SYM}cooltivo<small>estúdio</small></a><button id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button><ul id="menu">{li}</ul></header>'
 home = open(R('index.html'), encoding='utf-8').read()
 FT = re.search(r'<footer class="ft">.*?</footer>', home, re.S).group(0)
 FT = FT.replace('href="#topo"', 'href="../"'); FT = re.sub(r'href="(servicos|cases|tese|comunidade|talentos)', r'href="../\1', FT)

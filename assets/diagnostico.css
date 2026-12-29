@@ -28,3 +28,4 @@
 .sum summary,.ok{color:var(--cream)}.sum pre{color:var(--cream)}
 @media(max-width:700px){.dg-top{top:12px;padding-inline:12px}.dg-top .wrap{height:66px;padding:0 22px}main.dg{padding-top:122px}.scale .opt{flex:0 0 16.66%;width:auto;height:56px;font-size:20px}.opt{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.q::before,.q>*{animation:none}}
+.dg-top .brand{gap:8px}.dg-top .brand b{font-size:18px}.dg-top .brand .sym{height:17px;width:23px}.dg-top .brand span{font-size:9px;margin:3px 0 0 -5px}

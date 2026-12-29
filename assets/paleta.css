@@ -62,3 +62,11 @@ html{scroll-padding-top:104px}
 @media(min-width:1200px){main>section{scroll-margin-top:-104px}}
 @media(max-width:700px){.pal .hd{top:102px}}
 main>.pal{scroll-margin-top:-104px}
+
+/* Botão do menu: três linhas finas; aberto, viram um X. Logo menor na barra */
+#mb{position:relative;width:48px;min-height:48px;padding:0}
+#mb i{position:absolute;left:15px;width:18px;height:1.5px;background:currentColor;transition:transform .3s var(--e),opacity .2s ease}
+#mb i:nth-child(1){top:17px}#mb i:nth-child(2){top:23px}#mb i:nth-child(3){top:29px}
+.nav.o #mb i:nth-child(1){transform:translateY(6px) rotate(45deg)}.nav.o #mb i:nth-child(2){opacity:0}.nav.o #mb i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav .logo{font-size:19px}.nav .logo .sym{height:18px;width:25px}.nav .logo small{font-size:9px}
+@media(max-width:900px){.nav .logo{font-size:18px}.nav .logo .sym{height:17px;width:23px}}

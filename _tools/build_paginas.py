@@ -13,7 +13,7 @@ CLI = re.search(r'<section class="cli".*?<ul>(.*?)</ul>', home, re.S).group(1)
 CSS = re.findall(r'<link rel="stylesheet" href="assets/(?:home|movimento|paleta)\.css[^>]*>', home); assert len(CSS) == 3
 JS = re.search(r'<script src="assets/movimento\.js[^>]*></script>', home).group(0)
 MV = re.search(r'<script>document\.documentElement\.classList\.add\("mv"\).*?</script>', home).group(0)
-V = 14
+V = 15
 ARR = '<svg aria-hidden="true"><use href="#arr"/></svg>'
 tese = rd('tese.html')
 DEFS = re.search(r'<svg width="0" height="0".*?</svg>', re.sub(r'</symbol>\s*', '</symbol>', tese), re.S)
