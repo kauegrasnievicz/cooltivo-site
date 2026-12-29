@@ -1,8 +1,8 @@
 /* Diagnóstico de marca na linguagem do site: verde Cooltivo, creme, linhas finas e nada de cartões */
 :root{--green:#346b4b;--green-deep:#24503a;--green-strong:#346b4b;--green-soft:#a9c8b3;--green-mist:#e3ece5;--cream:#fff8e7;--line-inv:rgba(255,248,231,.3);--e:cubic-bezier(.2,.8,.2,1);--wrap:1600px}
 .wrap{padding-inline:clamp(18px,4vw,64px)}
-.dg-top{background:var(--green)}.dg-sec{font-size:16px;font-weight:600;letter-spacing:0;text-transform:none}
-.dg-bar{height:2px;background:rgba(255,248,231,.28)}.dg-bar i{background:var(--cream);transition:width .8s var(--e)}
+.dg-top{background:none;top:14px;padding-inline:14px}.dg-top .wrap{height:70px;max-width:1180px;padding:0 28px;border:1px solid rgba(255,248,231,.16);border-radius:36px;background:#17261d;color:var(--cream);box-shadow:0 10px 30px rgba(23,38,29,.18)}.dg-sec{font-size:16px;font-weight:600;letter-spacing:0;text-transform:none}
+.dg-bar{top:0;height:3px;background:rgba(255,248,231,.28)}.dg-bar i{background:var(--cream);transition:width .8s var(--e)}
 .q,.q.back{max-width:980px;animation:none}
 .q::before{content:"";display:block;height:2px;background:var(--cream);margin-bottom:28px;transform-origin:left;animation:risca 1.1s var(--e) both}
 .q>*{animation:surge .7s ease .15s both}
@@ -26,5 +26,5 @@
 .parts{max-width:980px}.parts div{border-top:1px solid var(--line-inv)}.parts span{font-size:16px;color:var(--cream)}
 .sec-intro .tag{font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--cream);border:0;border-radius:0;padding:0}
 .sum summary,.ok{color:var(--cream)}.sum pre{color:var(--cream)}
-@media(max-width:700px){.scale .opt{flex:0 0 16.66%;width:auto;height:56px;font-size:20px}.opt{font-size:17px}}
+@media(max-width:700px){.dg-top{top:12px;padding-inline:12px}.dg-top .wrap{height:66px;padding:0 22px}main.dg{padding-top:122px}.scale .opt{flex:0 0 16.66%;width:auto;height:56px;font-size:20px}.opt{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.q::before,.q>*{animation:none}}

@@ -9,5 +9,7 @@ const run=()=>{q=false;L=L.filter(e=>{if(e.getBoundingClientRect().top>innerHeig
 const ask=()=>{if(!q){q=true;requestAnimationFrame(run)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 requestAnimationFrame(()=>requestAnimationFrame(run));
+/* Menu no celular: tocar fora fecha */
+document.addEventListener('click',e=>{const n=document.getElementById('nav');if(n&&n.classList.contains('o')&&!n.contains(e.target))document.getElementById('mb').click()});
 H.classList.add('pronto');
 }

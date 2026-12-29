@@ -4,7 +4,6 @@ body{background:var(--cream)}
 /* capa: verde Cooltivo de ponta a ponta */
 .open,.stage{background:var(--g)}.par{color:var(--deep)}
 .film::after{background:rgba(16,20,18,calc(.42 + var(--p)*.1))}
-.nav.s{background:var(--cream);color:var(--deep);border-color:var(--ln)}
 /* clientes */
 .cli{background:var(--cream);border-color:var(--ln)}.cli h2{color:var(--deep)}
 .cli img{filter:none;mix-blend-mode:normal;filter:brightness(0) saturate(100%) invert(26%) sepia(16%) saturate(1200%) hue-rotate(97deg) brightness(92%);opacity:1}
@@ -32,7 +31,6 @@ body{background:var(--cream)}
 
 /* páginas internas: capa e chamada final no verde Cooltivo; escuros médios no verde-profundo; claros em creme e névoa. Imagens sempre na cor original */
 .hc,.hs,.fim{background:var(--g)}
-.nav:not(.s):not(.o):has(~main>.hc),.nav:not(.s):not(.o):has(~main>.hs){background:var(--g)}
 .mig,.hc .tm{color:var(--cream)}.hc h1,.hs h1,.fim h2{color:var(--cream)}
 .hc.wd .md::after{background:linear-gradient(rgba(14,17,15,.6),rgba(14,17,15,.2) 38%,rgba(14,17,15,.84))}.hc.wd{background:var(--deep)}
 .num{background:var(--deep);color:var(--cream)}
@@ -45,3 +43,22 @@ body{background:var(--cream)}
 
 /* conversa */
 .res{padding-top:0}.cvs .ch ol{list-style:none;margin-top:34px;border-bottom:1px solid var(--lnc)}.cvs .ch ol li{display:block;border-top:1px solid var(--lnc);border-bottom:0;padding:14px 0;font-size:17px}.cvs .mp{margin-top:26px}.cvs .mp a,.cvs .mp a:hover{font-weight:600;text-decoration:underline!important;text-underline-offset:5px;background:none;animation:none}.cvs.end h2{font-size:clamp(40px,5vw,84px);max-width:12ch}
+
+/* Menu flutuante: barra solta da borda, igual em todas as páginas. No computador os links ficam à vista; no celular, o botão Menu abre a própria barra */
+html{scroll-padding-top:104px}
+.nav,.nav.s,.nav.o{inset:14px 0 auto;width:min(1180px,100% - 28px);margin-inline:auto;padding:10px 10px 10px 28px;min-height:70px;border:1px solid rgba(255,248,231,.16);border-radius:36px;background:var(--ink);color:var(--cream);box-shadow:0 10px 30px rgba(23,38,29,.18);transition:none}
+.nav ul{align-items:center;gap:clamp(18px,2.4vw,34px)}
+.nav ul li:last-child a,#mb{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:600;font-size:17px;transition:background var(--r) ease}
+.nav ul li:last-child a:hover,.nav ul li:last-child a[aria-current],#mb:hover{background:var(--cream)}
+.nav :focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+#mb{display:none}
+@media(max-width:900px){
+.nav,.nav.s,.nav.o{inset:12px 0 auto;width:calc(100% - 24px);min-height:66px;padding:8px 8px 8px 22px;border-radius:34px;flex-wrap:wrap}
+#mb{display:flex}
+.nav.o ul{display:block;position:static;flex:0 0 100%;background:none;padding:18px 14px 14px 0;animation:surge .4s ease}
+.nav.o ul a,.nav.o ul li:last-child a{display:block;width:fit-content;min-height:0;padding:10px 0;border-radius:0;font:700 30px/1.2 var(--d);color:var(--cream);background-color:transparent}
+}
+.pal .hd{top:118px}main>section{scroll-margin-top:-80px}
+@media(min-width:1200px){main>section{scroll-margin-top:-104px}}
+@media(max-width:700px){.pal .hd{top:102px}}
+main>.pal{scroll-margin-top:-104px}
