@@ -11,7 +11,7 @@ PAGES = {
    'Firma de marca e marketing da Serra Gaúcha. Posicionamento, gestão de marca (branding) e consultoria de marketing para empresas de Caxias do Sul, Bento Gonçalves e RS.',
    'home.jpg', [seo.ORG, WEBSITE], True),
  'conversa.html': ('/conversa', 'Reunião de diagnóstico de marca · Cooltivo Estúdio',
-   'Branding e comunicação para empresas da Serra Gaúcha que querem crescer sem competir só por preço. Agende uma reunião de diagnóstico de marca de 45 minutos.',
+   'Branding e comunicação para empresas da Serra Gaúcha que querem crescer sem competir só por preço. Agende uma reunião de diagnóstico de marca de 30 minutos.',
    'conversa.jpg', [seo.crumbs([('Cooltivo', '/'), ('Diagnóstico de marca', '/conversa')])], True),
  'diagnostico-de-marca.html': ('/diagnostico-de-marca', 'Diagnóstico de marca · Cooltivo Estúdio',
    'Responda ao diagnóstico de marca da Cooltivo: passado, presente e futuro do seu negócio, em cerca de 10 minutos.',

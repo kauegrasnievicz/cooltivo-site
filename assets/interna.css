@@ -49,3 +49,6 @@
 .grd ul{display:block}.grd li+li{margin-top:46px}.grd .fr{height:78vw}.cm ol{grid-template-columns:1fr;gap:34px}.val h3{min-height:0}.ou{grid-template-columns:1fr}.ou a+a{border-left:0;border-top:1px solid rgba(255,255,255,.3)}.ln{grid-template-columns:1fr;gap:16px;padding:20px 0 26px}.pc ul{grid-template-columns:1fr 1fr;gap:34px 14px}.pc h3{font-size:20px}.pc p{font-size:15px}.pc .cc2,.pc .go{display:none}
 }
 [hidden]{display:none!important}
+
+/* Quatro serviços e quatro valores */
+@media(min-width:901px){.ou{grid-template-columns:repeat(3,1fr)}.ou b{font-size:clamp(25px,2.5vw,42px)}.val ol{grid-template-columns:repeat(4,1fr)}}

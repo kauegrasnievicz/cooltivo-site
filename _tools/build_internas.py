@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_talentos as bt, build_home as bh, footer_fab
 ROOT = bh.ROOT; e = html.escape; ARR = bh.ARR; SYM = bh.SYM
 R = lambda *p: os.path.join(ROOT, *p)
-V = 10
+V = 11
 DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{bh.defs["sym"]}{bh.defs["arr"]}</defs></svg>'
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}
 clip = lambda c: CLIP.get(c['video'], c['video'])
@@ -61,7 +61,7 @@ save('cases/index.html', 'c', f'''<section class="hs" id="topo"><div class="w"><
 <section class="grd"><ul class="w" id="grade">{grade}</ul></section>{cta()}''')
 
 # ---------- serviços ----------
-IMG = {'posicionamento-de-marca': 'h6', 'gestao-de-marca': 'h1', 'consultoria-de-marketing': 'h4'}
+IMG = {'posicionamento-de-marca': 'h6', 'gestao-de-marca': 'h1', 'consultoria-de-marketing': 'h4', 'direcao-criativa': 'h3'}
 for s in bs.S:
     L = s.get('lead'); quem = ''
     if L:
@@ -102,7 +102,7 @@ def fld(i, lab, er, tag='input', attr=''):
     x = f'<textarea id="{i}" rows="3" required></textarea>' if tag == 'ta' else f'<input id="{i}" {attr}>'
     return f'<label class="f{" full" if tag == "ta" else ""}"><span>{lab}</span>{x}' + (f'<small class="er" id="{i}-e" hidden>{er}</small>' if er else '') + '</label>'
 save('talentos/index.html', '', f'''<section class="hc wd tl" id="topo"><div class="t"><p class="mig"><span>Talentos</span></p><h1>Gente acima da média, com valores, visão de mundo e um querer.</h1><div><p class="lead">A Cooltivo cresce com quem gosta de pessoas, de comunicação e de criar. Se você quer fazer marcas que resistem ao tempo, a gente quer te conhecer.</p><a class="btn" href="#vagas">Ver a vaga aberta {ARR}</a></div></div><div class="md"><img class="fill" src="../img/time.jpg" alt="Time da Cooltivo trabalhando no jardim"></div></section>
-<section class="cm val" id="valores"><div class="w"><h2>Nossos valores</h2><ol><li><h3>1 milha a mais</h3><p>A gente vai além do combinado. É sobre fazer com excelência, de todo o coração.</p></li><li><h3>Não tememos a verdade</h3><p>Ela é a substância insubstituível da comunicação.</p></li><li><h3>Primeiro quem, depois o quê</h3><p>As pessoas vêm primeiro. O foco é o cliente, e o nosso trabalho é servir.</p></li></ol></div></section>
+<section class="cm val" id="valores"><div class="w"><h2>Nossos valores</h2><ol>{bh.valores}</ol></div></section>
 <section class="cm" id="jeito"><div class="w"><h2>Nosso jeito de fazer</h2><ol><li><h3>Clareza</h3><p>Para pensar antes de criar e explicar o porquê de cada escolha de um jeito que todo mundo entende.</p></li><li><h3>Coragem</h3><p>Para defender uma ideia, dizer o que precisa ser dito e fazer diferente quando o comum não serve.</p></li><li><h3>Criatividade</h3><p>Para encontrar o jeito de dizer que fica na memória das pessoas.</p></li></ol></div></section>
 <section class="gal v" aria-label="Dia a dia da Cooltivo"><div><img src="../img/historia/h1.jpg" alt="" loading="lazy"><img src="../img/historia/h6.jpg" alt="" loading="lazy"><img src="../img/historia/h3.jpg" alt="" loading="lazy"></div></section>
 <section class="vg" id="vagas"><div class="w"><h2>Vaga aberta</h2>{"".join(vaga(v) for v in bt.VAGAS)}</div></section>
