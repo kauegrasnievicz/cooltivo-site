@@ -42,3 +42,6 @@ body{background:var(--cream)}
 .prox{color:var(--cream);background:var(--deep)}.prox .md::after{background:rgba(14,17,15,.56)}.prox small{color:var(--cream)}
 .val{color:var(--cream)}.fil button{border-color:rgba(255,248,231,.5)}
 .pc .im,.grd .fr{background:var(--mist)}
+
+/* conversa */
+.res{padding-top:0}.cvs .ch ol{list-style:none;margin-top:34px;border-bottom:1px solid var(--lnc)}.cvs .ch ol li{display:block;border-top:1px solid var(--lnc);border-bottom:0;padding:14px 0;font-size:17px}.cvs .mp{margin-top:26px}.cvs .mp a,.cvs .mp a:hover{font-weight:600;text-decoration:underline!important;text-underline-offset:5px;background:none;animation:none}.cvs.end h2{font-size:clamp(40px,5vw,84px);max-width:12ch}

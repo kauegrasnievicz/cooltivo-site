@@ -50,7 +50,7 @@ def apply(html, p, css_inline=True):
     return html
 
 if __name__ == '__main__':
-    for f in ['tese.html']:  # a home usa build_home.py
+    for f in []:  # home e tese têm geradores próprios
         fp = os.path.join(ROOT, f); h = open(fp, encoding='utf-8').read()
         if f == 'index.html':
             # remove regras antigas do fab (mobile) e o script antigo

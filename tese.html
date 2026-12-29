@@ -2,260 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcas que resistem ao tempo · A tese de branding da Cooltivo</title>
 <meta name="description" content="Por que algumas marcas atravessam gerações? A tese da Cooltivo, com pesquisas e cases de Apple, LEGO, Tramontina, Sicredi e outras marcas que resistem ao tempo.">
 <link rel="icon" href="img/favicon.svg">
-<style>
-@font-face{font-family:"Inter Local";src:url(fonts/Inter-Regular.woff2) format("woff2"),url(fonts/Inter-Regular.otf) format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter Local";src:url(fonts/Inter-Medium.woff2) format("woff2"),url(fonts/Inter-Medium.otf) format("opentype");font-weight:500;font-display:swap}
-@font-face{font-family:"Inter Local";src:url(fonts/Inter-SemiBold.woff2) format("woff2"),url(fonts/Inter-SemiBold.otf) format("opentype");font-weight:600;font-display:swap}
-@font-face{font-family:"Inter Local";src:url(fonts/Inter-Bold.woff2) format("woff2"),url(fonts/Inter-Bold.otf) format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"Inter Display Local";src:url(fonts/InterDisplay-Bold.woff2) format("woff2"),url(fonts/InterDisplay-Bold.otf) format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"Inter Display Local";src:url(fonts/InterDisplay-ExtraBold.woff2) format("woff2"),url(fonts/InterDisplay-ExtraBold.otf) format("opentype");font-weight:800;font-display:swap}
-@font-face{font-family:"Inter Display Local";src:url(fonts/InterDisplay-Black.woff2) format("woff2"),url(fonts/InterDisplay-Black.otf) format("opentype");font-weight:900;font-display:swap}
-:root{
-  color-scheme:light;
-  --font:"Helvetica Neue",Helvetica,"Inter Local",Arial,sans-serif;
-  --font-display:"Helvetica Neue",Helvetica,"Inter Display Local",Arial,sans-serif;
-  --green:#366c4c; --green-deep:#24503a; --green-strong:#1d3a2a; --green-soft:#a9c8b3; --green-mist:#e3ece5; --white:#ffffff; --cream:#f9f3e3;
-  --ink:#17261d; --body:#25352b; --muted:#5d6b62; --line:rgba(54,108,76,.2); --line-inv:rgba(249,243,227,.22);
-  --wrap:1240px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--white);color:var(--ink);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:40px}
-.sym{display:inline-block;height:1em;width:auto;aspect-ratio:669/488}
-h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;line-height:1;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;text-decoration:none;transition:transform var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1)),background var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1)),color var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1));border:0;cursor:pointer;font-family:inherit}
-.btn:hover{transform:translateY(-2px)}
-.btn svg{width:13px;height:13px;flex:none}
-.btn-soft{background:var(--green-soft);color:var(--green-strong)}
-.btn-soft:hover{background:#fff}
-.btn-green{background:var(--green);color:#fff}
-.btn-green:hover{background:var(--green-strong)}
-.btn-line-inv{border:1.5px solid rgba(249,243,227,.6);color:var(--cream);background:transparent}
-.btn-line-inv:hover{background:#fff;color:var(--green-strong);border-color:#fff}
-
-/* NAV */
-nav{position:fixed;left:0;right:0;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1)),border-color var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1)),color var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1));border-bottom:1px solid transparent;color:var(--cream)}
-nav.solid{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-color:var(--line);color:var(--green)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.brand .sym{height:28px;width:38px}
-.brand b{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-.03em}
-.brand span{font-size:10px;font-weight:600;letter-spacing:.04em;opacity:.8;align-self:flex-start;margin:5px 0 0 -10px;line-height:1}
-nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
-nav ul a{text-decoration:none;color:inherit;opacity:.92}
-nav ul a:hover,nav ul a[aria-current]{opacity:1;color:var(--green-soft)}
-nav.solid ul a:hover,nav.solid ul a[aria-current]{color:var(--green)}
-nav .btn{padding:11px 20px;font-size:14px;background:var(--green-soft);color:var(--green-strong)}
-nav.solid .btn{background:var(--green);color:#fff}
-nav .btn:hover{background:#fff;color:var(--green-strong)}
-nav.solid .btn:hover{background:var(--green-strong);color:#fff}
-.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--green-soft);z-index:40}
-nav.solid ~ .progress{background:var(--green)}
-
-/* HERO */
-.hero-t{background:var(--green-strong);color:var(--cream);padding:180px 0 96px;position:relative;overflow:hidden}
-.hero-t .bg-sym{position:absolute;right:-180px;bottom:-140px;width:820px;height:auto;color:var(--green-soft);opacity:.07}
-.hero-t .eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-soft)}
-.hero-t .eyebrow .sym{height:14px;width:19px}
-.hero-t h1{font-size:clamp(52px,8.6vw,132px);line-height:.9;letter-spacing:-.055em;margin-top:24px;max-width:10.5ch}
-.hero-t h1 span{color:var(--green-soft)}
-.hero-t .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45;font-weight:500;max-width:660px;margin-top:30px;color:rgba(249,243,227,.9)}
-.hero-t .meta{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line-inv);font-size:14px;font-weight:600;color:rgba(249,243,227,.75);max-width:820px}
-.hero-t .meta b{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--cream);letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
-
-/* LAYOUT */
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:72px;max-width:var(--wrap);margin:0 auto;padding:84px 40px 40px}
-.toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto;padding-bottom:20px}
-.toc p{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
-.toc ol{list-style:none}
-.toc a{display:flex;gap:10px;padding:7px 0 7px 14px;border-left:2px solid var(--line);font-size:14px;line-height:1.35;color:var(--muted);text-decoration:none;transition:color var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1)),border-color var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1))}
-.toc a i{font-style:normal;font-weight:700;color:var(--green-soft);min-width:18px;font-variant-numeric:tabular-nums}
-.toc a:hover{color:var(--green-strong)}
-.toc a.on{border-color:var(--green);color:var(--green-strong);font-weight:700}
-.toc a.on i{color:var(--green)}
-.toc-m{display:none}
-article{max-width:760px;min-width:0}
-article > section{scroll-margin-top:96px}
-article > section + section{margin-top:84px;padding-top:56px;border-top:1px solid var(--line)}
-.chap{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
-article h2{font-size:clamp(34px,4.2vw,52px);margin:14px 0 28px;color:var(--green-strong)}
-article h3{font-size:clamp(22px,2.2vw,27px);letter-spacing:-.025em;margin:44px 0 14px;color:var(--green-strong);line-height:1.1}
-article p{font-size:19px;line-height:1.7;color:var(--body);margin:0 0 20px}
-article p strong{color:var(--ink)}
-article ul.list{margin:0 0 22px 0;padding-left:22px}
-article ul.list li{font-size:18px;line-height:1.65;color:var(--body);margin-bottom:8px}
-sup{line-height:0}
-sup a{font-size:12px;font-weight:700;color:var(--green);text-decoration:none;padding:0 2px;font-family:var(--font)}
-sup a:hover{text-decoration:underline}
-.opening p{font-size:22px;line-height:1.6;color:var(--ink)}
-.opening .big{font-family:var(--font-display);font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:.95;letter-spacing:-.05em;color:var(--green-strong);margin-bottom:34px}
-.opening .big span{color:var(--green)}
-.pull{display:flex;gap:16px;align-items:flex-start;margin:40px 0;font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.035em;color:var(--green)}
-.pull .sym{height:22px;width:30px;flex:none;margin-top:6px;color:var(--green-soft)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--green);border-bottom:1px solid var(--line);margin:36px 0}
-.stats > div{padding:22px 20px 22px 0;min-width:0}
-.stats > div + div{padding-left:20px;border-left:1px solid var(--line)}
-.stats b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(34px,4vw,48px);letter-spacing:-.04em;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
-.stats span{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:10px}
-.note{background:var(--green-mist);border-radius:22px;padding:28px 30px;margin:34px 0}
-.note h4{font-size:20px;letter-spacing:-.02em;color:var(--green-strong);margin-bottom:12px}
-.note p{font-size:17px;line-height:1.6;margin:0}
-.note p + p{margin-top:12px}
-.note dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16.5px;line-height:1.5}
-.note dt{font-weight:700;color:var(--green)}
-.note dd{color:var(--body)}
-.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0}
-.cc{background:var(--green-strong);color:var(--cream);border-radius:24px;padding:26px 26px 24px;display:flex;flex-direction:column;min-width:0}
-.cc .yr{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.04em;color:var(--green-soft);font-variant-numeric:tabular-nums}
-.cc h4{font-size:22px;letter-spacing:-.025em;margin:10px 0 10px}
-.cc p{font-size:15.5px;line-height:1.55;color:rgba(249,243,227,.88);margin:0}
-.cc .lic{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-inv);font-size:14px;line-height:1.45;font-weight:600;color:var(--green-soft)}
-.cc sup a{color:var(--green-soft)}
-.cc.wide{grid-column:1/-1}
-.tw{overflow-x:auto;margin:32px 0}
-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;min-width:560px}
-th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);padding:0 16px 12px 0;border-bottom:1.5px solid var(--green);font-weight:700}
-td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
-td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
-.tri-fig{margin:36px 0;background:var(--green);border-radius:28px;padding:34px 30px 26px;color:var(--cream)}
-.tri-fig svg{width:100%;height:auto;max-width:620px;margin:0 auto}
-.tri-fig figcaption{text-align:center;font-size:15px;line-height:1.5;color:rgba(249,243,227,.85);margin-top:12px}
-.tri-fig .ed{stroke:var(--cream);stroke-width:2.5;fill:none;stroke-linejoin:round}
-.tri-fig .dt{fill:var(--green-soft)}
-.tri-fig .n{font:700 15px var(--font);fill:var(--green-soft);letter-spacing:.08em}
-.tri-fig .t{font:800 21px var(--font-display);fill:var(--cream);letter-spacing:.03em}
-.tri-fig .s{font:500 15px var(--font);fill:rgba(249,243,227,.8)}
-.tri-fig .core{font:900 38px var(--font-display);fill:var(--cream);letter-spacing:-.02em}
-.tri-fig .cs{font:600 16px var(--font);fill:var(--green-soft)}
-.timeline{list-style:none;margin:34px 0;position:relative}
-.timeline::before{content:"";position:absolute;left:83px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.timeline li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:40px;padding:11px 0;position:relative}
-.timeline li::after{content:"";position:absolute;left:78px;top:19px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--green-soft)}
-.timeline .y{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;line-height:1.4}
-.timeline .w{font-size:16.5px;line-height:1.5;color:var(--body)}
-.timeline .w b{color:var(--ink)}
-.timeline .w small{display:block;font-size:14px;color:var(--muted)}
-.timeline li.serra::after{background:var(--green);border-color:var(--green);width:14px;height:14px;left:77px;top:18px}
-.timeline li.serra .y{color:var(--green)}
-.timeline li.serra .w b::after{content:"Serra Gaúcha";margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--green);padding:3px 8px;border-radius:99px;vertical-align:2px}
-.princ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:32px 0}
-.pr{border:1.5px solid var(--line);border-radius:22px;padding:22px 24px 22px;min-width:0;transition:border-color var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1)),background var(--t,.3s) var(--ease,cubic-bezier(.2,.7,.2,1))}
-.pr:hover{border-color:var(--green);background:var(--green-mist)}
-.pr .n{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--green);font-variant-numeric:tabular-nums}
-.pr h4{font-size:20px;letter-spacing:-.025em;margin:8px 0 8px;color:var(--green-strong);line-height:1.15}
-.pr p{font-size:15px;line-height:1.55;margin:0;color:var(--muted)}
-.bib h3{margin-top:40px}
-.bg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 10px}
-.bk{border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
-.bk b{display:block;font-family:var(--font-display);font-weight:800;font-size:17.5px;letter-spacing:-.02em;color:var(--green-strong);line-height:1.2}
-.bk em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--green);margin:6px 0 8px}
-.bk span{display:block;font-size:14.5px;line-height:1.5;color:var(--muted)}
-.refs ol{padding-left:30px;margin-top:20px}
-.refs li{font-size:14.5px;line-height:1.55;color:var(--muted);margin-bottom:9px;padding:3px 6px;border-radius:8px;scroll-margin-top:110px;overflow-wrap:anywhere}
-.refs li:target{background:var(--green-mist);color:var(--ink)}
-.refs h3{margin-top:36px}
-.refs a{color:var(--green)}
-.updated{margin-top:30px;font-size:14px;color:var(--muted)}
-
-/* CTA + rodapé */
-.cta{background:var(--green);color:var(--cream);padding:120px 0 0;position:relative;overflow:hidden;margin-top:80px}
-.cta .inner{text-align:center;max-width:900px;margin:0 auto;position:relative}
-.cta .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-soft)}
-.cta h2{font-size:clamp(48px,7.4vw,96px);line-height:.92;letter-spacing:-.05em;margin-top:22px}
-.cta h2 span{color:var(--green-soft)}
-.cta .lead{font-size:21px;line-height:1.5;margin:26px auto 38px;max-width:620px;color:rgba(249,243,227,.92)}
-.cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.cta .bg-sym{position:absolute;left:-290px;top:60px;height:300px;width:411px;color:var(--green-soft);opacity:.5}
-.contact{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv)}
-.contact>*{padding:30px 0;text-decoration:none;display:block;min-width:0}
-.contact>*+*{border-left:1px solid var(--line-inv);padding-left:32px}
-.contact small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-soft);font-weight:700;margin-bottom:6px}
-.contact span{font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
-footer{padding:30px 0 calc(40px + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:20px}
-footer .sig{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.06em;font-size:12px;line-height:1.2}
-footer .sig .sym{height:18px;width:25px;color:var(--green-soft)}
-footer .links{display:flex;gap:24px;font-weight:600;flex-wrap:wrap}
-footer .links a{text-decoration:none}
-footer .links a:hover{color:var(--green-soft)}
-
-@media (max-width:1100px){
-  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:56px}
-  .layout > aside{display:none}
-  .toc-m{display:block;margin-bottom:40px;border:1.5px solid var(--line);border-radius:18px;padding:16px 20px}
-  .toc-m summary{cursor:pointer;font-weight:700;color:var(--green-strong);font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
-  .toc-m summary::-webkit-details-marker{display:none}
-  .toc-m summary::after{content:"+";font-size:22px;color:var(--green)}
-  .toc-m[open] summary::after{content:"−"}
-  .toc-m ol{list-style:none;margin-top:12px}
-  .toc-m a{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;text-decoration:none;color:var(--body)}
-  .toc-m a i{font-style:normal;font-weight:700;color:var(--green);min-width:20px}
-  article{max-width:none}
-}
-@media (max-width:900px){
-  body{font-size:16px}
-  .wrap{padding-inline:20px}
-  nav ul,.brand span{display:none}
-  nav .wrap{height:66px}
-  .layout{padding:48px 20px 20px}
-  .hero-t{padding:130px 0 64px}
-  .hero-t .bg-sym{width:520px;right:-200px;bottom:-90px}
-  article p{font-size:17.5px;line-height:1.68}
-  .opening p{font-size:19px}
-  .stats{grid-template-columns:minmax(0,1fr)}
-  .stats > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .cg,.princ,.bg{grid-template-columns:minmax(0,1fr)}
-  .note{padding:22px 20px}
-  .note dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .note dd{margin-bottom:10px}
-  .tri-fig{padding:24px 14px 20px;border-radius:22px}
-  .timeline::before{left:63px}
-  .timeline li{grid-template-columns:48px minmax(0,1fr);gap:32px}
-  .timeline li::after{left:58px}
-  .timeline li.serra::after{left:57px}
-  .timeline .y{font-size:18px}
-  .timeline li.serra .w b::after{display:block;width:max-content;margin:4px 0 0}
-  .cta{padding-top:80px}
-  .cta .bg-sym{display:none}
-  .contact{grid-template-columns:minmax(0,1fr);margin-top:60px}
-  .contact>*+*{border-left:0;padding-left:0;border-top:1px solid var(--line-inv)}
-  .contact span{font-size:22px}
-  footer .wrap{flex-direction:column;align-items:flex-start;gap:16px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pr{transition:none}}
-.mb{display:none;min-height:44px;background:none;border:0;color:inherit;font:600 17px/1 var(--font);cursor:pointer}@media (max-width:900px){.mb{display:block}nav ul{display:none}nav.o{background:#1d3a2a!important;color:#fff8e7!important}nav.o ul{display:block;position:absolute;left:0;right:0;top:100%;background:#1d3a2a;padding:6px 20px 26px;list-style:none}nav.o ul a{display:block;padding:11px 0;font-weight:700;font-size:28px;color:#fff8e7!important}}
-/* acabamento 2027 */
-:root{--font:"Inter Local",Helvetica,Arial,sans-serif;--font-display:"Inter Display Local",Helvetica,Arial,sans-serif}
-.brand span{display:block!important}
-/* /acabamento 2027 */
-/* fab+fnav */
-footer .fnav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;align-items:start;gap:18px 88px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(249,243,227,.18)}
-footer .fnav>div{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:8px 22px}
-footer .fnav small{width:100%;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
-footer .fnav a{font-size:15px;font-weight:600;text-decoration:none;opacity:.88}
-footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.wa-fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:11px;padding:6px 20px 6px 6px;border-radius:99px;background:#fff;color:#1d3a2a;text-decoration:none;box-shadow:0 6px 22px rgba(23,38,29,.2);transition:opacity .3s,transform .3s}
-.wa-fab:hover{transform:translateY(-2px)}
-.wa-fab:focus-visible{outline:3px solid #366c4c;outline-offset:3px}
-.fab-av{position:relative;flex:none;width:44px;height:44px}
-.fab-av img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block}
-.fab-on{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px #fff}
-.fab-tx b{display:block;font:600 15px/1.2 Inter,"Inter Local",Helvetica,Arial,sans-serif}
-.fab-tx small{display:block;font:500 13px/1.25 Inter,"Inter Local",Helvetica,Arial,sans-serif;color:#1f7a45}
-.wa-fab.hide,.wa-fab.pre{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none}
-@media (max-width:760px){.wa-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:4px}.fab-av,.fab-av img{width:52px;height:52px}.fab-on{width:13px;height:13px}.fab-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer .fnav{grid-template-columns:1fr;gap:22px}}
-@media print{.wa-fab{display:none}}
-/* /fab+fnav */
-</style>
-<link rel="stylesheet" href="assets/motion.css"><!-- motion -->
+<link rel="stylesheet" href="assets/home.css?v=15">
+<link rel="stylesheet" href="assets/interna.css?v=14">
+<link rel="stylesheet" href="assets/movimento.css?v=2">
+<link rel="stylesheet" href="assets/paleta.css?v=3">
+<link rel="stylesheet" href="assets/tese.css?v=1">
+<script>document.documentElement.classList.add("mv");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")},3000)</script>
 <!-- seo -->
 <link rel="canonical" href="https://cooltivo.com.br/tese">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -276,8 +32,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Marcas que resistem ao tempo","inLanguage":"pt-BR","url":"https://cooltivo.com.br/tese","image":"https://cooltivo.com.br/img/og/tese.jpg","author":{"@type":"Person","name":"Kauê Grasnievicz"},"publisher":{"@id":"https://cooltivo.com.br/#org"},"about":["Branding","Posicionamento de marca","Longevidade de marcas"]}</script>
 <!-- /seo -->
 </head>
-<body>
-
+<body class="tese">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="sym" viewBox="205 295 669 488"><path fill="currentColor" fill-rule="evenodd" d="M298.3 781.2C294.4 780.9 293.4 780.2 286.6 772.7C245.4 727.4 219.6 667.1 210.0 594.0C207.2 573.2 206.2 531.5 207.9 509.0C214.1 426.4 244.5 351.7 290.2 306.2L299.6 297.0L336.0 297.2L372.5 297.5L372.8 300.1C373.1 302.3 371.2 305.0 363.0 314.1C334.3 346.2 315.6 377.4 299.9 419.0C291.3 441.6 284.0 471.8 280.3 499.5C278.2 515.8 277.9 562.2 279.8 578.0C289.2 653.8 316.0 715.0 363.2 768.2C369.7 775.5 370.7 779.4 366.6 781.0C364.5 781.8 308.7 782.0 298.3 781.2ZM712.8 780.9C709.3 778.9 710.6 774.6 716.8 767.8C762.6 717.2 791.2 651.7 799.6 578.5C801.8 559.3 801.8 523.1 799.6 503.5C791.5 430.9 761.2 361.9 716.5 314.0C708.1 305.0 706.9 303.4 707.2 300.6L707.5 297.5L744.1 297.2L780.7 297.0L790.3 306.9C831.7 350.1 858.6 410.5 869.0 483.5C875.0 525.7 873.6 579.1 865.4 620.5C853.3 681.8 827.2 736.7 793.0 772.3L784.3 781.4L749.4 781.7C727.2 781.8 713.9 781.6 712.8 780.9ZM524.8 693.0C471.4 687.4 429.3 659.4 406.4 614.4C384.0 570.3 383.7 509.6 405.7 465.5C420.6 435.6 442.2 414.2 471.5 400.0C496.3 388.1 523.2 383.2 554.3 385.1C592.4 387.4 622.7 400.2 648.2 424.8C659.9 436.1 668.4 447.9 675.6 462.5C681.2 474.0 686.4 488.6 685.4 490.1C685.1 490.6 667.3 491.0 645.0 491.0L605.1 491.0L601.4 485.2C590.7 468.6 578.3 459.5 559.8 454.8C548.1 451.9 528.0 452.6 516.4 456.3C494.0 463.7 476.8 482.4 469.5 507.6C464.1 526.2 463.9 551.4 469.0 570.0C476.4 597.0 495.6 616.8 521.0 623.7C530.1 626.2 552.0 626.2 561.0 623.7C577.1 619.3 591.6 608.7 600.1 595.2C602.4 591.5 604.8 588.2 605.4 587.8C607.0 586.7 683.2 586.9 684.9 587.9C686.1 588.7 685.7 590.7 682.6 599.5C675.5 620.2 665.0 637.1 650.0 652.0C629.6 672.5 603.2 685.9 573.5 691.0C559.8 693.3 537.2 694.3 524.8 693.0Z"/></symbol>
@@ -288,37 +43,11 @@ footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></symbol>
   </defs>
 </svg>
-
-<nav id="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Cooltivo Estúdio, página inicial"><svg class="sym"><use href="#sym"/></svg><b>cooltivo</b><span>estúdio</span></a>
-    <button class="mb" type="button" aria-expanded="false" onclick="var n=this.closest('nav'),o=n.classList.toggle('o');this.textContent=o?'Fechar':'Menu';this.setAttribute('aria-expanded',o)">Menu</button>
-    <ul>
-      <li><a href="index.html#entregas">Serviços</a></li>
-      <li><a href="cases/">Cases</a></li>
-      <li><a href="comunidade/">Ecossistema</a></li>
-      <li><a href="index.html#historia">Nossa história</a></li>
-      <li><a href="index.html#contato">Contato</a></li>
-    </ul>
-  </div>
-</nav>
+<header class="nav" id="nav"><a class="logo" href="./" aria-label="Cooltivo, início"><svg class="sym" aria-hidden="true"><use href="#sym"/></svg>cooltivo<small>estúdio</small></a><button id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu"><li><a href="./#entregas">Serviços</a></li><li><a href="./#cases">Cases</a></li><li><a href="./#rede">Ecossistema</a></li><li><a href="./#historia">Nossa história</a></li><li><a href="./#contato">Contato</a></li></ul></header>
+<main>
 <div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="hero-t" id="topo">
-  <svg class="bg-sym sym" aria-hidden="true"><use href="#sym"/></svg>
-  <div class="wrap">
-    <div class="eyebrow"><svg class="sym"><use href="#sym"/></svg>Nossa tese, em profundidade</div>
-    <h1>Marcas que resistem <span>ao tempo.</span></h1>
-    <p class="lead">Por que algumas marcas atravessam gerações enquanto outras somem na próxima trend. A tese da Cooltivo, explicada com os livros, as pesquisas e os cases que a sustentam.</p>
-    <div class="meta">
-      <span><b>34 min</b>de leitura</span>
-      <span><b>13</b>capítulos</span>
-      <span><b>26</b>livros comentados</span>
-      <span><b>25+</b>marcas analisadas</span>
-    </div>
-  </div>
-</header>
-
+<section class="hs" id="topo"><div class="w"><h1>Marcas que resistem ao tempo.</h1><p class="lead">Por que algumas marcas atravessam gerações enquanto outras somem na próxima trend. A tese da Cooltivo, explicada com os livros, as pesquisas e os cases que a sustentam.</p></div></section>
+<section class="num"><div class="w"><p><b>34 min</b>de leitura</p><p><b>13</b>capítulos</p><p><b>26</b>livros comentados</p><p><b>25+</b>marcas analisadas</p></div></section>
 <div class="layout">
   <aside>
     <nav class="toc" aria-label="Sumário">
@@ -927,76 +656,23 @@ footer .fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4
     </section>
   </article>
 </div>
-
-<section class="cta" id="contato">
-  <svg class="bg-sym sym" aria-hidden="true"><use href="#sym"/></svg>
-  <div class="wrap">
-    <div class="inner">
-      <div class="eyebrow"><svg class="sym" style="height:14px;width:19px"><use href="#sym"/></svg>Vamos conversar</div>
-      <h2>Qual marca vamos <span>cultivar</span> juntos?</h2>
-      <p class="lead">Conte o momento do seu negócio. A gente começa entendendo o contexto.</p>
-      <div class="btns">
-        <a class="btn btn-soft" href="index.html#contato">Falar com a Cooltivo <svg><use href="#arr"/></svg></a>
-        <a class="btn btn-line-inv" href="index.html#cases">Ver nossos cases</a>
-      </div>
-    </div>
-    <div class="contact">
-      <a href="mailto:kaue@cooltivo.com.br"><small>E-mail</small><span>kaue@cooltivo.com.br</span></a>
-      <a href="https://wa.me/5554991000102" target="_blank" rel="noopener"><small>WhatsApp</small><span>(54) 9.9100-0102</span></a>
-      <div><small>Onde estamos</small><span>Made in Serra Gaúcha (RS)</span></div>
-    </div>
-  </div>
-  <footer>
-    <!-- fnav --><div class="wrap fwrap"><div class="fnav"><div><small>Serviços</small><a href="servicos/posicionamento-de-marca.html">Posicionamento de marca</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><small>Cooltivo</small><a href="cases/">Cases</a><a href="conversa.html">Agendar diagnóstico</a><a href="diagnostico-de-marca.html">Diagnóstico de marca</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div></div></div><!-- /fnav -->
-    <div class="wrap">
-      <a class="brand" href="index.html"><svg class="sym"><use href="#sym"/></svg><b>cooltivo</b><span>estúdio</span></a>
-      <div class="sig"><svg class="sym"><use href="#sym"/></svg>NOTHING GREAT<br>IS MADE ALONE</div>
-      <div class="links"><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a><span>© 2027 Cooltivo</span></div>
-    </div>
-  </footer>
-</section>
-
+<section class="fim cta" id="contato"><div class="w"><h2>Qual marca vamos cultivar juntos?</h2><div><p class="lead">Conte o momento do seu negócio. A gente começa entendendo o contexto.</p><a class="btn" href="./#contato">Falar com a Cooltivo <svg aria-hidden="true"><use href="#arr"/></svg></a></div></div></section>
+</main>
+<footer class="ft"><div class="w"><div class="cols"><a class="logo" href="./" aria-label="Cooltivo, início"><svg class="sym" aria-hidden="true"><use href="#sym"/></svg>cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>© 2027 Cooltivo</span></div></div></footer>
+<!-- fab --><a class="wa-fab" id="waFab" href="https://wa.me/5554991000102?text=Ol%C3%A1%2C%20Kau%C3%AA!%20Vim%20pelo%20site%20da%20Cooltivo." target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp"><span class="fab-av"><img src="img/kaue-avatar.jpg" alt="" width="48" height="48"><i class="fab-on" aria-hidden="true"></i></span><span class="fab-tx"><b>Conversar com Kauê</b><small>online</small></span></a><script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->
+<script src="assets/interna.js?v=14" defer></script>
+<script src="assets/movimento.js?v=3" defer></script>
 <script>
-/* Nav sólida depois da capa e barra de leitura */
+/* Barra de leitura e capítulo atual no sumário */
 (function(){
-  const nav=document.getElementById('nav'),hero=document.getElementById('topo'),bar=document.getElementById('progress'),art=document.querySelector('article');
-  let busy=false;
-  const upd=()=>{busy=false;nav.classList.toggle('solid',scrollY>hero.offsetHeight-80);
-    const r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/r.height));bar.style.transform=`scaleX(${p.toFixed(4)})`;};
+  const bar=document.getElementById('progress'),art=document.querySelector('article');let busy=false;
+  const upd=()=>{busy=false;const r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/r.height));bar.style.transform=`scaleX(${p.toFixed(4)})`};
   upd();addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);
-})();
-/* Sumário: marca o capítulo em leitura */
-(function(){
-  const links=[...document.querySelectorAll('.toc a')];if(!links.length||!('IntersectionObserver' in window))return;
-  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on')}})},{rootMargin:'-35% 0px -60% 0px'});
+  const links=[...document.querySelectorAll('.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const a=map.get(e.target.id);if(e.isIntersecting&&a){links.forEach(x=>x.classList.remove('on'));a.classList.add('on')}}),{rootMargin:'-35% 0px -60% 0px'});
   document.querySelectorAll('article > section[id]').forEach(s=>io.observe(s));
-  document.querySelectorAll('.toc-m a').forEach(a=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));
+  document.querySelectorAll('.toc-m a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
 })();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script src="assets/motion.js" defer></script><!-- /motion -->
-
-
-
-
-
-
-
-
-<!-- fab --><a class="wa-fab" id="waFab" href="https://wa.me/5554991000102?text=Ol%C3%A1%2C%20Kau%C3%AA!%20Vim%20pelo%20site%20da%20Cooltivo." target="_blank" rel="noopener" aria-label="Conversar com Kauê Grasnievicz, diretor da Cooltivo, no WhatsApp"><span class="fab-av"><img src="img/kaue-avatar.jpg" alt="" width="48" height="48"><i class="fab-on" aria-hidden="true"></i></span><span class="fab-tx"><b>Conversar com Kauê</b><small>online</small></span></a><script>(function(){var f=document.getElementById("waFab"),c=document.querySelector("#contato,section.cta");if(!f||!c||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.05}).observe(c)})();</script><!-- /fab -->
 </body>
 </html>
