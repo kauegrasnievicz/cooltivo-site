@@ -95,3 +95,13 @@ main>.pal{scroll-margin-top:-80px}
 @media(min-width:901px){.stage .sub{bottom:34px}}
 @media print{.barra{display:none}}
 @media(max-width:370px){.bc b{font-size:15px}.bc small{font-size:13px}.barra{gap:9px}}
+
+/* Capa: só os parênteses se movem. Ao rolar, fecham sobre a primeira frase e abrem trazendo a segunda. --o vai de 1 (aberto) a 0 (fechado) */
+.stage{--o:1;--x:clamp(8px,6vw,120px);--ph:min(66vh,46vw);--pw:calc(var(--ph)*.3484);--f:calc(var(--x) + (1 - var(--o))*(50vw - var(--x) - var(--pw)))}
+.par,.par.l,.par.r{height:var(--ph);width:var(--pw);top:50%;z-index:3}.par.l{left:var(--f)}.par.r{right:var(--f);left:auto}
+.stage .tit,.stage .q{opacity:1;clip-path:inset(0 calc(var(--f) + var(--pw)*.5))}
+.stage h1{opacity:1;font-size:min(7.2vw,17vh);line-height:.94;padding:0}.stage .q p{font-size:min(5.4vw,13vh)}
+.stage .q,.stage.dois .tit{visibility:hidden}.stage.dois .q{visibility:visible}
+@media(max-width:760px){.stage{--x:8px;--ph:min(52vh,88vw)}.stage h1{font-size:min(12vw,8.4vh)}.stage .q p{font-size:min(8.2vw,6vh);line-height:1.04}}
+.stage .tit h1,.stage .q p{opacity:clamp(0,(var(--o) - .1)*3.4,1)}
+@media(max-width:760px){.stage h1,.stage .q p{max-width:calc(100vw - 2*var(--x) - 1.08*var(--pw))}.stage .q p{font-size:min(7.6vw,5.6vh)}}

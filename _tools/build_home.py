@@ -87,17 +87,16 @@ HTML = f'''<!doctype html>
 <title>Cooltivo</title>
 <meta name="description" content="">
 <link rel="icon" href="img/favicon.svg">
-<link rel="preload" as="image" href="video/capa-2-poster.jpg">
 <link rel="stylesheet" href="assets/home.css?v=15">
 <link rel="stylesheet" href="assets/movimento.css?v=2">
-<link rel="stylesheet" href="assets/paleta.css?v=7">
+<link rel="stylesheet" href="assets/paleta.css?v=8">
 <script>document.documentElement.classList.add("mv");setTimeout(function(){{var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")}},3000)</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{defs['sym']}{defs['arr']}</defs></svg>
 <header class="nav" id="nav"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><button id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button><ul id="menu"><li><a href="#entregas">Serviços</a></li><li><a href="#cases">Cases</a></li><li><a href="#rede">Ecossistema</a></li><li><a href="#historia">Nossa história</a></li><li><a href="#contato">Contato</a></li></ul></header>
 <main>
-<section class="open" id="topo"><div class="stage" id="stage"><svg class="par l" viewBox="205 295 170 488" aria-hidden="true"><path fill="currentColor" d="M298 781C245 727 219 667 210 594 207 573 206 531 208 509 214 426 244 352 290 306L300 297H372C334 346 316 377 300 419 291 442 284 472 280 499 278 516 278 562 280 578 289 654 316 715 368 781Z"/></svg><div class="film"><video class="fill" id="capa" muted loop playsinline autoplay poster="video/capa-2-poster.jpg" src="video/capa-2.mp4" data-auto></video></div><svg class="par r" viewBox="705 295 170 488" aria-hidden="true"><path fill="currentColor" d="M782 781C835 727 861 667 870 594 873 573 874 531 872 509 866 426 836 352 790 306L780 297H708C746 346 764 377 780 419 789 442 796 472 800 499 802 516 802 562 800 578 791 654 764 715 712 781Z"/></svg><div class="tit"><h1>Cultivamos marcas que resistem ao tempo.</h1></div><div class="q"><p>Para seu negócio <span>valer mais,</span> <span>vender melhor</span> <span>e durar mais.</span></p></div><div class="sub"><p class="dep">Marketing &amp; Marca.</p></div></div></section>
+<section class="open" id="topo"><div class="stage" id="stage"><svg class="par l" viewBox="205 295 170 488" aria-hidden="true"><path fill="currentColor" d="M298 781C245 727 219 667 210 594 207 573 206 531 208 509 214 426 244 352 290 306L300 297H372C334 346 316 377 300 419 291 442 284 472 280 499 278 516 278 562 280 578 289 654 316 715 368 781Z"/></svg><svg class="par r" viewBox="705 295 170 488" aria-hidden="true"><path fill="currentColor" d="M782 781C835 727 861 667 870 594 873 573 874 531 872 509 866 426 836 352 790 306L780 297H708C746 346 764 377 780 419 789 442 796 472 800 499 802 516 802 562 800 578 791 654 764 715 712 781Z"/></svg><div class="tit"><h1>Cultivamos marcas que resistem ao tempo.</h1></div><div class="q"><p>Para seu negócio <span>valer mais,</span> <span>vender melhor</span> <span>e durar mais.</span></p></div><div class="sub"><p class="dep">Marketing &amp; Marca.</p></div></div></section>
 
 <section class="cli" id="clientes"><h2>+ de 100 cases já passaram pela Cooltivo</h2><ul>{clientes}</ul></section>
 
@@ -118,7 +117,7 @@ HTML = f'''<!doctype html>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>© 2027 Cooltivo</span></div></div></footer>
 {BARRA}
-<script src="assets/home.js?v=14" defer></script>
+<script src="assets/home.js?v=15" defer></script>
 <script src="assets/movimento.js?v=5" defer></script>
 </body>
 </html>
