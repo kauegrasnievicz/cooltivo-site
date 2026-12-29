@@ -30,7 +30,7 @@ def save(path, cur, body, cls=''):
     h = s[:s.index('</head>')]
     h = re.sub(r'<link rel="stylesheet"[^>]*>(<!-- motion -->)?\n?', '', h)
     h = h.replace(MVH + '\n', '')
-    h += f'<link rel="stylesheet" href="../assets/home.css?v={V}">\n<link rel="stylesheet" href="../assets/interna.css?v={V}">\n<link rel="stylesheet" href="../assets/movimento.css?v={MV}">\n{MVH}\n</head>\n'
+    h += f'<link rel="stylesheet" href="../assets/home.css?v={V}">\n<link rel="stylesheet" href="../assets/interna.css?v={V}">\n<link rel="stylesheet" href="../assets/movimento.css?v={MV}">\n<link rel="stylesheet" href="../assets/paleta.css?v={MV}">\n{MVH}\n</head>\n'
     open(f, 'w', encoding='utf-8').write(h + f'<body class="{cls}">\n{DEFS}\n{nav(cur)}\n<main>\n{body}\n</main>\n{FT}\n{footer_fab.FAB("../")}\n<script src="../assets/interna.js?v={V}" defer></script>\n<script src="../assets/movimento.js?v={MV}" defer></script>\n</body>\n</html>\n')
     print('ok', path)
 

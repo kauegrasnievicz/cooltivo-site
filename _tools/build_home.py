@@ -87,6 +87,7 @@ HTML = f'''<!doctype html>
 <link rel="preload" as="image" href="video/capa-2-poster.jpg">
 <link rel="stylesheet" href="assets/home.css?v=15">
 <link rel="stylesheet" href="assets/movimento.css?v=1">
+<link rel="stylesheet" href="assets/paleta.css?v=1">
 <script>document.documentElement.classList.add("mv");setTimeout(function(){{var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")}},3000)</script>
 </head>
 <body>
@@ -99,7 +100,7 @@ HTML = f'''<!doctype html>
 
 <section class="trs" id="trs" aria-label="Marca que vale mais, vende melhor e dura mais"><div class="pin"><div class="l"><h2 id="th">{tri_h}</h2><div class="cx" id="cx">{tri_c}</div></div><div class="r" id="tr">{tri_v}</div></div></section>
 
-<section class="pal" id="entregas">{pal_bg}<div class="hd"><h2>Como podemos trabalhar juntos.</h2><p><b>Marca e marketing na mesma mesa,</b> para empresas do Rio Grande do Sul.</p></div><div class="tx">{pal_sl}</div><div class="tabs" role="group" aria-label="Escolher serviço">{pal_tb}</div></section>
+<section class="pal" id="entregas">{pal_bg}<div class="hd"><h2>Como podemos trabalhar juntos.</h2><p><b>Marca e marketing na mesma mesa,</b> para marcas que resistem ao tempo.</p></div><div class="tx">{pal_sl}</div><div class="tabs" role="group" aria-label="Escolher serviço">{pal_tb}</div></section>
 
 <section class="work" id="cases"><div class="w"><div class="top"><h2>O que mudou em cada empresa.</h2></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver todos os cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
 
@@ -112,7 +113,7 @@ HTML = f'''<!doctype html>
 <section class="end cta" id="contato"><div class="w"><div class="fg"><div class="ch"><h2>Vamos cultivar uma marca forte juntos?</h2><p class="lead">Conte o que está na sua mesa e converse 30 minutos com o nosso diretor.</p><ul><li><span>WhatsApp</span><a href="https://wa.me/5554991000102" target="_blank" rel="noopener">(54) 9.9100-0102</a></li><li><span>E-mail</span><a href="mailto:kaue@cooltivo.com.br">kaue@cooltivo.com.br</a></li></ul></div>
 <form id="leadForm" novalidate>{form}<div class="full"><button class="btn fsend" type="submit"><span>Pedir diagnóstico de marca</span> {ARR}</button><p class="fnote">Suas respostas vão direto para a equipe da Cooltivo. A gente responde em até 1 dia útil.</p><p class="ferr" id="fErr" role="alert" hidden></p></div></form></div></div></section>
 </main>
-<footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>Made in Rio Grande do Sul</span><span>© 2027 Cooltivo</span></div></div></footer>
+<footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>© 2027 Cooltivo</span></div></div></footer>
 {footer_fab.FAB('')}
 <script src="assets/home.js?v=11" defer></script>
 <script src="assets/movimento.js?v=1" defer></script>

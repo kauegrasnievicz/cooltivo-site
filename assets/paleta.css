@@ -1,0 +1,44 @@
+/* Paleta oficial (design system v1). Carregar por último, em todas as páginas. Verde Cooltivo como âncora, creme e névoa nos claros, verde-profundo nos escuros médios, tinta no rodapé e nos textos. */
+:root{--g:#346b4b;--deep:#24503a;--pine:#24503a;--soft:#a9c8b3;--mist:#e3ece5;--cream:#fff8e7;--ink:#17261d;--mut:#5d6b62;--ln:rgba(36,80,58,.25)}
+body{background:var(--cream)}
+/* capa: verde Cooltivo de ponta a ponta */
+.open,.stage{background:var(--g)}.par{color:var(--deep)}
+.film::after{background:rgba(16,20,18,calc(.42 + var(--p)*.1))}
+.nav.s{background:var(--cream);color:var(--deep);border-color:var(--ln)}
+/* clientes */
+.cli{background:var(--cream);border-color:var(--ln)}.cli h2{color:var(--deep)}
+.cli img{filter:none;mix-blend-mode:normal;filter:brightness(0) saturate(100%) invert(26%) sepia(16%) saturate(1200%) hue-rotate(97deg) brightness(92%);opacity:1}
+/* tríade */
+.trs{background:var(--deep);color:var(--cream)}.trs h2 button{opacity:.32}
+/* palco: vídeo na cor original; sombra neutra só onde há texto */
+.pal{background:var(--deep)}
+.pal::after{background:linear-gradient(rgba(14,17,15,.72),rgba(14,17,15,.12) 34%,rgba(14,17,15,.38) 58%,rgba(14,17,15,.86))}
+.pal,.pal .hd h2{color:var(--cream)}.pal .hd h2{font-size:clamp(30px,3.8vw,62px)}
+.pal .tabs button{color:rgba(255,248,231,.75)}.pal .tabs button::before{background:rgba(255,248,231,.35)}.pal .tabs button::after{background:var(--cream)}.pal .tabs [aria-current=true]{color:var(--cream)}
+/* cases */
+.idx li>button{color:rgba(36,80,58,.58)}.idx li.on>button,.idx li>button:hover{color:var(--g)}.view .fr{background:var(--deep)}
+/* ecossistema: névoa, retratos em preto e branco */
+.red{background:var(--mist)}.red h2{color:var(--g)}
+.fc span{background:linear-gradient(transparent,rgba(14,17,15,.88));color:var(--cream)}.fc .al,.fc .al a{color:var(--cream)}
+/* nossa história: verde-profundo */
+.his{background:var(--deep);color:var(--cream)}.his h2.pr,.his .bio h3{color:var(--cream)}.his .tm{color:var(--soft)}.his .bio{border-color:rgba(255,248,231,.3)}
+.car{background:var(--g)}
+/* contato: volta à âncora */
+.end{background:var(--g)}.ch li span,.fnote{color:var(--cream)}.f :focus{border-color:var(--cream);box-shadow:0 2px 0 var(--cream)}
+.er,.ferr{color:var(--cream)}.er::before{content:"↑ "}.f .bad{border-color:var(--cream);border-bottom-width:4px}
+.ft{background:var(--ink)}
+.wa-fab{background:var(--cream);color:var(--ink);box-shadow:0 6px 18px rgba(23,38,29,.16)}.fab-tx small{color:var(--g)}.fab-on{background:var(--g);box-shadow:0 0 0 2.5px var(--cream)}
+.pal .hd b{color:var(--cream)}
+
+/* páginas internas: capa e chamada final no verde Cooltivo; escuros médios no verde-profundo; claros em creme e névoa. Imagens sempre na cor original */
+.hc,.hs,.fim{background:var(--g)}
+.nav:not(.s):not(.o):has(~main>.hc),.nav:not(.s):not(.o):has(~main>.hs){background:var(--g)}
+.mig,.hc .tm{color:var(--cream)}.hc h1,.hs h1,.fim h2{color:var(--cream)}
+.hc.wd .md::after{background:linear-gradient(rgba(14,17,15,.6),rgba(14,17,15,.2) 38%,rgba(14,17,15,.84))}.hc.wd{background:var(--deep)}
+.num{background:var(--deep);color:var(--cream)}
+.qd,.cv{background:var(--mist)}
+.qm{background:var(--deep);color:var(--cream)}.qm h2{color:var(--cream)}
+.rc,.ou{background:var(--deep);color:var(--cream)}.ou a:hover{background:var(--g)}
+.prox{color:var(--cream);background:var(--deep)}.prox .md::after{background:rgba(14,17,15,.56)}.prox small{color:var(--cream)}
+.val{color:var(--cream)}.fil button{border-color:rgba(255,248,231,.5)}
+.pc .im,.grd .fr{background:var(--mist)}
