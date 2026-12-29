@@ -159,3 +159,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;align-content:star
 @media(max-width:620px){.vlr ol{grid-template-columns:1fr;gap:34px}}
 .pn .on .in{max-height:620px}
 @media(min-width:901px) and (max-width:1300px){.pn{height:600px}}
+
+/* Nossa história: fotos trocam sozinhas a cada 2 s */
+.car{position:relative;overflow:hidden;background:var(--pine)}.car img{position:absolute;inset:0;opacity:0;transition:opacity .6s}.car img.on{opacity:1}
+.car .pt{position:absolute;z-index:2;left:14px;right:14px;bottom:4px;display:flex;gap:8px}.car .pt button{flex:1;height:44px;display:grid;align-items:center}.car .pt i{height:3px;background:rgba(255,248,231,.45);transition:background .3s}.car .pt [aria-current=true] i{background:var(--cream)}

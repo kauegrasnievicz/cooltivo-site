@@ -31,6 +31,13 @@ wide.addEventListener('change',()=>open($('#idx .on')));open(li[0]);
 $$('#fil button').forEach((b,i)=>b.onclick=()=>{$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.forEach(l=>l.hidden=i>0&&!l.dataset.f.split('|').includes(b.textContent));open(li.find(l=>!l.hidden))});
 /* Método */
 $('#play').onclick=e=>{const v=$('#met');v.controls=true;v.play().catch(()=>{});e.currentTarget.hidden=true;v.focus()};
+/* Nossa história: troca a cada 2 s, só quando está na tela. Para com o mouse em cima, ao escolher uma foto ou com movimento reduzido */
+{const c=$('#car'),im=[...c.querySelectorAll('img')],bt=[...c.querySelectorAll('button')];let k=0,vis=false,hov=false,stop=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=n=>{k=n;im.forEach((e,i)=>{e.classList.toggle('on',i===n);e.setAttribute('aria-hidden',i!==n)});bt.forEach((e,i)=>e.setAttribute('aria-current',i===n))};go(0);
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)im.forEach(x=>x.loading='eager')},{threshold:.25}).observe(c);
+c.addEventListener('mouseenter',()=>hov=true);c.addEventListener('mouseleave',()=>hov=false);
+bt.forEach((b,i)=>b.onclick=()=>{stop=true;go(i)});
+setInterval(()=>{const n=(k+1)%im.length;if(vis&&!hov&&!stop&&!document.hidden&&im[n].complete&&im[n].naturalWidth)go(n)},2000)}
 /* Formulário: envia por e-mail (FormSubmit). Se falhar, oferece o WhatsApp com as respostas prontas */
 const f=$('#leadForm'),ids=['f-nome','f-empresa','f-cargo','f-email','f-int'],val=i=>$('#'+i).value.trim();
 const okay=i=>{const v=val(i);return !!v&&(i!=='f-email'||/^\S+@\S+\.\S+$/.test(v))};
