@@ -21,8 +21,14 @@ $$('#th button').forEach((b,i)=>b.onclick=()=>scrollTo({top:tr.offsetTop+(tr.off
 const mb=$('#mb'),menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Fechar':'Menu'};
 mb.onclick=()=>menu(!nav.classList.contains('o'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('o')){menu(false);mb.focus()}});
-/* Serviços */
-$$('#pn article').forEach(a=>['mouseenter','click','focusin'].forEach(t=>a.addEventListener(t,()=>$$('#pn article').forEach(x=>x.classList.toggle('on',x===a)))));
+/* Serviços em palco: troca a cada 4,5 s enquanto está na tela. Para com o mouse ou o foco no texto, ao escolher um serviço ou com movimento reduzido */
+{const P=$('#entregas'),bg=$$('.bg',P),sl=$$('.sl',P),tb=$$('.tabs button',P),DUR=4500;let c=0,vis=false,hov=false,stop=calm.matches,done=0,last=0,raf=0;
+const vids=()=>bg.forEach((b,k)=>{const v=$('video',b);if(k===c&&vis&&!calm.matches)v.play().catch(()=>{});else v.pause()});
+const go=n=>{bg.forEach((b,k)=>{b.classList.toggle('old',k===c&&n!==c);b.classList.toggle('on',k===n)});c=n;done=0;sl.forEach((s,k)=>s.classList.toggle('on',k===n));tb.forEach((b,k)=>{b.setAttribute('aria-current',k===n);b.style.setProperty('--k',stop&&k===n?1:0)});vids()};
+const loop=t=>{if(!vis){raf=0;return}if(!stop&&!hov){done+=Math.min(64,t-last);if(done>=DUR)go((c+1)%sl.length);else tb[c].style.setProperty('--k',done/DUR)}last=t;raf=requestAnimationFrame(loop)};
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;vids();if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}},{threshold:.35}).observe(P);
+[$('.tx',P),$('.tabs',P)].forEach(el=>{el.addEventListener('mouseenter',()=>hov=true);el.addEventListener('mouseleave',()=>hov=false);el.addEventListener('focusin',()=>hov=true);el.addEventListener('focusout',()=>hov=false)});
+tb.forEach((b,i)=>b.onclick=()=>{stop=true;go(i);b.style.setProperty('--k',1)});go(0)}
 /* Cases: no computador o detalhe aparece ao lado; no celular, abre embaixo do nome */
 const wide=matchMedia('(min-width:901px)'),li=$$('#idx li'),view=$('#view');
 const open=l=>{li.forEach(x=>{const o=x===l;x.classList.toggle('on',o);$('button',x).setAttribute('aria-expanded',o)});view.innerHTML=wide.matches?$('.view',l).innerHTML:'';watch()};

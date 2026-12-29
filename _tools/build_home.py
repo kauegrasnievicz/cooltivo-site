@@ -59,8 +59,10 @@ clientes = j(f'<li><img src="logos/faixa/{a}.png" alt="{e(n)}" loading="lazy"></
 tri_h = j(f'<button type="button"{" class=on" if i == 0 else ""}>{t[0]}</button>' for i, t in enumerate(TRIADE))
 tri_c = j(f'<div{" class=on" if i == 0 else ""}><h3>{t[1]}</h3><p>{t[2]}</p></div>' for i, t in enumerate(TRIADE))
 tri_v = j(vid(t[3], 'fill on' if i == 0 else 'fill') for i, t in enumerate(TRIADE))
-serv = j(f'''<article{" class=on" if i == 0 else ""}><img class="fill" src="img/historia/{s[3]}.jpg" alt="" loading="lazy"><div class="c"><h3><button type="button">{s[0]}</button></h3><div class="in"><p>{s[2]}</p><a class="go" href="servicos/{s[1]}.html">Conhecer o serviço</a></div></div></article>
-''' for i, s in enumerate(SERVICOS))
+PALCO = ['neomot', 'soprano', 'zen-milao', 'introduce']  # um vídeo de case por serviço, na ordem de SERVICOS
+pal_bg = j(f'<div class="bg{" on" if i == 0 else ""}"><video class="fill" muted loop playsinline preload="none" poster="video/home/{v}.jpg" src="video/home/{v}.mp4" aria-hidden="true"></video></div>' for i, v in enumerate(PALCO))
+pal_sl = j(f'<div class="sl{" on" if i == 0 else ""}"><span class="ln"><h3>{t[0]}</h3></span><span class="ln"><p>{t[2]}</p></span><span class="ln"><a href="servicos/{t[1]}.html">Conhecer o serviço</a></span></div>' for i, t in enumerate(SERVICOS))
+pal_tb = j(f'<button type="button" aria-current="{"true" if i == 0 else "false"}">{t[0]}</button>' for i, t in enumerate(SERVICOS))
 HOME_CASES = [c for n in ('introduce', 'soprano', 'dsf-advogados', 'vino-verace', 'garbo', 'zen-design-milao') for c in CASES if c[0] == n]
 cases = j(f'''<li{" class=on" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(c[1])}<small>{c[2]}</small></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4][:1])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
 ''' for i, c in enumerate(HOME_CASES))
@@ -83,7 +85,7 @@ HTML = f'''<!doctype html>
 <meta name="description" content="">
 <link rel="icon" href="img/favicon.svg">
 <link rel="preload" as="image" href="video/capa-2-poster.jpg">
-<link rel="stylesheet" href="assets/home.css?v=13">
+<link rel="stylesheet" href="assets/home.css?v=14">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{defs['sym']}{defs['arr']}</defs></svg>
@@ -95,7 +97,7 @@ HTML = f'''<!doctype html>
 
 <section class="trs" id="trs" aria-label="Marca que vale mais, vende melhor e dura mais"><div class="pin"><div class="l"><h2 id="th">{tri_h}</h2><div class="cx" id="cx">{tri_c}</div></div><div class="r" id="tr">{tri_v}</div></div></section>
 
-<section class="srv" id="entregas"><div class="w"><h2>Como podemos trabalhar juntos.</h2><p class="lead"><b>Marca e marketing na mesma mesa,</b> para empresas do Rio Grande do Sul.</p><div class="pn" id="pn">{serv}</div></div></section>
+<section class="pal" id="entregas">{pal_bg}<div class="hd"><h2>Como podemos trabalhar juntos.</h2><p><b>Marca e marketing na mesma mesa,</b> para empresas do Rio Grande do Sul.</p></div><div class="tx">{pal_sl}</div><div class="tabs" role="group" aria-label="Escolher serviço">{pal_tb}</div></section>
 
 <section class="work" id="cases"><div class="w"><div class="top"><h2>O que mudou em cada empresa.</h2></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver todos os cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
 
@@ -110,7 +112,7 @@ HTML = f'''<!doctype html>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>Made in Rio Grande do Sul</span><span>© 2027 Cooltivo</span></div></div></footer>
 {footer_fab.FAB('')}
-<script src="assets/home.js?v=9" defer></script>
+<script src="assets/home.js?v=10" defer></script>
 </body>
 </html>
 '''
