@@ -12,7 +12,7 @@ watch();
 /* Capa e tríade acompanham a rolagem */
 const nav=$('#nav'),st=$('#stage'),op=$('#topo'),tr=$('#trs'),fab=$('#waFab');let cur=0,busy=false;
 const cl=x=>Math.max(0,Math.min(1,x));
-const set=i=>{if(i===cur)return;cur=i;['#th button','#cx>div','#tr video'].forEach(q=>$$(q).forEach((x,k)=>x.classList.toggle('on',k===i)))};
+const set=i=>{if(i===cur)return;const prev=cur;cur=i;$$('#tr video').forEach((x,k)=>x.classList.toggle('old',k===prev));['#th button','#cx>div','#tr video'].forEach(q=>$$(q).forEach((x,k)=>x.classList.toggle('on',k===i)))};
 const tick=()=>{busy=false;const y=scrollY,h=op.offsetHeight-innerHeight;nav.classList.toggle('s',y>h+innerHeight*.1);fab.classList.toggle('pre',y<h+innerHeight*.5);st.style.setProperty('--p',cl(y/h*1.15).toFixed(3));set(Math.min(2,Math.floor(cl((y-tr.offsetTop)/(tr.offsetHeight-innerHeight))*3)))};
 const ask=()=>{if(!busy){busy=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);tick();
@@ -31,14 +31,14 @@ new IntersectionObserver(([e])=>{vis=e.isIntersecting;vids();if(vis&&!raf){last=
 tb.forEach((b,i)=>b.onclick=()=>{stop=true;go(i);b.style.setProperty('--k',1)});go(0)}
 /* Cases: no computador o detalhe aparece ao lado; no celular, abre embaixo do nome */
 const wide=matchMedia('(min-width:901px)'),li=$$('#idx li'),view=$('#view');
-const open=l=>{li.forEach(x=>{const o=x===l;x.classList.toggle('on',o);$('button',x).setAttribute('aria-expanded',o)});view.innerHTML=wide.matches?$('.view',l).innerHTML:'';watch()};
+const open=l=>{li.forEach(x=>{const o=x===l;x.classList.toggle('on',o);$('button',x).setAttribute('aria-expanded',o)});const was=$('video',view);view.innerHTML=wide.matches?$('.view',l).innerHTML:'';if(was&&wide.matches){$('.fr',view).style.background=`url("${was.poster}") center/cover`;view.classList.remove('troca');void view.offsetWidth;view.classList.add('troca')}watch()};
 li.forEach(l=>{const b=$('button',l),on=()=>wide.matches&&!l.classList.contains('on')&&open(l);b.onclick=()=>open(l);b.onmouseenter=on;b.onfocus=on});
 wide.addEventListener('change',()=>open($('#idx .on')));open(li[0]);
 /* Método */
 $('#play').onclick=e=>{const v=$('#met');v.controls=true;v.play().catch(()=>{});e.currentTarget.hidden=true;v.focus()};
 /* Nossa história: troca a cada 2 s, só quando está na tela. Para com o mouse em cima, ao escolher uma foto ou com movimento reduzido */
 {const c=$('#car'),im=[...c.querySelectorAll('img')],bt=[...c.querySelectorAll('button')];let k=0,vis=false,hov=false,stop=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const go=n=>{k=n;im.forEach((e,i)=>{e.classList.toggle('on',i===n);e.setAttribute('aria-hidden',i!==n)});bt.forEach((e,i)=>e.setAttribute('aria-current',i===n))};go(0);
+const go=n=>{im.forEach((e,i)=>e.classList.toggle('old',i===k&&n!==k));k=n;c.classList.toggle('anda',!stop);im.forEach((e,i)=>{e.classList.toggle('on',i===n);e.setAttribute('aria-hidden',i!==n)});bt.forEach((e,i)=>e.setAttribute('aria-current',i===n))};go(0);
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)im.forEach(x=>x.loading='eager')},{threshold:.25}).observe(c);
 c.addEventListener('mouseenter',()=>hov=true);c.addEventListener('mouseleave',()=>hov=false);
 bt.forEach((b,i)=>b.onclick=()=>{stop=true;go(i)});

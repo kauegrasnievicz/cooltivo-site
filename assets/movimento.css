@@ -1,0 +1,83 @@
+/* Cooltivo: camada comum da home e das páginas internas. Carregar por último.
+   Uma linguagem: a imagem entra como cortina, da direita para a esquerda; o texto sobe de trás da linha; a barra marca o tempo.
+   Uma curva e três tempos: --r resposta (mouse, foco), --m texto, --c cortina. */
+:root{--e:cubic-bezier(.2,.8,.2,1);--r:.25s;--m:.7s;--c:.9s;--ln:rgba(29,58,42,.22);--lnc:rgba(255,248,231,.28);
+--t1:clamp(44px,7vw,116px);--t2:clamp(38px,5vw,84px);--t3:clamp(26px,2.6vw,42px);--sec:clamp(76px,9vw,150px)}
+
+/* Títulos: três tamanhos no site inteiro */
+.work h2,.red h2,.qd h2,.cm h2,.rc h2,.cs h2,.pf h2,.qm h2,.pc h2,.vg h2,.cv h2{font-size:var(--t2);letter-spacing:-.045em;line-height:1}
+.fim h2,.end h2,#contato.cta h2{font-size:clamp(44px,6vw,100px);letter-spacing:-.045em;line-height:.96}
+.hs h1,.hc.wd h1,.hc.tl h1{font-size:var(--t1);line-height:.95}
+.his h2.pr{font-size:clamp(32px,3.7vw,62px)}
+.rc dt,.cm h3,.val h3,.vg h3,.ln b,.grd b,.ou b{font-size:var(--t3);line-height:1.06;letter-spacing:-.035em}
+.val h3{min-height:2.12em}
+.cs h2{max-width:18ch}
+.lead,.pal p,.his2 aside p{text-wrap:pretty}.red .lead,.pal .sl p{text-wrap:balance}
+
+/* Respiro igual entre seções */
+section.work,.red,.his,.end,.qd,.cm,.rc,.cs,.pf,.vg,.pc,.his2,.fim{padding-block:var(--sec)}
+.qm .w{padding-block:var(--sec)}
+
+/* Linhas: uma cor no claro, uma no escuro */
+.cli h2,.cli li,.ln,.ln:last-child,.pf details,.pf details:last-child,.qd li,.vg li,.his2 dl,.his2 dl div,.cap ul,.cap li,.pc .im.logo{border-color:var(--ln)}
+.rc dl div,.ch li,.ch li:last-child,.bs{border-color:var(--lnc)}
+.film{clip-path:inset(calc((1 - var(--p))*17%) calc((1 - var(--p))*24%))}
+@media(max-width:760px){.film{clip-path:inset(calc((1 - var(--p))*20%) calc((1 - var(--p))*13%) calc((1 - var(--p))*24%))}}
+
+/* Cases na home: fundo claro, para não emendar três seções escuras */
+section.work{background:var(--cream);color:var(--ink)}.work h2{color:var(--g)}
+.idx li,.idx li:last-child{border-color:var(--ln)}
+.idx li{position:relative}.idx li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform var(--m) var(--e)}.idx li.on::before{transform:none}
+.idx li>button{color:rgba(29,58,42,.55);transition:color var(--r) var(--e)}.idx li>button small{color:var(--mut)}
+.idx li.on>button,.idx li>button:hover{color:var(--pine);padding-left:0}
+.work .kp b{color:var(--g)}.view h3{color:var(--pine)}.idx>div>.go{color:var(--pine)}
+
+/* Resposta ao mouse: nada muda de lugar. A foto aproxima, a cor responde, o sublinhado corre */
+.btn,.som,.fil button,.cli li,.cli img,.nav,.ou a,.qd li,.ln b,.f input,.f select,.f textarea,.wa-fab,.fc .al{transition-duration:var(--r);transition-timing-function:var(--e)}
+.btn svg{transition:transform var(--r) var(--e)}.som,.fil button{transition-property:background,color,border-color}
+.wa-fab:hover{transform:none;background:var(--cream)}
+.qd li:hover{padding-left:0}
+.go,.nav ul a,.cols div a,.pal .sl a,.mig a,.ch a{text-decoration:none!important;background:linear-gradient(currentColor,currentColor) no-repeat 0 calc(100% - 4px)/100% 2px;transition:background-size var(--m) var(--e)}
+.nav ul a,.cols div a{background-size:0 2px}.cols div a{width:fit-content}
+.nav ul a:hover,.nav ul a[aria-current],.cols div a:hover{background-size:100% 2px}
+@media(hover:hover){.go:hover,.pal .sl a:hover,.mig a:hover,.ch a:hover{animation:corre var(--m) var(--e)}}
+@keyframes corre{from{background-size:0 2px}to{background-size:100% 2px}}
+.fc img,.grd video,.ln video,.prox .md .fill,.pc .im img{transition:transform var(--c) var(--e),filter var(--m) var(--e)}
+.fc li:hover img,.grd a:hover video,.ln:hover video,.prox:hover .md .fill,.pc li:hover .foto img{transform:scale(1.05)}
+
+/* Parceiros: preto e branco também no celular */
+.pc .foto img{filter:grayscale(1)}@media(hover:hover){.pc li:hover .foto img{filter:none}}
+
+/* Trocas de imagem dentro de uma seção: sempre a cortina */
+.trs .r video,.car img{opacity:1;clip-path:inset(0 0 0 100%);transition:none}
+.trs .r video{z-index:0}.trs .r .old,.car img.old{clip-path:inset(0);z-index:1}
+.trs .r .on,.car img.on{clip-path:inset(0);z-index:2;transition:clip-path var(--c) var(--e)}
+.car .pt{z-index:3}.car .pt i{position:relative;overflow:hidden}.car .pt i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.car .pt [aria-current=true] i{background:rgba(255,248,231,.45)}.car .pt [aria-current=true] i::after{transform:none}.car.anda .pt [aria-current=true] i::after{animation:barra 2s linear}
+@keyframes barra{from{transform:scaleX(0)}to{transform:none}}
+.trs h2 button{transition:opacity var(--m) var(--e),color var(--m) var(--e)}
+.trs .cx>div{opacity:1;transition:visibility 0s .4s}.trs .cx .on{transition:none}
+.trs .cx>div>*{clip-path:inset(0 -1em 105%);transform:translateY(105%);transition:transform .4s var(--e),clip-path .4s var(--e)}
+.trs .cx .on>*{clip-path:inset(0 -1em -.3em);transform:none;transition:transform var(--m) var(--e) .25s,clip-path var(--m) var(--e) .25s}
+.view .fr video{animation:none}
+.troca .fr video,.idx li.on .m .fr video{animation:cortina var(--c) var(--e)}
+.troca h3,.troca .kp,.troca .go{animation:sobe var(--m) var(--e) .15s backwards}
+@keyframes cortina{from{clip-path:inset(0 0 0 100%);transform:scale(1.14)}to{clip-path:inset(0);transform:none}}
+@keyframes sobe{from{clip-path:inset(0 -1em 105%);transform:translateY(105%)}to{clip-path:inset(0 -1em -.3em);transform:none}}
+.pal .bg.on{transition:clip-path var(--c) var(--e)}
+
+/* Entrada ao rolar. Só com JavaScript ativo (classe mv no html) */
+.sobe{transition:transform var(--c) var(--e) var(--at,0s),clip-path var(--c) var(--e) var(--at,0s)}
+.mv .sobe:not(.in){clip-path:inset(-.1em -1em 105%);transform:translateY(105%)}.mv .sobe.in{clip-path:inset(-.1em -1em -.3em);transform:none}
+.mv .abre:not(.in){clip-path:inset(0 0 0 100%)}.mv .abre.in{clip-path:inset(0);transition:clip-path var(--c) var(--e) var(--at,0s)}
+.mv:not(.pronto) :is(.hc h1,.hs h1,.hc>.md){visibility:hidden}
+/* Perguntas: a resposta abre no mesmo tempo */
+.pf details{interpolate-size:allow-keywords}.pf details::details-content{height:0;overflow:hidden;transition:height var(--m) var(--e),content-visibility var(--m) allow-discrete}.pf details[open]::details-content{height:auto}
+
+/* De uma página para outra: a mesma cortina */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
+::view-transition-old(root){animation:none;z-index:0}::view-transition-new(root){animation:pagina .6s var(--e);mix-blend-mode:normal;z-index:1}}
+@keyframes pagina{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@media(max-width:900px){.val h3{min-height:0}.nav.o ul a{width:fit-content}}
+@media(prefers-reduced-motion:reduce){.mv .sobe,.mv .abre{clip-path:none!important;transform:none!important}}
+@media print{.mv .sobe,.mv .abre{clip-path:none!important;transform:none!important}}

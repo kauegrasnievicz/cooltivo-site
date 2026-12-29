@@ -5,7 +5,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cases as bc, build_servicos as bs, build_ecossistema as be, build_talentos as bt, build_home as bh, footer_fab
 ROOT = bh.ROOT; e = html.escape; ARR = bh.ARR; SYM = bh.SYM
 R = lambda *p: os.path.join(ROOT, *p)
-V = 12
+V = 13
+MV = 1  # assets/movimento.css e .js, comuns com a home
+MVH = '<script>document.documentElement.classList.add("mv");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")},3000)</script>'
 DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{bh.defs["sym"]}{bh.defs["arr"]}</defs></svg>'
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}
 clip = lambda c: CLIP.get(c['video'], c['video'])
@@ -27,8 +29,9 @@ def save(path, cur, body, cls=''):
     f = R(path); s = open(f, encoding='utf-8').read()
     h = s[:s.index('</head>')]
     h = re.sub(r'<link rel="stylesheet"[^>]*>(<!-- motion -->)?\n?', '', h)
-    h += f'<link rel="stylesheet" href="../assets/home.css?v={V}">\n<link rel="stylesheet" href="../assets/interna.css?v={V}">\n</head>\n'
-    open(f, 'w', encoding='utf-8').write(h + f'<body class="{cls}">\n{DEFS}\n{nav(cur)}\n<main>\n{body}\n</main>\n{FT}\n{footer_fab.FAB("../")}\n<script src="../assets/interna.js?v={V}" defer></script>\n</body>\n</html>\n')
+    h = h.replace(MVH + '\n', '')
+    h += f'<link rel="stylesheet" href="../assets/home.css?v={V}">\n<link rel="stylesheet" href="../assets/interna.css?v={V}">\n<link rel="stylesheet" href="../assets/movimento.css?v={MV}">\n{MVH}\n</head>\n'
+    open(f, 'w', encoding='utf-8').write(h + f'<body class="{cls}">\n{DEFS}\n{nav(cur)}\n<main>\n{body}\n</main>\n{FT}\n{footer_fab.FAB("../")}\n<script src="../assets/interna.js?v={V}" defer></script>\n<script src="../assets/movimento.js?v={MV}" defer></script>\n</body>\n</html>\n')
     print('ok', path)
 
 SEG = {c[0]: c[2] for c in bh.CASES}
