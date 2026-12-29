@@ -100,14 +100,16 @@ pagina('conversa.html', f"""<section class="hc wd" id="topo"><div class="t"><h1>
 </script>""")
 
 # ---------- método e entrega ----------
-import build_servicos as bs
+# não importar build_servicos aqui: ele regrava cases/ e servicos/ no formato antigo
+SV = [('posicionamento-de-marca', 'Posicionamento de marca', 'Projeto pontual, 6 a 8 semanas'), ('gestao-de-marca', 'Gestão de marca', 'Contrato recorrente, 6 a 12 meses'),
+ ('direcao-criativa', 'Direção criativa', 'Por projeto ou mensal, formato flexível'), ('consultoria-de-marketing', 'Consultoria de marketing', 'Pontual ou recorrente, formato flexível')]
 ENT = [  # resultado, o que a gente entrega, explicação, pergunta, vídeo, case
  ('Vale mais', 'Posicionamento único', 'O lugar que a sua empresa ocupa na cabeça do cliente e que nenhum concorrente consegue ocupar.', 'Por que escolher a sua empresa?', 'neomot', 'neomot', 'Neomot'),
  ('Vende melhor', 'Mensagem clara', 'A forma de dizer isso que qualquer pessoa entende de primeira: o cliente, o vendedor, o pessoal da produção e a próxima geração da família.', 'Como a sua empresa conta isso?', 'introduce', 'introduce', 'Introduce'),
  ('Dura mais', 'Ecossistema forte', 'Todos os lugares onde a marca aparece contando a mesma história: site, Instagram, LinkedIn, catálogo, apresentação de vendas, feira e fachada.', 'Onde o cliente encontra essa mensagem?', 'dsf', 'dsf-advogados', 'DSF Advogados')]
 ent = ''.join(f'<article class="et"><div class="fr"><video class="fill" muted loop playsinline preload="none" poster="video/home/{v}.jpg" src="video/home/{v}.mp4" aria-hidden="true" data-auto></video></div><div class="tx"><h3>{r}</h3><div class="ex"><h4>{o}</h4><p>{t}</p><p class="qt">{q}</p><a class="go" href="cases/{s}.html">Ver o case {n}</a></div></div></article>' for r, o, t, q, v, s, n in ENT)
-c3 = ''.join(f'<li><h3>{n}</h3><h4>{s}</h4><p>{t}</p></li>' for n, s, t in zip(['Context', 'Concept', 'Craft'], ['Entender antes de criar', 'Decidir junto', 'Executar com excelência'], bs.S[0]['c3'][:2] + ['Levamos a decisão para tudo o que o cliente vê e acompanhamos até a entrega.']))
-ou = ''.join(f'<a href="servicos/{s["slug"]}.html"><b>{s["name"]}</b><span>{s["tipo"]}, {s["dur"].lower()}</span></a>' for s in bs.S)
+c3 = ''.join(f'<li><h3>{n}</h3><h4>{s}</h4><p>{t}</p></li>' for n, s, t in zip(['Context', 'Concept', 'Craft'], ['Entender antes de criar', 'Decidir junto', 'Executar com excelência'], ['Conversamos com sócios, time e clientes e estudamos o mercado.', 'A liderança decide, em um workshop, como a empresa quer ser lembrada.', 'Levamos a decisão para tudo o que o cliente vê e acompanhamos até a entrega.']))
+ou = ''.join(f'<a href="servicos/{a}.html"><b>{b}</b><span>{c}</span></a>' for a, b, c in SV)
 pagina('metodo.html', f"""<section class="hs" id="topo"><div class="w"><h1>Método e entrega.</h1><p class="lead">Entender antes de criar, decidir junto e executar com excelência, para a sua marca valer mais, vender melhor e durar mais.</p></div></section>
 <section class="cs ent" id="entrega"><div class="w"><h2>O que a gente entrega</h2>{ent}</div></section>
 <section class="cm mtd" id="metodo"><div class="w"><h2>Como a gente trabalha</h2><ol>{c3}</ol></div></section>
