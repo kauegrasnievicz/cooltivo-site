@@ -12,7 +12,7 @@ DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 CLIP = {'soprano-digital': 'soprano', 'zen-ana-hickmann': 'zen-expo'}
 clip = lambda c: CLIP.get(c['video'], c['video'])
 nm = lambda c: c['name'] + (' ' + c['extra'] if c.get('extra') else '')
-FIL = {c[0]: c[6] for c in bh.CASES}; FIL['zen-design-expo-revestir'] = [bh.P, bh.D]
+FIL = {c[0]: c[6] for c in bh.CASES}; FIL['zen-design-expo-revestir'] = [bh.P, bh.D]; FIL['tazza'] = [bh.P, bh.D]  # só na página de cases
 
 def vid(v): return f'<video class="fill" muted loop playsinline preload="none" poster="../video/home/{v}.jpg" src="../video/home/{v}.mp4" data-auto></video>'
 def nav(cur):
