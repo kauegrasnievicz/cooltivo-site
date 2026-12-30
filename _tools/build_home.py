@@ -24,8 +24,8 @@ SERVICOS = [
 P, G, C, D = 'Posicionamento', 'Gestão de marca', 'Consultoria', 'Direção criativa'
 CASES = [
  ('introduce','Introduce','Cibersegurança B2B','Recorde de faturamento e a maior comunidade de cibersegurança do Brasil.',[('2 anos','seguidos de recorde de faturamento'),('1.500+','membros na Guardiões Digitais')],'introduce',[C,G]),
- ('soprano','Soprano','Indústria','Uma gigante da indústria com as pessoas à frente dos produtos.',[('+456%','de engajamento no Instagram'),('50 mil','seguidores no Instagram')],'soprano',[P,G]),
- ('dsf-advogados','DSF Advogados','Advocacia','Quase cinco décadas de reputação, agora também no digital.',[('Top 3','entre os escritórios mais lembrados do RS'),('Recorde','de contatos gerados no digital')],'dsf',[P,G]),
+ ('soprano','Soprano','Indústria','Uma gigante da indústria com as pessoas à frente dos produtos.',[('+456%','de engajamento no Instagram'),('+12 horas','de exibição no YouTube')],'soprano',[P,G]),
+ ('dsf-advogados','DSF Advogados','Advocacia','Quase cinco décadas de reputação, agora também no digital.',[('Recorde','de geração de leads no digital')],'dsf',[P,G]),
  ('neomot','Neomot','Prédios inteligentes','Muito além do elevador.',[('Imersão','diagnóstico e workshop com a liderança'),('Plano','para levar a nova marca ao mercado')],'neomot',[P]),
  ('zen-design-milao','Zen Design','Design para a casa','Uma marca brasileira no Salone del Mobile de Milão.',[('1ª vez','da marca em Milão'),('2025','lançamento da Zen Pet Collection')],'zen-milao',[D]),
  ('patie','Patiê','Sobremesas autorais','A mensagem que apresenta a Patiê a investidores e ao varejo.',[('Clareza','na mensagem central da marca'),('Pitch deck','para investidores e varejo')],'patie',[D]),
@@ -62,9 +62,9 @@ PALCO = ['neomot', 'soprano', 'zen-milao', 'introduce']  # um vídeo de case por
 pal_bg = j(f'<div class="bg{" on" if i == 0 else ""}"><video class="fill" muted loop playsinline preload="none" poster="video/home/{v}.jpg" src="video/home/{v}.mp4" aria-hidden="true"></video></div>' for i, v in enumerate(PALCO))
 pal_sl = j(f'<div class="sl{" on" if i == 0 else ""}"><span class="ln"><h3>{t[0]}</h3></span><span class="ln"><p>{t[2]}</p></span><span class="ln"><a href="servicos/{t[1]}.html">Conhecer o serviço</a></span></div>' for i, t in enumerate(SERVICOS))
 pal_tb = j(f'<button type="button" aria-current="{"true" if i == 0 else "false"}">{t[0]}</button>' for i, t in enumerate(SERVICOS))
-ZEN_ANA = ('zen-design-expo-revestir','Ana Hickmann','Zen Design','Sua Casa Veste Zen: moda e arquitetura no mesmo lugar.',[('+5 milhões','de visualizações na campanha')],'zen-expo',[P,D])
-HOME_CASES = [c for n in ('introduce', 'soprano', 'dsf-advogados', 'garbo', 'zen-design-expo-revestir', 'vino-verace') for c in CASES + [ZEN_ANA] if c[0] == n]
-cases = j(f'''<li{" class=on" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(c[1])}<small>{c[2]}</small></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4][:1])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
+ZEN_ANA = ('zen-design-expo-revestir','Zen Design','Campanha com Ana Hickmann','Sua Casa Veste Zen: moda e arquitetura no mesmo lugar.',[('+5 milhões','de visualizações na campanha')],'zen-expo',[P,D])
+HOME_CASES = [c for n in ('introduce', 'dsf-advogados', 'soprano', 'zen-design-expo-revestir', 'santa-clara', 'garbo') for c in CASES + [ZEN_ANA] if c[0] == n]
+cases = j(f'''<li{" class=on" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(c[1])}<small>{c[2]}</small></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4][:2])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
 ''' for i, c in enumerate(HOME_CASES))
 gente = j(f'<li><img class="fill" src="img/eco/{a}.jpg" alt="" loading="lazy"><span><b>{n}</b>{p}</span></li>' for n, p, a in PESSOAS)
 def campo(i, n, lab, attrs, erro, tipo='text'):
@@ -102,7 +102,7 @@ HTML = f'''<!doctype html>
 
 <section class="pal" id="entregas">{pal_bg}<div class="hd"><h2>Como podemos trabalhar juntos.</h2><p><b>Marca e marketing na mesma mesa,</b> para marcas que resistem ao tempo.</p></div><div class="tx">{pal_sl}</div><div class="tabs" role="group" aria-label="Escolher serviço">{pal_tb}</div></section>
 
-<section class="work" id="cases"><div class="w"><div class="top"><h2>Marcas que resistem ao tempo.</h2></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver todos os cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
+<section class="work" id="cases"><div class="w"><div class="top"><h2>Marcas que resistem ao tempo.</h2></div><div class="idx"><div><ul id="idx">{cases}</ul><a class="go" href="cases/">Ver outros cases</a></div><div class="view dsk" id="view" aria-live="polite"></div></div></div></section>
 
 <section class="red" id="rede"><div class="w"><h2>Nada grande é feito sozinho.</h2><p class="lead">Montamos o time ideal para cada projeto, entre 20 parceiros de confiança.</p><ul class="fc">{gente}<li class="al"><a href="comunidade/"><strong>20</strong>Conheça os parceiros</a></li></ul></div></section>
 
