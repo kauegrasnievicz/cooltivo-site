@@ -62,7 +62,8 @@ PALCO = ['neomot', 'soprano', 'zen-milao', 'introduce']  # um vídeo de case por
 pal_bg = j(f'<div class="bg{" on" if i == 0 else ""}"><video class="fill" muted loop playsinline preload="none" poster="video/home/{v}.jpg" src="video/home/{v}.mp4" aria-hidden="true"></video></div>' for i, v in enumerate(PALCO))
 pal_sl = j(f'<div class="sl{" on" if i == 0 else ""}"><span class="ln"><h3>{t[0]}</h3></span><span class="ln"><p>{t[2]}</p></span><span class="ln"><a href="servicos/{t[1]}.html">Conhecer o serviço</a></span></div>' for i, t in enumerate(SERVICOS))
 pal_tb = j(f'<button type="button" aria-current="{"true" if i == 0 else "false"}">{t[0]}</button>' for i, t in enumerate(SERVICOS))
-HOME_CASES = [c for n in ('introduce', 'soprano', 'dsf-advogados', 'vino-verace', 'garbo', 'zen-design-milao') for c in CASES if c[0] == n]
+ZEN_ANA = ('zen-design-expo-revestir','Ana Hickmann','Zen Design','Sua Casa Veste Zen: moda e arquitetura no mesmo lugar.',[('+5 milhões','de visualizações na campanha')],'zen-expo',[P,D])
+HOME_CASES = [c for n in ('introduce', 'soprano', 'dsf-advogados', 'garbo', 'zen-design-expo-revestir', 'vino-verace') for c in CASES + [ZEN_ANA] if c[0] == n]
 cases = j(f'''<li{" class=on" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(c[1])}<small>{c[2]}</small></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4][:1])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
 ''' for i, c in enumerate(HOME_CASES))
 gente = j(f'<li><img class="fill" src="img/eco/{a}.jpg" alt="" loading="lazy"><span><b>{n}</b>{p}</span></li>' for n, p, a in PESSOAS)
