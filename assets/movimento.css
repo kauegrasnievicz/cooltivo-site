@@ -28,8 +28,8 @@ section.work,.red,.his,.end,.qd,.cm,.rc,.cs,.pf,.vg,.pc,.his2,.fim{padding-block
 section.work{background:var(--cream);color:var(--ink)}.work h2{color:var(--g)}
 .idx li,.idx li:last-child{border-color:var(--ln)}
 .idx li{position:relative}.idx li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform var(--m) var(--e)}.idx li.on::before{transform:none}
-.idx li>button{color:rgba(29,58,42,.55);transition:color var(--r) var(--e)}.idx li>button small{color:var(--mut)}
-.idx li.on>button,.idx li>button:hover{color:var(--pine);padding-left:0}
+.idx li>a{color:rgba(29,58,42,.55);transition:color var(--r) var(--e)}.idx li>a small{color:var(--mut)}
+.idx li.on>a,.idx li>a:hover{color:var(--pine);padding-left:0}
 .work .kp b{color:var(--g)}.view h3{color:var(--pine)}.idx>div>.go{color:var(--pine)}
 
 /* Resposta ao mouse: nada muda de lugar. A foto aproxima, a cor responde, o sublinhado corre */

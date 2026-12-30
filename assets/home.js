@@ -34,8 +34,8 @@ let x0=0,y0=0;P.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.t
 P.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-y0)*1.4)pick((c+(dx<0?1:-1)+sl.length)%sl.length)},{passive:true});go(0)}
 /* Cases: no computador o detalhe aparece ao lado; no celular, abre embaixo do nome */
 const wide=matchMedia('(min-width:901px)'),li=$$('#idx li'),view=$('#view');
-const open=l=>{li.forEach(x=>{const o=x===l;x.classList.toggle('on',o);$('button',x).setAttribute('aria-expanded',o)});const was=$('video',view);view.innerHTML=wide.matches?$('.view',l).innerHTML:'';if(was&&wide.matches){$('.fr',view).style.background=`url("${was.poster}") center/cover`;view.classList.remove('troca');void view.offsetWidth;view.classList.add('troca')}watch()};
-li.forEach(l=>{const b=$('button',l),on=()=>wide.matches&&!l.classList.contains('on')&&open(l);b.onclick=()=>open(l);b.onmouseenter=on;b.onfocus=on});
+const open=l=>{li.forEach(x=>{const o=x===l;x.classList.toggle('on',o);$('.mais',x).setAttribute('aria-expanded',o)});const was=$('video',view);view.innerHTML=wide.matches?$('.view',l).innerHTML:'';if(was&&wide.matches){$('.fr',view).style.background=`url("${was.poster}") center/cover`;view.classList.remove('troca');void view.offsetWidth;view.classList.add('troca')}watch()};
+li.forEach(l=>{const a=$('.nome',l),on=()=>wide.matches&&!l.classList.contains('on')&&open(l);a.onmouseenter=on;a.onfocus=on;$('.mais',l).onclick=()=>open(l)});
 wide.addEventListener('change',()=>open($('#idx .on')));open(li[0]);
 /* Método */
 $('#play').onclick=e=>{const v=$('#met');v.controls=true;v.play().catch(()=>{});e.currentTarget.hidden=true;v.focus()};

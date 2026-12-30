@@ -64,7 +64,7 @@ pal_sl = j(f'<div class="sl{" on" if i == 0 else ""}"><span class="ln"><h3>{t[0]
 pal_tb = j(f'<button type="button" aria-current="{"true" if i == 0 else "false"}">{t[0]}</button>' for i, t in enumerate(SERVICOS))
 ZEN_ANA = ('zen-design-expo-revestir','Zen Design','Campanha com Ana Hickmann','Sua Casa Veste Zen: moda e arquitetura no mesmo lugar.',[('+5 milhões','de visualizações na campanha')],'zen-expo',[P,D])
 HOME_CASES = [c for n in ('introduce', 'dsf-advogados', 'soprano', 'zen-design-expo-revestir', 'santa-clara', 'garbo') for c in CASES + [ZEN_ANA] if c[0] == n]
-cases = j(f'''<li{" class=on" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(c[1])}<small>{c[2]}</small></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4][:2])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
+cases = j(f'''<li{" class=on" if i == 0 else ""}><a class="nome" href="cases/{c[0]}.html">{e(c[1])}<small>{c[2]}</small></a><button class="mais" type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-label="Prévia do case {e(c[1])}"></button><div class="m"><div class="view"><div class="fr">{vid(c[5])}</div><h3>{c[3]}</h3><div class="kp">{j(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in c[4][:2])}</div><a class="go" href="cases/{c[0]}.html">Ver o case {e(c[1])}</a></div></div></li>
 ''' for i, c in enumerate(HOME_CASES))
 gente = j(f'<li><img class="fill" src="img/eco/{a}.jpg" alt="" loading="lazy"><span><b>{n}</b>{p}</span></li>' for n, p, a in PESSOAS)
 def campo(i, n, lab, attrs, erro, tipo='text'):
@@ -85,9 +85,9 @@ HTML = f'''<!doctype html>
 <meta name="description" content="">
 <link rel="icon" href="img/favicon.svg">
 <link rel="preload" as="image" href="video/capa-2-poster.jpg">
-<link rel="stylesheet" href="assets/home.css?v=15">
-<link rel="stylesheet" href="assets/movimento.css?v=2">
-<link rel="stylesheet" href="assets/paleta.css?v=9">
+<link rel="stylesheet" href="assets/home.css?v=16">
+<link rel="stylesheet" href="assets/movimento.css?v=3">
+<link rel="stylesheet" href="assets/paleta.css?v=10">
 <script>document.documentElement.classList.add("mv");setTimeout(function(){{var h=document.documentElement;if(!h.classList.contains("pronto"))h.classList.remove("mv")}},3000)</script>
 </head>
 <body>
@@ -114,7 +114,7 @@ HTML = f'''<!doctype html>
 <form id="leadForm" novalidate>{form}<div class="full"><button class="btn fsend" type="submit"><span>Pedir diagnóstico de marca</span> {ARR}</button><p class="fnote">Suas respostas vão direto para a equipe da Cooltivo. A gente responde em até 1 dia útil.</p><p class="ferr" id="fErr" role="alert" hidden></p></div></form></div></div></section>
 </main>
 <footer class="ft"><div class="w"><div class="cols"><a class="logo" href="#topo" aria-label="Cooltivo, início">{SYM}cooltivo<small>estúdio</small></a><div><h2>Serviços</h2><a href="servicos/posicionamento-de-marca.html">Posicionamento</a><a href="servicos/gestao-de-marca.html">Gestão de marca</a><a href="servicos/direcao-criativa.html">Direção criativa</a><a href="servicos/consultoria-de-marketing.html">Consultoria de marketing</a></div><div><h2>Cooltivo</h2><a href="triade-de-valor.html">Tríade de Valor</a><a href="cases/">Cases</a><a href="tese.html">Nossa tese</a><a href="comunidade/">Ecossistema</a><a href="talentos/">Talentos</a></div><div><h2>Acompanhe</h2><a href="https://www.instagram.com/cooltivoestudio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kauegrasnievicz/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="bs"><span>Nothing great is made alone</span><span>© 2027 Cooltivo</span></div></div></footer>
-<script src="assets/home.js?v=16" defer></script>
+<script src="assets/home.js?v=17" defer></script>
 <script src="assets/movimento.js?v=5" defer></script>
 </body>
 </html>

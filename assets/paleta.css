@@ -15,7 +15,7 @@ body{background:var(--cream)}
 .pal,.pal .hd h2{color:var(--cream)}.pal .hd h2{font-size:clamp(30px,3.8vw,62px)}
 .pal .tabs button{color:rgba(255,248,231,.75)}.pal .tabs button::before{background:rgba(255,248,231,.35)}.pal .tabs button::after{background:var(--cream)}.pal .tabs [aria-current=true]{color:var(--cream)}
 /* cases */
-.idx li>button{color:rgba(36,80,58,.58)}.idx li.on>button,.idx li>button:hover{color:var(--g)}.view .fr{background:var(--deep)}
+.idx li>a{color:rgba(36,80,58,.58)}.idx li.on>a,.idx li>a:hover{color:var(--g)}.view .fr{background:var(--deep)}
 /* ecossistema: névoa, retratos em preto e branco */
 .red{background:var(--mist)}.red h2{color:var(--g)}
 .fc span{background:linear-gradient(transparent,rgba(14,17,15,.88));color:var(--cream)}.fc .al,.fc .al a{color:var(--cream)}
@@ -93,3 +93,9 @@ main>.pal{scroll-margin-top:-80px}
 .stage .tit h1,.stage .q p{opacity:clamp(0,(var(--o) - .1)*3.4,1)}
 @media(max-width:760px){.stage h1,.stage .q p{max-width:calc(100vw - 2*var(--x) - 1.08*var(--pw))}.stage .q p{font-size:min(7.6vw,5.6vh)}}
 .stage .film{clip-path:none}.stage .film::after{background:rgba(14,17,15,.52)}.stage .par{color:var(--soft)}
+
+/* Cases da home: o nome abre a página do case. No celular, o + ao lado mostra a prévia sem sair da home */
+.idx li>a{text-decoration:none;color:rgba(36,80,58,.72)}.idx li>a:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+.idx .mais{display:none}
+@media(max-width:900px){.idx li>a{padding-right:60px;min-height:56px;align-items:center}
+.idx .mais{display:block;position:absolute;right:-8px;top:4px;width:48px;height:48px;color:var(--g)}.idx .mais::before,.idx .mais::after{content:"";position:absolute;left:15px;top:23px;width:18px;height:2px;background:currentColor;transition:transform .3s var(--e)}.idx .mais::after{transform:rotate(90deg)}.idx li.on .mais::after{transform:none}}
