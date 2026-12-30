@@ -16,12 +16,12 @@ FIL = {c[0]: c[6] for c in bh.CASES}; FIL['zen-design-expo-revestir'] = [bh.P, b
 
 def vid(v): return f'<video class="fill" muted loop playsinline preload="none" poster="../video/home/{v}.jpg" src="../video/home/{v}.mp4" data-auto></video>'
 def nav(cur):
-    L = [('../#entregas', 'Serviços', 's'), ('../metodo.html', 'Método e entrega', 'm'), ('../cases/', 'Cases', 'c'), ('../comunidade/', 'Ecossistema', 'e'), ('../#historia', 'Nossa história', ''), ('../#contato', 'Contato', '')]
+    L = [('../#entregas', 'Serviços', 's'), ('../triade-de-valor.html', 'Tríade de Valor', 'm'), ('../cases/', 'Cases', 'c'), ('../comunidade/', 'Ecossistema', 'e'), ('../#historia', 'Nossa história', ''), ('../#contato', 'Contato', '')]
     li = ''.join(f'<li><a href="{h}"{" aria-current=page" if k and k == cur else ""}>{t}</a></li>' for h, t, k in L)
     return f'<header class="nav" id="nav"><a class="logo" href="../" aria-label="Cooltivo, página inicial">{SYM}cooltivo<small>estúdio</small></a><button id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button><ul id="menu">{li}</ul></header>'
 home = open(R('index.html'), encoding='utf-8').read()
 FT = re.search(r'<footer class="ft">.*?</footer>', home, re.S).group(0)
-FT = FT.replace('href="#topo"', 'href="../"'); FT = re.sub(r'href="(servicos|metodo|cases|tese|comunidade|talentos)', r'href="../\1', FT)
+FT = FT.replace('href="#topo"', 'href="../"'); FT = re.sub(r'href="(servicos|triade|cases|tese|comunidade|talentos)', r'href="../\1', FT)
 def cta(t='Vamos cultivar uma marca forte juntos?', x='Conte o que está na sua mesa e converse 30 minutos com o nosso diretor.'):
     return f'<section class="fim cta"><div class="w"><h2>{t}</h2><div><p class="lead">{x}</p><a class="btn" href="../#contato">Fazer diagnóstico de marca {ARR}</a></div></div></section>'
 
